@@ -346,6 +346,7 @@ $$v_{kj}= e_{k}−e_{j}.$$
 #Figura(1.30). *Dai potenziali ai nodi a cui un bipolo è connesso si risale alla sua tensione*
 
 
+
 #### #Esercizio(Leggi di Kirchoff) (1)
 
 > [!question] Esercizio
@@ -353,6 +354,9 @@ $$v_{kj}= e_{k}−e_{j}.$$
 > Nella rete di bipoli mostrata in figura sono i valori di alcune correnti indicate in rosso, cioè:
 > $$i_{2}=1A;\quad i_{6}=-2A;\quad i_{7}=3A$$
 > Determinare per primo il valore della corrente $i_{3}$ scrivendo una sola KCL. Successivamente completare determinando le correnti incognite.
+> 
+> $$i_{3}+i_{6}-i_{4}=0\to i_{3}=i_{4}-i_{6}$$
+> $$i_{1}=-i_{2}-i_{7}=-1-3=-4 \ A \\ \\ i_{4}=-i_{1}=4 \ A \\ \\ i_{3}=i_{4}-i_{6}=4-(-2)=6 \ A \\ \\ i_{5}=i_{2}-i_{3}=i_{6}-i_{7}=1-6=-2-3=-5 \ A$$
 
 
 #### #Esercizio(Leggi di Kirchoff) (2)
@@ -363,6 +367,9 @@ $$v_{kj}= e_{k}−e_{j}.$$
 > $$v_{1} = 1V;\quad v_{3} =−1V;\quad v_{4} =−2V;\quad v_{5} = 3V$$
 > Determinare per primo il valore della tensione $v_{7}$ scrivendo una sola KVL. Successivamente completate determinando le altre tensioni incognite.
 > Quindi si fissi il nodo $E$ come riferimento e si determinino i potenziali ai rimanenti nodi.
+> 
+> $$v_{7}=-v_{2}-v_{5}=-v_{1}+v_{4}+v_{6}$$
+> $$v_{2}=-v_{1}-v_{4}+v_{3}=1-(-2)+(-1)=2 \ V \\ \\ v_{6}=v_{5}-v_{3}=3-(-1)=4 \ V \\ \\ v_{7}=-v_{2}-v_{5}=-v_{1}+v_{4}+v_{6}=-2-3=1+(-2)+4=-5 \ V$$
 
 
 
@@ -503,7 +510,7 @@ Il suo legame costitutivo o equazione caratteristica è dato da:
 $$v = R \ i \quad (2.1)$$
 
 Dunque l’equazione caratteristica è un legame di proporzionalità diretta attraverso il parametro resistenza, questa si misura in ohm $[Ω]$.
-La figura 2.4 illustra la curva caratteristica nel piano $i-v$ che è una retta passante per l’origine degli assi avente pendenza $R$.
+La figura illustra la curva caratteristica nel piano $i-v$ che è una retta passante per l’origine degli assi avente pendenza $R$:
 ![[Elettrotecnica-1793196208464.webp|292]]
 #Figura(2.4).
 
@@ -4129,7 +4136,7 @@ Tale problema matematico prende il nome di <mark class="hltr-yellow">Problema ai
 Come già in parte anticipato nel [[#7.4 **Risposta a regime sinusoidale**|regime AC]], dall’Analisi Matematica sappiamo che tale forma risolutiva è un’espressione del tipo:
 $$v_{c}(t)=v_{ch}(t)+v_{cp}(t)\quad(10.2)$$
 composta da due termini, come discusso nel seguito:
-
+2
 - Il primo termine nella $(10.2)$, è la soluzione generale dell'equazione omogenea associata:$$\tau\frac{dv_{c}(t)}{dt}+v_{c}(t)=0\quad(10.3)$$cioè ell’equazione differenziale ottenuta azzerando il temine noto. L’espressione generale che la risolve è la seguente:$$v_{ch}(t)=Ke^{\lambda(t-t_{0})}\quad(10.4)$$dove $\lambda,K$ sono due parametri incogniti da determinare.
 	
 	Sostituendo $v_{c}(t)=v_{ch}(t)$ nella $(10.3)$ si ottiene:$$\tau \lambda Ke^{\lambda(t-t_{0})}+Ke^{\lambda(t-t_{0})}=(\tau \lambda+1)Ke^{\lambda(t-t_{0})}=0\quad(10.5)$$Dividendo per $Ke^{\lambda(t-t_{0})}$ (nell'ipotesi $K\ne 0$), si semplifica nella seguente equazione:$$p(\lambda)=\tau \lambda+1=0\quad(10.6)$$in cui si eguaglia a zero il polinomio $p(\lambda)$ di grado uno nella variabile $\lambda$. Tale polinomio è detto il **polinomio caratteristico dell’omogenea associata**. L’espressione $(10.4)$ risolve la $(10.3)$ sse $\lambda$ è la radice del polinomio caratteristico, cioè:$$\lambda=-\frac{1}{\tau}=-\frac{1}{R_{eq} \ C}$$in tal caso è detta **pulsazione naturale**. Con questa posizione, la $(10.4)$ diviene:$$v_{ch}(t)=Ke^{-\frac{(t-t_{0})}{\tau}}\quad(10.7)$$
@@ -4465,16 +4472,100 @@ Un **interruttore** ("switch" in inglese) è un bipolo a cui è associata una <u
 Molti circuiti elettronici, ad esempio i circuiti digitali per l’elaborazione dell’informazione, contengono interruttori elettronici che commutano da uno stato all’altro in certi istanti di tempo. La commutazione di uno o più interruttori provoca un cambiamento della struttura (topologia) del circuito e quindi una risposta transitoria. L’analisi nel tempo dell’evoluzione del circuito tra una commutazione e l’altra viene condotta sfruttando la proprietà di continuità della variabile di stato, cioè imponendo che immediatamente prima e immediatamente dopo l’istante di commutazione la variabile di stato mantenga lo stesso valore.
 
 
+
 Vediamo l’applicazione del metodo con degli *esempi* di calcolo:
 
-Il circuito in figura nell’istante di tempo $t_{0} = 0$ si trova a regime con l’interruttore $S$ in posizione Chiusa (ON). In $t_{0}$ l’interruttore viene aperto istantaneamente. Vogliamo investigare come evolve nel tempo la variabile di stato $v_{c}(t)$ e la corrente $i_{x}(t)$ indicata in figura.
-![[Elettrotecnica-1794949762985.webp|354]]
-#Figura(10.26). *Circuito dinamico con condensatore ed interruttore*
+#### #Esercizio(circuito con interruttore) (1)
 
-Dati:
-$$E_{s}=12 \ V \\ C=10 \ mF \\ R_{1}=6 \ \Omega \\ R_{2}=2 \ \Omega \\ R_{3}=4 \ \Omega$$
+> [!question] Esercizio
+> Il circuito in figura nell’istante di tempo $t_{0} = 0$ si trova a regime con l’interruttore $S$ in posizione Chiusa (ON). In $t_{0}$ l’interruttore viene aperto istantaneamente. Vogliamo investigare come evolve nel tempo la variabile di stato $v_{c}(t)$ e la corrente $i_{x}(t)$ indicata in figura:
+> 
+> ![[Elettrotecnica-1794949762985.webp|354]]
+> #Figura(10.26). *Circuito dinamico con condensatore ed interruttore*
+> 
+> Dati:
+> $$E_{s}=12 \ V \\ C=10 \ mF \\ R_{1}=6 \ \Omega \\ R_{2}=2 \ \Omega \\ R_{3}=4 \ \Omega$$
+> 
+> - Analizziamo il circuito nell’intervallo di tempo $(−\infty, 0^−)$ che precede l’apertura di $S$. In questo intervallo il circuito è asintoticamente stabile, infatti la resistenza equivalente vista dal condensatore vale $R_{2} || R_{2}$ ed è quindi finita e non nulla.
+> 	**ATTENZIONE**: In questo intervallo, le grandezze elettriche a regime corrispondono coi valori che esse assumono in $t_{0}^-$ . Quindi sostituendo al condensatore il suo modello DC (cioè un aperto), si trova:$$v_{C}(0^-)=E_{s}\frac{R_{2}}{R_{1}+R_{2}}=12\frac{2}{6+2}=3 \ V \\ \\ i_{x}(0^-)=\frac{E_{s}}{R_{1}+R_{2}}=\frac{12}{6+2}=1.5 \ A$$Si noti che inoltre la corrente nel condensatore a regime vale zero, $i_{C}(0^-)=0$;
+> 
+> - Quindi si passa a studiare l'intervallo di tempo $(0^+, \infty)$ in cui l'interruttore è aperto ed il circuito assume la configurazione mostrata in figura:![[Elettrotecnica-1795003624573.webp|363x232]]
+> 	#Figura(10.27). *Circuito dopo l’apertura di $S$*
+> 	
+> 	Si impone per prima la continuità $v_{c}(0^+)=v_{c}(0^-)=3 \ V$. Le altre variabili elettriche non sono necessariamente continue e dunque si devono determinare immaginando di sostituire al condensatore un generatore di tensione che impone il valore iniziale noto. Si ha:$$i_{x}(0^+)=\frac{v_{c}(0)}{R_{2}+R_{3}}=\frac{3}{2+4}=0.5 \ A \\ \\ i_{C}(0^+)=\frac{E_{s}-v_{c}(0)}{R_{1}}-i_{x}(0^+)=1.0 \ A$$Serve ora calcolare la costante di tempo del circuito, cioè trovare la resistenza equivalente vista dal condensatore. Dopo aver spento $E_{s}$, è facile ricavare:$$R_{eq}=R_{1}||(R_{2}+R_{3})=6||6=3 \ \Omega \\ \\ \tau=R_{eq} \ C= 30 \ ms$$A regime, per $t\to \infty$, si ottiene:$$v_{c}(\infty)=E_{s}\frac{R_{2}+R_{3}}{R_{1}+R_{2}+R_{3}}=12\frac{2+4}{6+2+4}=6 \ V \\ \\ i_{x}(\infty)=\frac{E_{s}}{R_{1}+R_{2}+R_{3}}=\frac{12}{6+2+4}=1.0 \ A$$mentre a regime la corrente nel condensatore si annulla ($i_{C}(\infty)=0$).
+> 
+> 
+> Si deduce quanto segue:
+> 
+> 1. L'**equazione differenziale che governa il circuito** per $t > 0$ è:$$\tau\frac{dv_{c}(t)}{dt}+v_{c}(t)=v_{c}(\infty)$$che coi numeri diventa:$$\frac{30}{1000}\frac{dv_{c}(t)}{dt}+v_{c}(t)=6 \ V$$L'equazione si può anche riscrivere nella forma:$$\frac{dv_{c}(t)}{dt}=-\frac{v_{c}(t)}{\tau}+\frac{v_{c}(\infty)}{\tau}$$detta **equazione di stato**.
+> 
+> 
+> 2. L'evoluzione nel tempo per $t > 0$, cioè la risposta nel tempo, delle grandezze elettriche desiderate risulta:$$v_{c}(t)=(3-6)e^{-\frac{t}{\tau}}+6 \ V \\ \\ i_{x}(t)=(0.5-1)e^{-\frac{t}{\tau}}+1 \ A \\ \\ i_{c}(t)=1e^{-\frac{t}{\tau}} \ A$$
+> 
+> 3. Si noti ancora una volta come le correnti $i_{x}(t)$ e $i_{C}(t)$ siano discontinue nell'istante di commutazione:![[Elettrotecnica-1795004045735.webp|348x354]]
+> 	#Figura(10.28). *Evoluzione nel tempo*
 
-- Analizziamo il circuito nell’intervallo di tempo $(−\infty, 0^−)$ che precede l’apertura di $S$. In questo intervallo il circuito è asintoticamente stabile, infatti la resistenza equivalente vista dal condensatore vale $R_{2} || R_{2}$ ed è quindi finita e non nulla.
-	**ATTENZIONE**: In questo intervallo, le grandezze elettriche a regime corrispondono coi valori che esse assumono in $t_{0}^-$ . Quindi sostituendo al condensatore il suo modello DC (cioè un aperto), si trova:$$v_{C}(0^-)=E_{s}\frac{R_{2}}{R_{1}+R_{2}}=12\frac{2}{6+2}=3 \ V \\ \\ i_{x}(0^-)=\frac{E_{s}}{R_{1}+R_{2}}=\frac{12}{6+2}=1.5 \ A$$Si noti che inoltre la corrente nel condensatore a regime vale zero, $i_{C}(0^-)=0$;
 
-- 
+#### #Esercizio(circuito con interruttore) (2)
+
+> [!question] Esercizio
+> Nel circuito in figura l’interruttore $S$ si trova Chiuso <u>da tanto tempo</u> (cioè in modo che **tutti i transitori sono esauriti**) e nell’istante $t_{0} = 0$ viene Aperto. Determinare come evolve nel tempo la variabile di stato $i_{L}(t)$ e la tensione $v_{x}(t)$ indicata in figura:
+> 
+> ![[Elettrotecnica-1795004293292.webp|350]]
+> #Figura(10.29). *Circuito dinamico con induttore ed interruttore*
+> 
+> Dati:
+> $$V_{s_{1}}=12 \ V \\ V_{s_{2}}=3 \ V \\ L= 2 \ H \\ R_{1}=R_{2}=R_{3}=2 \ \Omega$$
+> 
+> - Analizziamo il circuito nell’intervallo di tempo $(−\infty, 0^-)$ che precede l’apertura di $S$. In questo intervallo il circuito è asintoticamente stabile, infatti la resistenza equivalente vista dall’induttore è finita e vale $(R_{1} || R_{2}) + R_{3}= 3 \ \Omega$. Determiniamo per primo il valore della variabile di stato a regime DC in quanto questo corrisponde al suo valore nell’istante di tempo $t= 0^-$. Quindi sostituiamo all’induttore un corto circuito ed applichiamo l’analisi nodale per calcolare la tensione $v_{ab}$. Si ha:$$\frac{v_{ab}-V_{s_{1}}}{R_{1}}+\frac{v_{ab}+V_{s_{2}}}{R_{2}}+\frac{v_{ab}}{R_{3}}=\frac{v_{ab}-12}{2}+\frac{v_{ab}+3}{2}+\frac{v_{ab}}{2}=0\to v_{ab}=3 \ V$$Ne consegue che:$$i_{L}(0^-)=\frac{3}{2} \ A$$ed anche che:$$v_{x}(0^-)=v_{ab}-V_{s_{1}}=-9 \ V$$
+> - Grazie alla <u>proprietà di continuità </u>della variabile $i_{L}(t)$, sappiamo che $i_{L}(0^+) = i_{L}(0^-)$ e quindi <u>possiamo usare questo valore noto come valore iniziale</u> per analizzare il circuito per $t > 0$ quando l’interruttore si è aperto, come mostrato in figura:![[Elettrotecnica-1795004662046.webp|318x215]]
+> 	#Figura(10.30). *Circuito per $t>0$*
+> 	
+> 	
+> 	Si ricava:$$v_{x}(0^+)=-i_{L}(0)R_{1}=-3 \ V \\ \\ v_{L}(0^+)=V_{s_{1}}-i_{L}(0)(R_{1}+R_{2})=6 \ V$$Rimangono da valutare la resistenza equivalente vista dall’induttore:$$R_{eq}=R_{1}+R_{3}=4 \ \Omega\to \tau=\frac{L}{R_{eq}}=0.5 \ s$$e le variabili a regime per $t\to \infty$:$$i_{L}(\infty)=\frac{V_{s_{1}}}{R_{1}+R_{2}}=3 \ A \\ \\ v_{x}(\infty)=-i_{L}(\infty)R_{1}=-6 \ V$$
+> 
+> Si deduce quanto segue:
+> 
+> 1. L'**equazione differenziale che governa il circuito** per $t > 0$ è:$$\tau\frac{di_{L}(t)}{dt}+i_{L}(t)=i_{L}(\infty)$$che coi numeri diventa:$$0.5\frac{di_{L}(t)}{dt}+i_{L}(t)=3 \ A$$L'equazione si può anche riscrivere nella forma di **equazione di stato**:$$\frac{di_{L}(t)}{dt}=-\frac{i_{L}(t)}{\tau}+\frac{i_{L}(\infty)}{\tau}$$
+> 2. L'evoluzione nel tempo per $t > 0$, cioè la risposta nel tempo, delle grandezze elettriche desiderate risulta:$$i_{L}(t)=(1.5-3)e^{-\frac{t}{\tau}}+3 \ A \\ \\ v_{x}(t)=(-3+6)e^{-\frac{t}{\tau}}-6 \ V \\ \\ v_{L}(t)=6e^{-\frac{t}{\tau}} \ V$$
+
+
+
+### Energia nel condensatore, induttore e induttori accoppiati
+
+Nella [[#**Capitolo IX Potenza in regime sinusoidale**|nono capitolo]] si è sottolineato <mark class="hltr-yellow">la differenza che esiste tra il modello di un resistore e quello di un elemento dinamico, condensatore o induttore, da un punto di vista energetico</mark>:
+
+- Il **resistore** infatti rappresenta un bipolo che può solo assorbire potenza elettrica che trasforma poi in modo irreversibile in calore o altra forma di lavoro;
+- Un **condensatore** in regime sinusoidale invece nella seconda metà del periodo eroga la potenza elettrica assorbita durante la prima metà di periodo.
+
+Questo implica la facoltà di immagazzinare il lavoro elettrico assorbito in una forma interna di Energia. E’ possibile determinare l’espressione di tale energia, calcolando il lavoro elettrico assorbito in un intervallo di tempo $(t_{1}, t_{2})$:
+$$\mathcal{L}(t_{1},t_{2})=\int_{t_{1}}^{t_{2}} v_{c}(t)i_{c}(t) \ dt$$
+Quindi dal legame costitutivo:
+$$i_{c}(t)=C\frac{dv_{c}(t)}{dt}$$
+si ottiene:
+$$\mathcal{L}(t_{1},t_{2})=\int_{v_{c}(t_{1)}}^{v_{c}(t_{2})} Cv_{c}(t) \ dv_{c}(t) \ dt=\frac{1}{2}Cv_{c}^2(t_{2})-\frac{1}{2}Cv_{c}^2(t_{1})$$
+
+Si conclude che <u>esiste una funzione energia che descrive l’accumulo di lavoro elettrico</u>, definita come:
+$$E_{c}(t)=\frac{1}{2}Cv_{c}^2(t)$$
+tale che<mark class="hltr-yellow"> il lavoro assorbito dal condensatore risulta essere la differenza tra l’energia accumulata nell’istante finale e quella nell’istante iniziale</mark>.
+
+
+Analogamente per il bipolo **induttore** si deriva l’espressione dell’energia:
+$$E_{L}(t)=\frac{1}{2}Li_{L}^2(t)$$
+
+
+Infine, vediamo il caso degli **induttori mutuamente accoppiati**:
+$$v_{1}(t)=L_{1}\frac{di_{1}(t)}{dt}+M\frac{di_{2}(t)}{dt} \\ \\ v_{2}(t)=M\frac{di_{1}(t)}{dt}+L_{2}\frac{di_{2}(t)}{dt} \\ \\ (10.23)$$
+La <u>potenza elettrica assorbita</u> dal due porte data da:
+$$p(t)=v_{1}(t)i_{1}(t)+v_{2}(t)i_{2}(t)$$
+risulta:
+$$p(t)=L_{1}i_{1}(t)\frac{di_{1}(t)}{dt}+Mi_{1}(t)\frac{di_{2}(t)}{dt}+Mi_{2}(t)\frac{di_{1}(t)}{dt}+L_{2}i_{2}(t)\frac{di_{2}(t)}{dt}$$
+
+Il <u>lavoro assorbito</u> nell'intervallo di tempo $(t_{1},t_{2})$ diviene:
+$$\begin{align}\mathcal{L}(t_{1},t_{2})=  \\  =\int_{t_{1}}^{t_{2}}p(t) \ dt \\ =L_{1}\int_{t_{1}}^{t_{2}} i_{1}(t)\frac{di_{1}(t)}{dt} \ dt + L_{2}\int_{t_{1}}^{t_{2}} i_{2}(t)\frac{di_{2}(t)}{dt} \ dt + M\int_{t_{1}}^{t_{2}} \left( i_{1}(t)\frac{di_{2}(t)}{dt}+i_{2}(t)\frac{di_{1}(t)}{dt} \right) \ dt  \\  =E_{Ind \ Acc}(t_{2})-E_{Ind \ Acc}(t_{1}) \end{align} \\ \\ (10.24)$$
+
+e risulta dato dalla <u>variazione di energia accumulata nella coppia di induttori</u> definita come:
+$$E_{Ind \ Acc}(t)=\frac{1}{2}L_{1}i_{1}^2(t)+\frac{1}{2}L_{2}i_{2}^2(t)+Mi_{1}(t)i_{2}(t)\quad(10.25)$$
+
+Si noti infatti che:
+$$i_{1}(t)\frac{di_{2}(t)}{dt}+i_{2}(t)\frac{di_{1}(t)}{dt}=\frac{d[i_{1}(t)\cdot i_{2}(t)]}{dt}$$
