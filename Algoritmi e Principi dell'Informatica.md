@@ -187,7 +187,7 @@ Si enuncia quindi il seguente teorema noto con il nome di Pumping Lemma:
 
 Perciò vale che $∀n≥0, ywnz∈L$.
 
-Il Pumping Lemma fornisce una condizione necessaria, ma non sufficiente sulla struttura dei linguaggi che vengono riconosciuti da un FSA. In altri termini, il teorema afferma che se una stringa $x$ è lunga almeno quanto il numero degli stati interni di un determinato automa che accetta tale stringa, allora $x$ passa necessariamente per una sequenza di mosse contenti un ciclo. Inoltre, tutte le stringhe che si ottengono da $x$ ripetendo la sua sottostringa che attraversa il ciclo, sono sequenze riconosciute e accettate dall’automa. Allo stesso modo, sono accettate anche tutte le stringhe che si ottengono da $x$ cancellando qualsiasi sua sottostringa che attraversi tale ciclo.
+Il Pumping Lemma fornisce una condizione necessaria, ma non sufficiente sulla struttura dei linguaggi che vengono riconosciuti da un FSA. In altri termini, il teorema afferma che se una stringa $x$ è lunga almeno quanto il numero degli stati interni di un determinato automa che accetta tale stringa, allora $x$ passa necessariamente per una sequenza di mosse contenenti un ciclo. Inoltre, tutte le stringhe che si ottengono da $x$ ripetendo la sua sottostringa che attraversa il ciclo, sono sequenze riconosciute e accettate dall’automa. Allo stesso modo, sono accettate anche tutte le stringhe che si ottengono da $x$ cancellando qualsiasi sua sottostringa che attraversi tale ciclo.
 
 Ora supponiamo di progettare un automa $A$ che riconosce tutte e sole le stringhe del linguaggio $L= \left \{a^nb^n : n < 0\right \}$. Inizialmente si assume che $A$ sia in grado di riconoscere un tale linguaggio. Si considera innanzitutto il caso in cui $x= a^mb^m : m> |Q|$. Sappiamo, grazie al Pumping Lemma, che ci sarà un ciclo interno all’automa e può esistere nei tre casi sottolineati:
 	1)$...aaaaaabbbbbb...$ : se così fosse si potrebbe rimovere dalla stringa la sottostringa che passa all’interno del ciclo e l’automa riconoscerebbe comunque come accettabile tale stringa, ma ciò non è vero in quanto il numero di $a$ presenti dopo la rimozione di tale sottostringa sarebbe minore del numero delle $b$ e dunque la stringa non sarebbe riconosciuta dall’automa;
@@ -1567,7 +1567,7 @@ ovvero alberi binari completi che rappresentano i confronti fra gli elementi eff
 
 La lunghezza del cammino semplice più lungo dalla radice di un albero di decisione ad una delle sue foglie rappresenta il numero di confronti che un determinato algoritmo di ordinamento deve svolgere nel caso peggiore: questo numero è equivalente all’altezza dell’albero stesso. Si introduce quindi il seguente teorema, che determina un limite inferiore sul tempo di esecuzione degli algoritmi di ordinamento per confronti:
 
-- #TEOREMA(27). Qualsiasi algoritmo di ordinamento per confronti richiede $Ω(n \ log \ n)$ confronti nel caso peggiore. 
+- #TEOREMA(27). Qualsiasi algoritmo di ordinamento per confronti richiede $Ω(n \ log \ n)$ confronti nel caso peggiore.
 
 Da cui deriva anche:
 
@@ -1601,7 +1601,7 @@ L’algoritmo appena analizzato batte il limite inferiore di tempo $Ω(n \ log 
 
 ## **Strutture Dati**
 
-Gli insiemi manipolati dagli algoritmi, a differenza di quelli matematici, possono essere modificati inserendo o rimuovendo elementi. Questi insiemi sono detti dinamici e giocano un ruolo importante in informatica, perchè modellano le strutture utilizzate per memorizzare in modo ordinato i dati.
+Gli insiemi manipolati dagli algoritmi, a differenza di quelli matematici, possono essere modificati inserendo o rimuovendo elementi. Questi insiemi sono detti **dinamici** e giocano un ruolo importante in informatica, perchè modellano le strutture utilizzate per memorizzare in modo ordinato i dati.
 
 In una tipica implementazione di un insieme dinamico, ogni elemento è rappresentato da un oggetto, i cui attributi possono essere esaminati e manipolati a piacimento dagli algoritmi. In molte strutture dati, l’oggetto dispone di una chiave identificativa (spesso univoca, ma non necessariamente) e ovviamente di dati satelliti che si vogliono memorizzare ordinatamente in memoria. Oltre a questi due attributi, l’oggetto può anche contenere altri dati specifici per una determinata struttura dati, in modo da rendere più semplice e veloce la loro manipolazione.
 
@@ -1620,7 +1620,7 @@ Le tipiche operazioni che si possono svolgere sulle strutture dati sono suddivis
 
 Gli stack sono insiemi dinamici dove l’elemento da rimuovere tramite l’operazione delete è predeterminato. In questa struttura dati, l’elemento cancellato è quello inserito per ultimo, secondo la politica **LIFO** (Last In, First Out). Nello specifico, le operazioni di insert e delete prendono rispettivamente il nome di `push` e `pop` (euesta operazione non prende nessun argomento, in quanto l’elemento da eliminare è predeterminato): la prima inserisce in cima alla pila l’elemento passato come argomento, mentre la seconda operazione elimina l’unico elemento accessibile dalla pila, ovvero la cima.
 
-Questa struttura dati può essere implementata tramite un array con un massimo di $n$ elementi `S[1..n]`, che presenta lo specifico atrtibuto `S.top`, ovvero l’indice tramite cui accedere all’ultimo elemento inserito. L’array è dunque composto dagli elementi `S[1..S.top]`, dove `S[1]` rappresenta l’elemento in fondo alla pila, mentre `S[S.top]` rappresenta l’elemento in cima. Ovviamente, se `S.top = 0`, si dice che la pila è vuota, in quanto non contiene nessun elemento. In questo caso, se si tenta di estrarre un elemento dallo stack, si ottiene un errore di underflow dello stack, mentre se si cerca di inserire un elemento sulla pila piena (che conta quindi $n$ elementi), si ottiene un errore di overflow dello stack.
+Questa struttura dati può essere implementata tramite un array con un massimo di $n$ elementi `S[1..n]`, che presenta lo specifico attributo `S.top`, ovvero l’indice tramite cui accedere all’ultimo elemento inserito. L’array è dunque composto dagli elementi `S[1..S.top]`, dove `S[1]` rappresenta l’elemento in fondo alla pila, mentre `S[S.top]` rappresenta l’elemento in cima. Ovviamente, se `S.top = 0`, si dice che la pila è vuota, in quanto non contiene nessun elemento. In questo caso, se si tenta di estrarre un elemento dallo stack, si ottiene un errore di underflow dello stack, mentre se si cerca di inserire un elemento sulla pila piena (che conta quindi $n$ elementi), si ottiene un errore di overflow dello stack.
 
 Le operazioni dello stack possono essere implementate molto semplicemente in *pseudocodifica* come segue:
 
