@@ -340,7 +340,7 @@ b) Nel secondo caso si vuole scrivere l'equazione della retta passante per i pun
 Le equazioni parametriche della retta risultano allora
 $$\begin{cases} x=x_0+t(x_1-x_0)\\ y=y_0+t(y_1-y_0) \\ z=z_0+t(z_1-z_0) \end{cases}$$
 
-![[Geometria e Algebra Lineare-1791120647041.webp|553]]
+![[Geometria e Algebra Lineare-1791120647041.webp|593]]
 #Figura(18)
 
 
@@ -783,26 +783,17 @@ Si può dimostrare che <mark class="hltr-yellow">uno spazio vettoriale di dimens
 	Consideriamo in $\mathbb{R}^3$ i due vettori indipendenti $\mathbf{v}_{1}=(1,0,-1)$ e $\mathbf{v}_{2}=(0,1,-1)$;
 	detto $V$ il sottospazio vettoriale di $\mathbb{R}^3$ generato da $\mathbf{v}_{1},\mathbf{v}_{2}$ (che come si verifica non è altro che il piano passante per l'origine di equazione $x+y+z=0$), proponiamoci di costruire una base ortonormale di $V$, ossia di ortonormalizzare la base $\mathbf{v}_{1},\mathbf{v}_{2}$. I passi sono i seguenti:
 	
-	1) Normalizziamo $\mathbf{v}_{1}$, definendo: $\mathbf{u}_{1}=\frac{\mathbf{v}_{1}}{|\mathbf{v}_{1}|}=\left( \frac{1}{\sqrt{2}},0,-\frac{1}{\sqrt{2}} \right)$;
-	
-	2) Calcoliamo la componente di $\mathbf{v}_{2}$ nella direzione di $\mathbf{u}_{1}$, data da:
-						$(\mathbf{v}_{2}\cdot\mathbf{u}_{1})\mathbf{u}_{1}=\frac{1}{\sqrt{2}}\left( \frac{1}{\sqrt{2}},0,-\frac{1}{\sqrt{2}} \right)=\left( \frac{1}{2},0,-\frac{1}{2} \right)$
-	
-	3) Sottraiamo a $\mathbf{v}_{2}$ la sua componente nella direzione di $\mathbf{u}_{1}$, ottenendo così un vettore ortogonale a $\mathbf{u}_{1}$ e che insieme ad esso genera $V$:
-					$\mathbf{v}_{2}-(\mathbf{v}_{2}\cdot\mathbf{u}_{1})\mathbf{u}_{1}=(0,1,-1)-\left( \frac{1}{2},0,-\frac{1}{2} \right)=\left( -\frac{1}{2},1,-\frac{1}{2} \right)$
-	
-	4) Normalizziamo quest'ultimo vettore, definendo:
-					$\mathbf{u}_{2}=\frac{\left( \frac{1}{2},1,-\frac{1}{2} \right)}{\sqrt{\frac{1}{4}+1+\frac{1}{4}}}=\sqrt{\frac{2}{3}}\left( -\frac{1}{2},1,-\frac{1}{2} \right)=\left( -\frac{1}{\sqrt{6}},\sqrt{\frac{2}{3}},-\frac{1}{\sqrt{6}} \right)$
-		
+	1) Normalizziamo $\mathbf{v}_{1}$, definendo:$$\mathbf{u}_{1}=\frac{\mathbf{v}_{1}}{|\mathbf{v}_{1}|}=\left( \frac{1}{\sqrt{2}},0,-\frac{1}{\sqrt{2}} \right)$$
+	2) Calcoliamo la componente di $\mathbf{v}_{2}$ nella direzione di $\mathbf{u}_{1}$, data da:$$(\mathbf{v}_{2}\cdot\mathbf{u}_{1})\mathbf{u}_{1}=\frac{1}{\sqrt{2}}\left( \frac{1}{\sqrt{2}},0,-\frac{1}{\sqrt{2}} \right)=\left( \frac{1}{2},0,-\frac{1}{2} \right)$$
+	3) Sottraiamo a $\mathbf{v}_{2}$ la sua componente nella direzione di $\mathbf{u}_{1}$, ottenendo così un vettore ortogonale a $\mathbf{u}_{1}$ e che insieme ad esso genera $V$:$$\mathbf{v}_{2}-(\mathbf{v}_{2}\cdot\mathbf{u}_{1})\mathbf{u}_{1}=(0,1,-1)-\left( \frac{1}{2},0,-\frac{1}{2} \right)=\left( -\frac{1}{2},1,-\frac{1}{2} \right)$$
+	4) Normalizziamo quest'ultimo vettore, definendo:$$\mathbf{u}_{2}=\frac{\left( \frac{1}{2},1,-\frac{1}{2} \right)}{\sqrt{\frac{1}{4}+1+\frac{1}{4}}}=\sqrt{\frac{2}{3}}\left( -\frac{1}{2},1,-\frac{1}{2} \right)=\left( -\frac{1}{\sqrt{6}},\sqrt{\frac{2}{3}},-\frac{1}{\sqrt{6}} \right)$$
 		Il lettore verifichi che $\mathbf{u}_{1},\mathbf{u}_{2}$ costituiscono effettivamente una base ortonormale di $V$.
 		Se ora volessimo costruire una base ortonormale di $\mathbb{R}^3$ che abbia come primi elementi $\mathbf{u}_{1},\mathbf{u}_{2}$, dovremmo iterare il procedimento come segue:
 	
-	1) Scegliamo un vettore di $\mathbb{R}^3$ indipendente da $\mathbf{u}_{1},\mathbf{u}_{2}$, per esempio $\mathbf{v}_{3}=(0,0,1)$;
+	5) Scegliamo un vettore di $\mathbb{R}^3$ indipendente da $\mathbf{u}_{1},\mathbf{u}_{2}$, per esempio $\mathbf{v}_{3}=(0,0,1)$;
 	
-	2) Sottraiamo a $\mathbf{v}_{3}$ la sua proiezione su $V$, ossia calcoliamo:
-	$\mathbf{v}_{3}'=\mathbf{v}_{3}-{(\mathbf{v}_{3}\cdot\mathbf{u}_{1})\mathbf{u}_{1}+(\mathbf{v}_{3}\cdot\mathbf{u}_{2})\mathbf{u}_{2}}=(0,0,1)-\left\{ -\frac{1}{\sqrt{2}}\left( \frac{1}{\sqrt{2}},0,-\frac{1}{\sqrt{2}}\right)-\frac{1}{\sqrt{6}}(-\frac{1}{\sqrt{6}},\sqrt{\frac{2}{3}},-\frac{1}{\sqrt{6}}) \right\}=\left( \frac{1}{3},\frac{1}{3},\frac{1}{3} \right)$
-	3) Normalizziamo $\mathbf{v}_{3}'$, ottenendo:
-							$\mathbf{u}_{3}=\frac{\left( \frac{1}{3},\frac{1}{3},\frac{1}{3} \right)}{\sqrt{\frac{1}{3}}}=\left( \frac{1}{\sqrt{3}},\frac{1}{\sqrt{3}},\frac{1}{\sqrt{3}} \right)$
+	6) Sottraiamo a $\mathbf{v}_{3}$ la sua proiezione su $V$, ossia calcoliamo:$$\mathbf{v}_{3}'=\mathbf{v}_{3}-{(\mathbf{v}_{3}\cdot\mathbf{u}_{1})\mathbf{u}_{1}+(\mathbf{v}_{3}\cdot\mathbf{u}_{2})\mathbf{u}_{2}}=(0,0,1)-\left\{ -\frac{1}{\sqrt{2}}\left( \frac{1}{\sqrt{2}},0,-\frac{1}{\sqrt{2}}\right)-\frac{1}{\sqrt{6}}(-\frac{1}{\sqrt{6}},\sqrt{\frac{2}{3}},-\frac{1}{\sqrt{6}}) \right\}=\left( \frac{1}{3},\frac{1}{3},\frac{1}{3} \right)$$
+	7) Normalizziamo $\mathbf{v}_{3}'$, ottenendo:$$\mathbf{u}_{3}=\frac{\left( \frac{1}{3},\frac{1}{3},\frac{1}{3} \right)}{\sqrt{\frac{1}{3}}}=\left( \frac{1}{\sqrt{3}},\frac{1}{\sqrt{3}},\frac{1}{\sqrt{3}} \right)$$
 	
 	Il lettore verifichi che $\mathbf{u}_{3}$ è ortogonale a $\mathbf{u}_{1},\mathbf{u}_{2}$ ed ha modulo unitario, perciò $\mathbf{u}_{1},\mathbf{u}_{2},\mathbf{u}_{3}$ sono una base ortonormale di $\mathbb{R}^3$, i cui primi due elementi sono una base ortonormale di $V$.
 	
@@ -940,7 +931,7 @@ Lo stesso accade nel prossimo esempio:
 
 
 *Esempio* (3). La derivata si può vedere come operatore lineare tra i seguenti spazi:
-$$L:C^{1}([a,b])\to C([]a,b])\\L:f\mapsto f'$$
+$$L:C^{1}([a,b])\to C([a,b])\\L:f\mapsto f'$$
 (linearità della derivata, Analisi 1).
 
 
@@ -1635,7 +1626,7 @@ Abbiamo così dimostrato un importante risultato:
 *Esempio*: Consideriamo il sistema:
 $${\begin{cases}2x+y+3z=12\\4y-z=7\\5x+8z=24\end{cases}}\quad\implies\quad\mathbf{A}={\begin{pmatrix}2&1&3\\0&4&-1\\5&0&8\end{pmatrix}}$$
 Poichè $|\mathbf{A}|=-1$, il sistema ammette soluzione unica; dall'espressione $x_{i}=\frac{|\mathbf{B}_{i}|}{|\mathbf{A}|}$ abbiamo:
-$$x=-{\begin{vmatrix}12&1&3\\-7&4&-1\\34&0&8\end{vmatrix}}=2\\y=-{\begin{vmatrix}2&12&3\\0&-7&-1\\5&34&8\end{vmatrix}}=-1\\z=-{\begin{vmatrix}2&1&12\\0&4&-7\\5&0&34\end{vmatrix}}=3$$
+$$x=-{\begin{vmatrix}12&1&3\\-7&4&-1\\34&0&8\end{vmatrix}}=2 \\ \\ y=-{\begin{vmatrix}2&12&3\\0&-7&-1\\5&34&8\end{vmatrix}}=-1 \\ \\ z=-{\begin{vmatrix}2&1&12\\0&4&-7\\5&0&34\end{vmatrix}}=3$$
 
 
 #### 5.1.3 **Sistemi omogenei di $n$ equazioni in $n$ incognite**
@@ -1645,8 +1636,7 @@ In questo caso, se $\det\mathbf{A}\ne 0$, l'unica soluzione è $\mathbf{x}=\math
 Viceversa, supponiamo che sia $\det\mathbf{A}=0$. Ciò significa, per il [[#4.4 **Caratteristica di una matrice**|Teorema (8)]], che le colonne di $\mathbf{A}$ $(\mathbf{a}_1,\mathbf{a}_{2},\cdots,\mathbf{a}_{n})$ sono vettori linearmente dipendenti, ossia esistono numeri $x_{1},x_{2},\cdots,x_{n}$, non tutti nulli, tali che: $x_{1}\mathbf{a}_1+x_{2}\mathbf{a}_{2}+\cdots+x_{n}\mathbf{a}_{n}=0$.
 
 Dunque, detto $\mathbf{x}$ il vettore $(x_{1},x_{2},\cdots,x_{n})$, si ha:
-
-$\mathbf{A}\mathbf{x}=(\mathbf{a}_{1}|\mathbf{a}_{2}|\cdots|\mathbf{a}_{n}){\begin{pmatrix}x_{1}\\x_{2}\\ \vdots \\x_{n}\end{pmatrix}}=x_{1}\mathbf{a}_1+x_{2}\mathbf{a}_{2}+\cdots+x_{n}\mathbf{a}_{n}=0$
+$$\mathbf{A}\mathbf{x}=(\mathbf{a}_{1}|\mathbf{a}_{2}|\cdots|\mathbf{a}_{n}){\begin{pmatrix}x_{1}\\x_{2}\\ \vdots \\x_{n}\end{pmatrix}}=x_{1}\mathbf{a}_1+x_{2}\mathbf{a}_{2}+\cdots+x_{n}\mathbf{a}_{n}=0$$
 
 ossia: il sistema $\mathbf{A}\mathbf{x}=\mathbf{0}$ in questo caso ammette almeno una soluzione $\mathbf{x}$ non banale ($\mathbf{x}\ne\mathbf{0}$).
 Si noti che se $\mathbf{A}\mathbf{x}=\mathbf{0}$, si ha anche, $\forall\lambda\in\mathbb{R}$, $\mathbf{A}(\lambda\mathbf{x})=\lambda\mathbf{A}\mathbf{x}=\mathbf{0}$
@@ -2045,16 +2035,17 @@ Quando però tutto viene riletto in termini di fattorizzazione della matrice $\m
 
 Ci serviamo di un *esempio* di $4$ eq. in $5$ incognite, ma lavorando direttamrnte sulla matrice dei coefficienti del sistema, che supponiamo sia:
 
-$\mathbf{A}={\begin{pmatrix}1&3&3&2&0 \\  2&6&9&1&-6 \\  -1&-3&3&0&-2 \\  -1&-3&1&-6&-8\end{pmatrix}}$
+$$\mathbf{A}={\begin{pmatrix}1&3&3&2&0 \\  2&6&9&1&-6 \\  -1&-3&3&0&-2 \\  -1&-3&1&-6&-8\end{pmatrix}}$$
 
 Il primo pivot è $a_{11}=1\ne 0$, per cui le consuete operazioni elementari permettono di produrre zeri nella prima colonna sotto quel pivot; si ottiene:
 
-${\begin{pmatrix}1&3&3&2&0 \\  0&0&3&-3&-6 \\  0&0&6&2&-2 \\  0&0&4&-4&-8\end{pmatrix}}$
+$${\begin{pmatrix}1&3&3&2&0 \\  0&0&3&-3&-6 \\  0&0&6&2&-2 \\  0&0&4&-4&-8\end{pmatrix}}$$
 
 Il secondo pivot è $0$, gli elementi sottostanti sono nulli e lo scambio di righe non può produrre un pivot $\ne 0$.
 Per procedere oltre con l'eliminazione si va al primo elemento non nullo in seconda riga, nelle colonne successive; nell'esempio è $3$ in terza colonna. Annulliamo gli elementi sotto il $3$ con le operazioni: $3^a \ riga-(2\times 2^a \ riga)$ e $4^a \ riga-\left( \frac{4}{3}\times 2^a \ riga \right)$.
+Si ottiene così la matrice:
 
-Si ottiene così la matrice: $\mathbf{U}={\begin{pmatrix}1&3&3&2&0 \\  0&0&3&-3&-6 \\  0&0&0&8&10 \\  0&0&0&0&0\end{pmatrix}}$
+$$\mathbf{U}={\begin{pmatrix}1&3&3&2&0 \\  0&0&3&-3&-6 \\  0&0&0&8&10 \\  0&0&0&0&0\end{pmatrix}}$$
 
 Si considera ora la terza colonna dove si riconosce che il nuovo pivot è $8$.
 Essendoci solo zeri nell'ultima riga, il processo di eliminazione è finito. La forma finale di $\mathbf{U}$ è triangolare alta (in questo caso detta anche <u>trapezoidale alta</u>) con pivot uguali a $1$ (prima riga), $3$ (seconda riga) e $8$ (terza riga) non nulli.
@@ -2099,11 +2090,11 @@ Consideriamo una trasformazione $\mathcal{L}$ da $\mathbb{R}^n$ a $\mathbb{R}^n$
 
 Supponiamo, *per esempio*, che una trasformazione $\mathcal{L}:\mathbb{R}^2\rightarrow\mathbb{R}^3$, rispetto ad una opportuna base, si possa rappresentare mediante la matrice diagonale:
 
-$\mathbf{A}={\begin{pmatrix}c_{1}&0&0 \\  0&c_{2}&0 \\  0&0&c_{3}\end{pmatrix}}$
+$$\mathbf{A}={\begin{pmatrix}c_{1}&0&0 \\  0&c_{2}&0 \\  0&0&c_{3}\end{pmatrix}}$$
 
 ciò significa che la trasformazione $\mathbf{y}=\mathcal{L}(\mathbf{x})$ rispetto a questa base si scrive così:
 
-${\begin{cases}y_{1}=c_{1}x_{1} \\  y_{2}=c_{2}x_{2} \\  y_{3}=c_{3}x_{3}\end{cases}}$
+$${\begin{cases}y_{1}=c_{1}x_{1} \\  y_{2}=c_{2}x_{2} \\  y_{3}=c_{3}x_{3}\end{cases}}$$
 
 Si tratta di un'espressione particolarmente semplice, in cui ogni variabile $y_{i}$ dipende solo dalla variabile $x_{i}$, anzichè da tutte e tre ("separazione di variabili").
 Geometricamente significa che abbiamo scelto un opportuno sistema di riferimento in $\mathbb{R}^3$ (non necessariamente ortogonale), rispetto al quale la trasformazione agisce come una dilatazione di un certo coefficiente $c_{i}$ su ciascun asse.
@@ -2114,24 +2105,18 @@ Supponiamo che $\mathbb{R}^n$ sia riferito alla base canonica $\mathbf{e}^1,\mat
 La matrice $\mathbf{S}=(\mathbf{\tilde{e}}^1|\mathbf{\tilde{e}}^{2}|\cdots|\mathbf{\tilde{e}}^{n})$ ottenuta accostando i vettori (colonna) $\mathbf{\tilde{e}}^1,\mathbf{\tilde{e}}^{2},\cdots,\mathbf{\tilde{e}}^{n}$ rappresenta, nella base canonica, la trasformazione che fa passare da una base all'altra. Infatti, come si verifica subito: $\mathbf{S}\mathbf{e}^i=\mathbf{\tilde{e}}^i\quad (i=1,2,\cdots,n)$
 
 Poichè i vettori $\mathbf{\tilde{e}}^i$ sono indipendenti, $\det\mathbf{S}\ne 0$, quindi $\mathbf{S}$ è invertibile, e possiamo anche scrivere:
-
-								$\mathbf{e}^i=\mathbf{S}^{-1}\mathbf{\tilde{e}}^i$
-
+$$\mathbf{e}^i=\mathbf{S}^{-1}\mathbf{\tilde{e}}^i$$
 Se quindi un vettore di $\mathbb{R}^n$ ha, rispetto alla base canonica, le coordinate $\mathbf{x}=(x_{1},x_{2},\cdots,x_{n})$, nella 
 nuova base avrà coordinate $\mathbf{\tilde{x}}=(\tilde{x}_{1},\tilde{x}_{2},\cdots,\tilde{x}_{n})$ date da:
-
-								$\mathbf{\tilde{x}}=\mathbf{S}^{-1}\mathbf{x}$
-
+$$\mathbf{\tilde{x}}=\mathbf{S}^{-1}\mathbf{x}$$
 Infatti, se la matrice $\mathbf{S}=(s_{ij})$ ha per colonne le rappresentazioni dei vettori $\mathbf{\tilde{e}}^i$ nella base di $\mathbf{e}_{i}$, significa che $s_{ij}=(\mathbf{\tilde{e}}_{j})_{i}$, quindi da:
-
-								$\mathbf{x}=\sum_{j=1}^n \tilde{x}_{j}\mathbf{\tilde{e}}_{j}$
-
+$$\mathbf{x}=\sum_{j=1}^n \tilde{x}_{j}\mathbf{\tilde{e}}_{j}$$
 ricaviamo: $x_{i}=\sum_{j=1}^n \tilde{x}_{j}(\mathbf{\tilde{e}}_{j})_{i}=\sum_{j=1}^n \tilde{x}_{j}s_{ij}$, ossia $\mathbf{x}=\mathbf{S}\mathbf{\tilde{x}}$.
 
 Allora, se $\mathbf{y}=\mathbf{A}\mathbf{x}$ nella base canonica, risulta: $\mathbf{\tilde{y}}=\mathbf{S}^{-1}\mathbf{y}=\mathbf{S}^{-1}\mathbf{A}\mathbf{x}=\mathbf{S}^{-1}\mathbf{A}\mathbf{S}\mathbf{\tilde{x}}$
 e perciò la trasformazione $\mathcal{L}$ nella nuova base è rappresentata dalla matrice:
 
-								$\mathbf{\tilde{A}}=\mathbf{S}^{-1}\mathbf{A}\mathbf{S}$
+$$\mathbf{\tilde{A}}=\mathbf{S}^{-1}\mathbf{A}\mathbf{S}$$
 
 Si dice che due matrici $\mathbf{A},\mathbf{\tilde{A}}$ legate da quest'ultima relazione (con $\mathbf{S}$ ovviamente matrice invertibile) sono **SIMILI**, o **EQUIVALENTI**.
 
@@ -2167,7 +2152,7 @@ In altre parole, ci stiamo chiedendo se esistono particolari vettori sui quali l
 Scrivendo $\mathbf{I}_{n}\mathbf{v}$ al posto di $\mathbf{v}$ possiamo riscrivere l'ultima equazione nella forma: $(\mathbf{A}-\lambda\mathbf{I}_{n})\mathbf{v}=\mathbf{0}$.
 In questa equazione il vettore $\mathbf{v}$ (come lo scalare $\lambda$) è incognito: le componenti del vettore soddisfano perciò un sistema lineare omogeneo $n\times n$. Sappiamo che, perchè esistano vettori $\mathbf{v}$ (non nulli) che risolvono tale equazione, dovrà essere:
 
-								$D(\lambda)=|\mathbf{A}-\lambda\mathbf{I}_{n}|=0$
+$$D(\lambda)=|\mathbf{A}-\lambda\mathbf{I}_{n}|=0$$
 
 *Per esempio*, 
 per $n=2$, se $\mathbf{A}={\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}} \quad \rightarrow \quad {\begin{vmatrix}a_{11}-\lambda &a_{12} \\  a_{21}&a_{22}-\lambda \end{vmatrix}}=\lambda^2-(a_{11}+a_{22})\lambda+a_{11}a_{22}-a_{12}a_{21}=0$
@@ -2176,7 +2161,7 @@ L'ultima equazione è un'equazione algebrica in $\lambda$, di grado $n$, detta *
 Questo polinomio dipende solo dalla trasformazione lineare, e non dal riferimento in cui questa è descritta; in altri termini, non varia se si sostituisce alla matrice $\mathbf{A}$ un'altra matrice ad essa equivalente. Infatti si può scrivere: $\mathbf{S}^{-1}\mathbf{A}\mathbf{S}-\lambda\mathbf{I}=\mathbf{S}^{-1}(\mathbf{A}-\lambda)\mathbf{S}$
 e quindi, usando le proprietà del determinante:
 
-					$|\mathbf{S}^{-1}\mathbf{A}\mathbf{S}-\lambda\mathbf{I}|=|\mathbf{S}^{-1}(\mathbf{A}-\lambda)\mathbf{S}|=\frac{1}{|\mathbf{S}|}\mathbf{A}-\lambda\mathbf{I}|\mathbf{S}|=\mathbf{D}(\lambda)$
+$$|\mathbf{S}^{-1}\mathbf{A}\mathbf{S}-\lambda\mathbf{I}|=|\mathbf{S}^{-1}(\mathbf{A}-\lambda)\mathbf{S}|=\frac{1}{|\mathbf{S}|}\mathbf{A}-\lambda\mathbf{I}|\mathbf{S}|=\mathbf{D}(\lambda)$$
 
 È utile fissare il risultato appena ottenuto:
 
@@ -2253,10 +2238,7 @@ in particolare, uno di essi è ${\begin{pmatrix}1 \\  -i\end{pmatrix}}$. In ques
 
 La relazione tra il problema della diagonalizzabilità di una matrice e quello della ricerca dei suoi autovalori e autovettori è espressa dal seguente:
 
-- #TEOREMA(18). La matrice $\mathbf{A}$ è diagonalizzabile su $\mathbb{K}$ se e solo se $\mathbb{K}^n$ possiede una base di autovettori di $\mathbf{A}$. In tal caso, detti $\mathbf{h}_{1},\mathbf{h}_{2},\cdots,\mathbf{h}_{n}$ gli autovettori di tale base, e $\lambda_{1},\lambda_{2},\cdots,\lambda_{n}$ gli autovalori corrispondenti ($\lambda_{i}\in\mathbb{K}$, non necessariamente distinti), risulta:
-	
-								$\mathbf{A}=\mathbf{S}\mathbf{\Lambda}\mathbf{S}^{-1}$
-	
+- #TEOREMA(18). La matrice $\mathbf{A}$ è diagonalizzabile su $\mathbb{K}$ se e solo se $\mathbb{K}^n$ possiede una base di autovettori di $\mathbf{A}$. In tal caso, detti $\mathbf{h}_{1},\mathbf{h}_{2},\cdots,\mathbf{h}_{n}$ gli autovettori di tale base, e $\lambda_{1},\lambda_{2},\cdots,\lambda_{n}$ gli autovalori corrispondenti ($\lambda_{i}\in\mathbb{K}$, non necessariamente distinti), risulta:$$\mathbf{A}=\mathbf{S}\mathbf{\Lambda}\mathbf{S}^{-1}$$
 	dove $\mathbf{\Lambda}=diag(\lambda_{1},\lambda_{2},\cdots,\lambda_{n})$ e $\mathbf{S}=(\mathbf{h}_{1}|\mathbf{h}_{2}|\cdots|\mathbf{h}_{n})$.
 	
 	*Dimostrazione*:
@@ -2271,25 +2253,13 @@ La relazione tra il problema della diagonalizzabilità di una matrice e quello d
 *Esempio*: Studiamo la diagonalizzabilità o meno della matrice $\mathbf{A}={\begin{pmatrix}1&1 \\  0&2\end{pmatrix}}$
 Per quanto visto, i passi da seguire sono i seguenti:
 
-1) Determiniamo gli autovalori risolvendo l'equazione caratteristica:
-	
-	${\begin{vmatrix}1-\lambda &1 \\  0 & 2-\lambda\end{vmatrix}}=(1-\lambda)(2-\lambda)=0 \ \rightarrow \ \lambda=1,\lambda=2$
-
-2) Determiniamo gli autovettori relativi agli autovalori trovati. Ciò significa risolvere, per ciascun autovalore, il sistema omogeneo:
-	
-	${\begin{pmatrix}1-\lambda &1 \\  0&2-\lambda \end{pmatrix}}{\begin{pmatrix}x \\  y\end{pmatrix}}=0$
-	
+1) Determiniamo gli autovalori risolvendo l'equazione caratteristica:$${\begin{vmatrix}1-\lambda &1 \\  0 & 2-\lambda\end{vmatrix}}=(1-\lambda)(2-\lambda)=0 \ \rightarrow \ \lambda=1,\lambda=2$$
+2) Determiniamo gli autovettori relativi agli autovalori trovati. Ciò significa risolvere, per ciascun autovalore, il sistema omogeneo:$${\begin{pmatrix}1-\lambda &1 \\  0&2-\lambda \end{pmatrix}}{\begin{pmatrix}x \\  y\end{pmatrix}}=0$$
 	Per $\lambda=1$: $\quad{\begin{cases}y=0 \\  y=0\end{cases}}\quad$ perciò gli autovettori sono $(x,0)$; uno di essi è $(1,0)$.
 	Per $\lambda=2$: $\quad{\begin{cases}-x+y=0 \\  0=0\end{cases}}\quad$ perciò gli autovalori sono $(x,x)$; uno di essi è $(1,1)$.
 
-3) Osserviamo ora che i due autovettori $(1,0),(1,1)$ sono indipendenti, perciò formano una base di $\mathbb{R}^2$. Pertanto $\mathbf{A}$ è diagonalizzabile, con:
-	
-	$\mathbf{\Lambda}={\begin{pmatrix}1&0 \\  0&2\end{pmatrix}},\quad\mathbf{S}={\begin{pmatrix}1&1 \\  0&1\end{pmatrix}}$
-	
-	calcolando anche $\mathbf{S}^{-1}={\begin{pmatrix}1&-1 \\  0&1\end{pmatrix}}$ si può scrivere la relazione $\mathbf{A}=\mathbf{S}\mathbf{\Lambda}\mathbf{S}^{-1}$:
-	
-	${\begin{pmatrix}1&1 \\  0&2\end{pmatrix}}={\begin{pmatrix}1&1 \\  0&1\end{pmatrix}}{\begin{pmatrix}1&0 \\  0&2\end{pmatrix}}{\begin{pmatrix}1&-1 \\  0&1\end{pmatrix}}$
-
+3) Osserviamo ora che i due autovettori $(1,0),(1,1)$ sono indipendenti, perciò formano una base di $\mathbb{R}^2$. Pertanto $\mathbf{A}$ è diagonalizzabile, con:$$\mathbf{\Lambda}={\begin{pmatrix}1&0 \\  0&2\end{pmatrix}},\quad\mathbf{S}={\begin{pmatrix}1&1 \\  0&1\end{pmatrix}}$$
+	calcolando anche $\mathbf{S}^{-1}={\begin{pmatrix}1&-1 \\  0&1\end{pmatrix}}$ si può scrivere la relazione $\mathbf{A}=\mathbf{S}\mathbf{\Lambda}\mathbf{S}^{-1}$:$${\begin{pmatrix}1&1 \\  0&2\end{pmatrix}}={\begin{pmatrix}1&1 \\  0&1\end{pmatrix}}{\begin{pmatrix}1&0 \\  0&2\end{pmatrix}}{\begin{pmatrix}1&-1 \\  0&1\end{pmatrix}}$$
 Abbiamo così diagonalizzato la matrice $\mathbf{A}$.
 
 
@@ -2324,10 +2294,7 @@ Arriviamo così al seguente:
 	
 	*Dimostrazione*:
 	
-	Infatti, se la matrice è diagonalizzabile, $\mathbb{K}^n$ ha una base di autovettori di $\mathbf{A}$. Ora, se $\lambda_{1},\lambda_{2},\cdots,\lambda_{k}$ sono gli autovalori distinti di $\mathbf{A}$ (se $\mathbb{K}=\mathbb{R}$ reali perchè $\mathbf{A}$ è diagonalizzabile), ciascun autospazio fornisce $d_{j}$ autovettori indipendenti tra loro (per definizione di molteplicità geometrica), e indipendenti da quelli degli altri autospazi (per il Teorema precedente, punto (a)). Il numero totale di autovettori indipendenti è quindi:
-	
-									$\sum_{j=1}^k d_{j}$
-	
+	Infatti, se la matrice è diagonalizzabile, $\mathbb{K}^n$ ha una base di autovettori di $\mathbf{A}$. Ora, se $\lambda_{1},\lambda_{2},\cdots,\lambda_{k}$ sono gli autovalori distinti di $\mathbf{A}$ (se $\mathbb{K}=\mathbb{R}$ reali perchè $\mathbf{A}$ è diagonalizzabile), ciascun autospazio fornisce $d_{j}$ autovettori indipendenti tra loro (per definizione di molteplicità geometrica), e indipendenti da quelli degli altri autospazi (per il Teorema precedente, punto (a)). Il numero totale di autovettori indipendenti è quindi:$$\sum_{j=1}^k d_{j}$$
 	D'altro canto $d_{j}<m_{j}$ e $\sum_{j=1}^k m_{j}=n$; perciò l'unica possibilità per avere $n$ autovettori reali e indipendenti è che sia $d_{j}=m_{j} \quad \forall j$, quindi gli autovalori sono regolari.
 	Viceversa, supponiamo ora che gli autovalori $\lambda_{1},\lambda_{2},\cdots,\lambda_{k}$ siano tutti regolari, quindi ogni autospazio fornisce $m_{j}$ autovettori indipendenti tra loro (e indipendenti da quelli degli altri autospazi). In conclusione, il numero totale di autovettori indipendenti è $\sum_{j=1}^k m_{j}=n$, dunque $\mathbb{K}^n$ ha una base di autovettori di $\mathbf{A}$.
 
@@ -2360,11 +2327,7 @@ Dal Teorema precedente segue in particolare che se una matrice reale ha tutti gl
 
 Una classe particolare di matrici reali che, come vedremo, risultano <mark class="hltr-yellow">sempre diagonalizzabili</mark>, è quella delle **matrici simmetriche**. Per discutere questo risultato dobbiamo prima introdurre un'altra classe di matrici che giocano un ruolo importante, quello delle **matrici ortogonali**.
 
-- #DEFINIZIONE(21). Una matrice $\mathbf{A}$ reale di tipo $(n,n)$ si dice **ortogonale** se:
-	
-							$\mathbf{A}\cdot\mathbf{A}^\top=\mathbf{A}^\top\cdot\mathbf{A}=\mathbf{I}$
-	
-	ossia se $\mathbf{A}$ è una matrice non singolare la cui inversa coincide con la trasposta.
+- #DEFINIZIONE(21). Una matrice $\mathbf{A}$ reale di tipo $(n,n)$ si dice **ortogonale** se:$$\mathbf{A}\cdot\mathbf{A}^\top=\mathbf{A}^\top\cdot\mathbf{A}=\mathbf{I}$$ossia se $\mathbf{A}$ è una matrice non singolare la cui inversa coincide con la trasposta.
 
 [[#4.1 **L'algebra delle matrici**|Ricordiamo]] che la trasposta $\mathbf{A}^\top$ di una matrice $\mathbf{A}$ è quella che si ottiene scambiando le righe con le colonne. Perciò se $\mathbf{A}=(a_{ij})$, $\mathbf{A}^\top=(a_{ji})$.
 Inoltre, se $\mathbf{A},\mathbf{B}$ sono due matrici $(n,n)$, vale la proprietà $(\mathbf{A}\mathbf{B})^\top=\mathbf{B}^\top\mathbf{A}^\top$.
@@ -2404,10 +2367,7 @@ Inoltre, se $\mathbf{A},\mathbf{B}$ sono due matrici $(n,n)$, vale la proprietà
 	
 	
 	d. Con le notazioni del prodotto righe per colonne, il prodotto scalare $\mathbf{x}\cdot\mathbf{y}$ è $\mathbf{x}^\top\mathbf{y}$, quello dei trasformati è $\quad(\mathbf{A}\mathbf{x})^\top\cdot(\mathbf{A}\mathbf{y})=\mathbf{x}^\top\mathbf{A}^\top\mathbf{A}\mathbf{y}=\mathbf{x}^\top\mathbf{I}_{n}\mathbf{y}=\mathbf{x}^\top\mathbf{y}$
-	quindi il prodotto scalare si conserva; in particolare allora si conserva il modulo dei vettori:
-		
-						$|\mathbf{A}\mathbf{x}|^2=(\mathbf{A}\mathbf{x})^\top(\mathbf{A}\mathbf{x})=\mathbf{x}^\top\mathbf{x}=|\mathbf{x}|^2$
-
+	quindi il prodotto scalare si conserva; in particolare allora si conserva il modulo dei vettori:$$|\mathbf{A}\mathbf{x}|^2=(\mathbf{A}\mathbf{x})^\top(\mathbf{A}\mathbf{x})=\mathbf{x}^\top\mathbf{x}=|\mathbf{x}|^2$$
 
 Se $n=2,3$ la conservazione del prodotto scalare ha il significato geometrico di conservazione degli angoli e delle lunghezze. Geometricamente, le trasformazioni lineari che conservano gli angoli e lunghezze sono le rotazioni rispetto all'origine, eventualmente accompagnate da una riflessione (rispetto ad una retta, nel piano; rispetto a un piano, nello spazio), ad eccezione delle traslazioni in quanto non sono trasformazioni lineari.
 Precisamente, si osserva che le trasformazioni lineari che rappresentano una rotazione rispetto all'origine senza alcuna riflessione sono rappresentate da matrici ortogonali aventi $\det=1$; queste matrici si chiamano ortogonali speciali, o comunemente **matrici di rotazione**.
@@ -2418,11 +2378,7 @@ Quest'ultimo fatto ci sarà utile nelle applicazioni geometriche della diagonali
 
 Possiamo ora enunciare l'importante:
 
-- #TEOREMA(22). Sia $\mathbf{A}$ una matrice reale e simmetrica. Allora $\mathbf{A}$ è diagonalizzabile, con una matrice di passaggio ortogonale, ossia:
-		
-								$\mathbf{A}=\mathbf{M}\mathbf{\Delta}\mathbf{M}^\top$
-	
-	con $\mathbf{\Delta}$ diagonale e $\mathbf{M}$ ortogonale. In particolare, ciò significa che $\mathbb{R}^n$ possiede una base ortonormale di autovettori di $\mathbf{A}$.
+- #TEOREMA(22). Sia $\mathbf{A}$ una matrice reale e simmetrica. Allora $\mathbf{A}$ è diagonalizzabile, con una matrice di passaggio ortogonale, ossia:$$\mathbf{A}=\mathbf{M}\mathbf{\Delta}\mathbf{M}^\top$$con $\mathbf{\Delta}$ diagonale e $\mathbf{M}$ ortogonale. In particolare, ciò significa che $\mathbb{R}^n$ possiede una base ortonormale di autovettori di $\mathbf{A}$.
 
 
 Ricordiamo esplicitamente come si costruiscono le matrici $\mathbf{M}$ e $\mathbf{\Delta}$:

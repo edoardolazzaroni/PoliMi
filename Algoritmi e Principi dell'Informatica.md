@@ -508,10 +508,10 @@ Quindi il linguaggio generato da una grammatica è costituito da tutte e sole le
 
 Una volta definite cosa siano le grammatiche, è possibile classificarle in base alle loro proprietà e in base alla forma ammessa per le produzioni. Tale classificazione viene anche detta <mark class="hltr-yellow">Gerarchia di Chomsky</mark>, tramite cui si dividono le grammatiche in quattro categorie:
 
-- Tipo 0 (NON RISTRETTE): sono grammatiche definite come nella definizione generale, ovvero grammatiche che non possiedono nessuna restrizione nel tipo di produzione;
-- Tipo 1 (CONTESTUALI): sono grammatiche a cui si introduce il vincolo per cui le produzioni possono essere solo nella forma $αAβ →αγβ$, dove $α,β,γ ∈V$ e $A ∈V_N$, con $γ ̸= ε$; inoltre, la derivazione $S →ε$ è consentita solo se $S$ non appare a destra in nessuna regola di derivazione;
-- Tipo 2 (NON CONTESTUALI): sono grammatiche a cui si introduce il vincolo per cui ad ogni produzione $α→β ∈P$ si verifica che $|α| = 1$ (quindi $α∈V_N$) e $β ∈V^∗$;
-- Tipo 3 (REGOLARI): sono grammatiche a cui si introduce il vincolo per cui ad ogni produzione $α →β ∈P$ si verifica che $|α | = 1$ (quindi $α ∈V_N$) e che $β$ sia in una sola delle seguenti forme: $aB, Ba, a$ oppure $ε$, con $a ∈V_T$ e $B ∈V_N$; inoltre, la derivazione $S →ε$ è consentita solo se $S$ non appare a destra in nessuna regola di derivazione.
+- Tipo 0 (<u>NON RISTRETTE</u>): sono grammatiche definite come nella definizione generale, ovvero grammatiche che non possiedono nessuna restrizione nel tipo di produzione;
+- Tipo 1 (<u>CONTESTUALI</u>): sono grammatiche a cui si introduce il vincolo per cui le produzioni possono essere solo nella forma $αAβ →αγβ$, dove $α,β,γ ∈V$ e $A ∈V_N$, con $γ ̸= ε$; inoltre, la derivazione $S →ε$ è consentita solo se $S$ non appare a destra in nessuna regola di derivazione;
+- Tipo 2 (<u>NON CONTESTUALI</u>): sono grammatiche a cui si introduce il vincolo per cui ad ogni produzione $α→β ∈P$ si verifica che $|α| = 1$ (quindi $α∈V_N$) e $β ∈V^∗$;
+- Tipo 3 (<u>REGOLARI</u>): sono grammatiche a cui si introduce il vincolo per cui ad ogni produzione $α →β ∈P$ si verifica che $|α | = 1$ (quindi $α ∈V_N$) e che $β$ sia in una sola delle seguenti forme: $aB, Ba, a$ oppure $ε$, con $a ∈V_T$ e $B ∈V_N$; inoltre, la derivazione $S →ε$ è consentita solo se $S$ non appare a destra in nessuna regola di derivazione.
 
 
 #Figura(3) *Gerarchia di Chomsky*:
@@ -596,7 +596,7 @@ Le espressioni regolari seguono la stessa idea dei sistemi di pattern, ma hanno 
 ## **Computabilità**
 
 
-In questa sezione si cercherà di rispondere alla domanda: quali problemi possono essere affrontati e risolti mediante gli automi analizzati? Si ricordi che automi e grammatiche, pur essendo modelli matematici, si possono considerare dispositivi meccanici per la risoluzione di problemi e che esistono formalismi che hanno un potere espressivo maggiore di altri, ossia sono in grado di riconoscere una classe di linguaggi che altri formalismi non riescono a riconoscere. Inoltre, si ricordi che, nessun formalismo è più potente delle macchine di Turing, sia dal punto di vista del riconoscimento che della traduzione di linguaggi e, per tanto, sono detti formalismi massimi.
+In questa sezione si cercherà di rispondere alla domanda: <u>quali problemi possono essere affrontati e risolti mediante gli automi analizzati</u>? Si ricordi che automi e grammatiche, pur essendo modelli matematici, si possono considerare dispositivi meccanici per la risoluzione di problemi e che esistono formalismi che hanno un potere espressivo maggiore di altri, ossia sono in grado di riconoscere una classe di linguaggi che altri formalismi non riescono a riconoscere. Inoltre, si ricordi che, nessun formalismo è più potente delle macchine di Turing, sia dal punto di vista del riconoscimento che della traduzione di linguaggi e, per tanto, sono detti formalismi massimi.
 
 
 ### **5.1 Formalizzazione dei Problemi**
@@ -612,7 +612,7 @@ Ovvero il linguaggio formato da una stringa e la sua traduzione, separati dal si
 
 ### **5.2 Tesi di Church**
 
-Le macchine di Turing, come visto in precedenza, sono il formalismo più potente che si ha a disposizione per il calcolo computazionale: ogni programma eseguibile da un calcolatore moderno può essere eseguito anche da una macchina di Turing. Dunque, le macchine di Turing hanno la stessa espressività dei linguaggi di programmazione ad alto livello, detti anche Turing completi.
+<u>Le macchine di Turing</u>, come visto in precedenza, sono <u>il formalismo più potente che si ha a disposizione per il calcolo computazionale</u>: ogni programma eseguibile da un calcolatore moderno può essere eseguito anche da una macchina di Turing. Dunque, le macchine di Turing hanno la stessa espressività dei linguaggi di programmazione ad alto livello, detti anche Turing completi.
 
 Più formalmente, data una MT $M$, è possibile costruire un programma, scritto in un determinato linguaggio di programmazione (come C, Java ecc...), che simuli il comportamento di $M$, purchè il calcolatore disponga di una quantità di memoria sufficiente durante l’esecuzione. Inoltre, dato un programma scritto in un determinato linguaggio di programmazione, è possibile costruire una MT $M$ che calcoli la stessa funzione calcolata dal programma.
 
@@ -624,7 +624,7 @@ In base a questo risultato si può affermare che, se si riesce a dimostrare che 
 
 Si introduce ora il concetto di **algoritmo**, centrale nell’informatica. Per algoritmo si intende la procedura di risoluzione di un problema mediante un dispositivo automatico di calcolo. Gli algoritmi si possono anche intendere come un metodo astratto di descrizione dei programmi eseguibili, ovvero una sequenza di comandi che, una volta eseguiti, portano alla risoluzione del problema.
 
-Ogni algoritmo ha le seguenti proprietà:
+Ogni algoritmo ha le seguenti **proprietà**:
 
 1. Un algoritmo deve contenere una sequenza finita di istruzioni;
 2. Ogni istruzione deve essere immediatamente eseguibile da qualche procedimento meccanico di calcolo, ossia deve esistere un processore che sia in grado di comprendere univocamente le istruzioni e di eseguirle producendo risultati precisi ed inequivocabili;
@@ -648,7 +648,7 @@ Grazie alla seconda parte della tesi di Church si può affermare che è possibil
 
 Le macchine di Turing possono essere viste come dei calcolatori astratti, specializzati nella risoluzione di un solo problema e non porgrammabili. Ci si pone quindi la domanda: le MT sono in grado di simulare i calcolatori programmabili e di risolvere i problemi da $\mathbb{N}$ a $\mathbb{N}$?
 
-Per poter risondere a tale domanda, si noti innanzitutto che dato un qualsiasi insieme $S$, questo può essere enumerato algoritmicamente se è possibile stabilire una biiezione fra l’insieme $S$ e l’insieme dei numeri naturali $\mathbb{N}$, calcolabile attraverso un algoritmo o da una MT. Alla stessa maniera è possibile enumerare algoritmicamente l’insieme delle MT tramite una biiezione $E : \left\{MT\right\}↔\mathbb{N}$. Tale biiezione è implementabile da un algoritmo che riceve in ingresso un numero $n$ e ritorna la $n$-esima macchina di Turing. Un’enumerazione calcolabile da una MT viene chiamata Gödelizzazione, mentre il numero naturale biiettivamente associato da tale enumerazione ad una MT è detto numero di Gödel della MT.
+Per poter risondere a tale domanda, si noti innanzitutto che dato un qualsiasi insieme $S$, questo può essere enumerato algoritmicamente se è possibile stabilire una biiezione fra l’insieme $S$ e l’insieme dei numeri naturali $\mathbb{N}$, calcolabile attraverso un algoritmo o da una MT. Alla stessa maniera è possibile enumerare algoritmicamente l’insieme delle MT tramite una biiezione $E : \left\{MT\right\}↔\mathbb{N}$. Tale biiezione è implementabile da un algoritmo che riceve in ingresso un numero $n$ e ritorna la $n$-esima macchina di Turing. Un’enumerazione calcolabile da una MT viene chiamata <u>Gödelizzazione</u>, mentre il numero naturale biiettivamente associato da tale enumerazione ad una MT è detto <u>numero di Gödel</u> della MT.
 
 Inoltre, è noto che una MT $M$ può risolvere una funzione $f_M : D→R$, con $D$ ed $R$ opportunamente codificati nell’alfabeto di $M$, dunque si indicherà con $f_y$ la funziuone calcolata dalla $y$-esima macchina di Turing, indicata con $M_y = E(y)$.
 
@@ -694,7 +694,7 @@ Quando si scrive un programma, ci sono diverse proprietà che si vorebbero garan
 
 #Figura(5) *Gerarchia dei problemi*
 
-![[Algoritmi e Principi dell'Informatica-1779647450525.webp|396]]
+![[Algoritmi e Principi dell'Informatica-1779647450525.webp|475]]
 
 
 - #TEOREMA(12) **Halting Problem**: nessuna MT può calcolare la funzione $g : \mathbb{N} ×\mathbb{N} →\left\{0,1\right\}$ definita nel seguente modo: $g(x,y) =$ `if` $f_y(x) = ⊥$ `then` $1$ `else` $0$
@@ -775,7 +775,7 @@ Si noti che tutte le inclusioni sono strette.
 
 -  #TEOREMA(20) **di Rice**: Sia $F$ un insieme generico di funzioni computabili. L’insieme $S= \left\{x |f_x ∈F\right\}$degli indici delle MT che calcolano le funzioni di $F$, è ricorsivo se e solo se $F= ∅$ oppure $F$ è l’insieme di tutte le funzioni computabili.
 
-Il Teorema di Rice ha un forte impatto pratico negativo, in quanto afferma che in tutti i casi non banali, $S$ **non è decidibile**. Non è quindi possibile stabilire algoritmicamente se un dato algoritmo sia in grado di risolvere un determinato problema, nè se due programmi siano equivalenti (ossia se calcolino la stessa funzione). Il grande impatto pratico del Teorema di Rice deriva dal fatto che il concetto di sottoinsieme $F$ di funzioni computabili è un’espressione formale del concetto generale di proprietà di problemi risolvibili: una proprietà degli elementi di un insieme è un sottoinsieme dell’insieme dato e una funzione computabile è una formalizzazione del concetto di problema risolvibile; quindi, il Teorema di Rice efferma che non è possibile stabilire se un determinato algoritmo risolve un problema pur risolvibile che goda di una qualsiasi proprietà non banale.
+Il Teorema di Rice ha un forte impatto pratico negativo, in quanto afferma che in tutti i casi non banali, $S$ **non è decidibile**. Non è quindi possibile stabilire algoritmicamente se un dato algoritmo sia in grado di risolvere un determinato problema, nè se due programmi siano equivalenti (ossia se calcolino la stessa funzione). Il grande impatto pratico del Teorema di Rice deriva dal fatto che il concetto di sottoinsieme $F$ di funzioni computabili è un’espressione formale del concetto generale di proprietà di problemi risolvibili: una proprietà degli elementi di un insieme è un sottoinsieme dell’insieme dato e una funzione computabile è una formalizzazione del concetto di problema risolvibile; quindi, il Teorema di Rice afferma che non è possibile stabilire se un determinato algoritmo risolve un problema pur risolvibile che goda di una qualsiasi proprietà non banale.
 
 
 
@@ -812,7 +812,7 @@ La sintassi del linguaggio definisce le sequenze ammissibili di simboli sull’a
 
 #Figura(7) *Tabella della verità dei connettivi logici*
 
-![[Algoritmi e Principi dell'Informatica-1779876036792.webp|408]]
+![[Algoritmi e Principi dell'Informatica-1779876036792.webp|453]]
 
 
 Una volta introdotte le formule ben formate, è possibile definire le sottoformule, ovvero una parte di una *fbf* che è a sua volta una *fbf*. L’insieme $Stfm(F)$ delle sottoformule di $F$ è definito come il più piccolo insieme di formule tale che:
@@ -843,7 +843,7 @@ Dal concetto di interpretazione, si possono definire le seguenti proprietà dell
 
 Un insieme di formule $F$ comporta logicamente una formula $G$ o, equivalentemente, una formula $G$ è una conseguenza logica di un insieme di formule $F$, se ogni modello di $F$ è anche un modello di $G$ e si scrive con $F⊨ G$. Dopo aver stabilito una corrispondenza semantica fra due formule logiche, è possibile anche stabilire una relazione di equivalenza fra due formule logiche, relazione che vale solamente se la corrispondenza fra le due formule è biunivoca, ovvero se vale sia $F ⊨ G$ che $G⊨ F$: una tale relazione si rappresenta con la scrittura $F ≡G$.
 
-Esistono innumerevoli equivalenze notevoli:
+Esistono innumerevoli <u>equivalenze notevoli</u>:
 
 $F ∧F ≡F$
 $F ∨F ≡F$
@@ -997,7 +997,7 @@ Tramite questa logica, si possono scrivere formule che risolvono il problema del
 Si può dimostrare che, data una qualsiasi formula $F$ appartenente alla logica monadica del secondo ordine, è possibile costruire un automa a stati finiti che accetta lo stesso linguaggio $L$ definito da $F$ e, viceversa, dato un qualsiasi automa a stati finiti, è possibile enunciare una formula che riconosce lo stesso linguaggio. Di conseguenza, si può affermare che la classe dei linguaggi definibili dalle formule della logica monadica del secondo ordine coincide con i linguaggi regolari.
 
 #Figura(8) *Gerarchia dei linguaggi*
-![[Algoritmi e Principi dell'Informatica-1779879393076.webp|546]]
+![[Algoritmi e Principi dell'Informatica-1779879393076.webp|654]]
 
 
 ### **6.5 Logica per la descrizione di Proprietà**
@@ -1227,7 +1227,7 @@ All’inizio di ogni iterazione del ciclo `for`, il cui indice è $j$, la sottos
 
 Si analizza ora il tempo di esecuzione della procedura insertion sort: per ogni $j = 2,3,...,n$ in cui $n$ = `A.length`, si indica con $t_j$ il numero di volte che il test del ciclo `while` nella riga 5 viene eseguito per quel determinato valore di $j$.
 
-#Figura(12)
+#Figura(12).
 ![[tabella insertion sort.webp|506]]
 
 Ad ogni riga di codice viene associato un costo $c_i$ che va moltiplicato per il numero di volte che tale riga viene eseguita. Il tempo totale di esecuzione si calcola, dunque, sommando i vari contributi di tempo di ogni riga, ottenendo così l’espressione di $T(n)$:
