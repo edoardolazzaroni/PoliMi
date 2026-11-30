@@ -1153,7 +1153,7 @@ Dunque, è possibile definire la funzione $l(i) = if i \ne 0$ `then`$⌊\log_{2}
 
 Alla stessa maniera, è possibile calcolare i costi relativi allo spazio, introducendo la variabile $m$ definita come l’indirizzo più alto della cella di memoria a cui si fa accesso durante l’esecuzione del programma, e la variabile $M_i$ che rappresenta il valore assoluto più grande immagazzianto in $M[i]$ durante l’esecuzione.
 La complessità spaziale logaritmica si definisce quindi con la seguente formula:
-$\sum_{i=0}^m l(M_i)$
+$$\sum_{i=0}^m l(M_i)$$
 
 
 #Figura(11) *Tabella: costi logaritmici delle istruzioni macchina RAM*
@@ -1304,19 +1304,16 @@ L’algoritmo calcola, in riga 2, un indice $q$, che serve a suddividere l’arr
 Una volta suddiviso l’array $A$ in sottoarray di dimensione minima, viene chiamata la procedura `merge`, precedentemente analizzata.
 
 Come si può facilmente osservare, la procedura `mergeSort` è definita in maniera ricorsiva, quindi l’analisi delle prestazioni temporali diventa leggermente più complessa: infatti, si deve necessariamente far uso di un’equazione di ricorrenza, che esprime il tempo di esecuzione totale di un problema di dimensione $n$, in funzione del tempo di esecuzione per input più piccoli. Se la dimensione del problema diventa sufficientemente piccola, per esempio $n≤c$ per qualche costante $c$, la soluzione del problema è diretta e richiede un tempo di esecuzione costante, indicata con $Θ(1)$. Si suppone, inoltre, che il problema originario venga suddiviso in $a$ sottoproblemi, tutti di dimensione $1/b$ volte la dimensione del problema originario. Dunque, è necessario un tempo $T(n/b)$ per risolvere un sottoproblema di dimensione $n/b$ e un tempo $aT(n/b)$ per risolverli tutti. Infine, se si impiega un tempo $D(n)$ per suddividere il problema in $a$ sottoproblemi e un tempo $C(n)$ per fonderne le soluzioni, si ottiene la ricorrenza:
-
-					$T(n) = \begin{cases} Θ(1) & \mbox{if n≤c} \\aT(n/b) + D(n) + C(n) & \mbox{else} \end{cases}$
+$$T(n) = \begin{cases} Θ(1) & \mbox{if n≤c} \\aT(n/b) + D(n) + C(n) & \mbox{else} \end{cases}$$
 
 Per trovare ora il tempo di esecuzione $T(n)$ nel caso peggiore si può ragionare come segue. Nel caso in cui i sottoarray abbiano cardinalità uno, la soluzione è diretta, quindi viene impiegato un tempo costante per risolvere il problema, mentre se i sottoarray hanno $n>1$ elementi, si suddivide il tempo di esecuzione impostando $D(n) = Θ(1)$, in quanto si impiega un tempo costante per calcolare il centro di un array, $C(n) = Θ(n)$, in quanto si è già precedentemente dimostrato che la procedura `merge` impieghi un tempo lineare per la fusione delle soluzioni, e infine si pone $a= b= 2$, in quanto si suddivide ricorsivamente il problema in due sottoproblemi di uguale dimensione. Con questo ragionamento, la ricorrenza assume l’espressione:
-
-					$T(n) = \begin{cases} Θ(1) & \mbox{if n=1} \\2T(n/2) + Θ(n) + Θ(1) & \mbox{if n>1} \end{cases}$
+$$T(n) = \begin{cases} Θ(1) & \mbox{if n=1} \\2T(n/2) + Θ(n) + Θ(1) & \mbox{if n>1} \end{cases}$$
 
 Si può facilmente dimostrare (analiticamente oppure tramite il Teorema dell’espreto, di cui si discuterà successivamente) che tale equazione ha soluzione $T(n) = Θ(n log_2 n)$, che rappresenta il tempo di esecuzione dell’algoritmo `mergeSort` nel caso pessimo. 
 Si può osservare come tale algoritmo sia decisamentemigliore rispetto all’`insertionSort`, il cui tempo di esecuzione nel caso passimo è $Θ(n^2)$.
 
 Un modo per comprendere meglio come mai la complessità temporale del `mergeSort` sia proprio $Θ(n log_2 n)$, si riscrive la ricorrenza nel seguente modo:
-
-					$T(n) = \begin{cases} c & \mbox{if n=1} \\2T(n/2) + cn+ c & \mbox{if n>1} \end{cases}$
+$$T(n) = \begin{cases} c & \mbox{if n=1} \\2T(n/2) + cn+ c & \mbox{if n>1} \end{cases}$$
 
 in cui la costante $c$ rappresenta sia il tempo richiesto per risolvere i problemi di dimensione 1, sia il tempo per elemento dell’array dei passi divide e combina. Si può costruire un albero di ricorsione, in cui ogni ramo rappresenti una metà dell’array precedente e ogni foglia sia un array di dimensione unitaria.
 Il primo livello (in alto) ha un costo totale di $cn$, il secondo livello ha un costo totale di $cn/2+cn/2 = cn$ e così via fino all’ultimo livello, con costo totale di $n+ n+...+ n$ ($c$ volte), quindi di $cn$. In generale, il livello $i$ ha $2^i$ nodi, ciascuno dei quali ha un costo di $c(n/2^i)$, quindi, il numero totale di livelli dell’albero di ricorsione è $log_2 n+ 1$, con $n$ la dimensione dell’input. Dunque, per calcolare il costo totale, basta sommare i costi di tutti i livelli, ottenendo $cn(log_2 n+ 1) = cn(log_2 n) + cn$, ovvero $Θ(n log_2 n)$.
