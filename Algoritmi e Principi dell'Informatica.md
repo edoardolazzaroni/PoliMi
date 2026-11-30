@@ -1153,8 +1153,7 @@ Dunque, è possibile definire la funzione $l(i) = if i \ne 0$ `then`$⌊\log_{2}
 
 Alla stessa maniera, è possibile calcolare i costi relativi allo spazio, introducendo la variabile $m$ definita come l’indirizzo più alto della cella di memoria a cui si fa accesso durante l’esecuzione del programma, e la variabile $M_i$ che rappresenta il valore assoluto più grande immagazzianto in $M[i]$ durante l’esecuzione.
 La complessità spaziale logaritmica si definisce quindi con la seguente formula:
-
-								$\sum_{i=0}^m l(M_i)$
+$\sum_{i=0}^m l(M_i)$
 
 
 #Figura(11) *Tabella: costi logaritmici delle istruzioni macchina RAM*
