@@ -898,12 +898,13 @@ Nella scrittura di formule appartenenti alla logica del primo ordine, c’è un�
 
 **Semantica**: come per il caso della logica proposizionale, anche la logica del primo ordine ha una semantica basata sul concetto di interpretazione: un’interpretazione $I$ di un alfabeto $A$ è un dominio non vuoto $D$ (indicato anche con $|I|$) e una funzione che che associa ogni costante $c ∈A$ a un oggetto $c_I ∈D$, ogni simbolo $n$-ario di funzione $f ∈A$ a una funzione $f_I : D^n →D$ e ogni simbolo $n$-ario di predicato $p∈A$ a una relazione $p_I ⊆D×D×...×D$ $n$ volte. Prima di poter assegnare un significato alle formule, va definito il significato di ogni termine, indicato con $ϕ_I(t)$ con til termine a cui dare singificato nell’interpretazione $I$.
 
-$ϕ$ è induttivamente definito nel seguente modo:
+$\phi$ è induttivamente definito nel seguente modo:
 1. $c_I$ se $t$ è una costante $c$;
-2. $ϕ(X)$ se $t$ è una variabile $X$;
-3. $f_I(ϕ_I(t_1),...,ϕ_I(t_n))$ se $t$ è nella forma $f(t_1,...,t_n)$.
+2. $\phi(X)$ se $t$ è una variabile $X$;
+3. $f_I(\phi_I(t_1),...,\phi_I(t_n))$ se $t$ è nella forma $f(t_1,...,t_n)$.
 
-Ora, sia $ϕ$ una valutazione, $X$ una variabile, $I$ un’interpretazione e $c_I ∈|I|$, allora $ϕ[X →c_I]$ è una valutazione identica a $ϕ$, eccetto per il fatto che mappa $X$ in $c_I$. Il significato di una formula, quindi,è un valore di verità che è definito induttivamente. Dunque la scrittura $I ⊨ϕ F$, che si legge $F$ *è vero rispetto all’interpretazione* $I$ *e al significato* $ϕ$, vale nei seguenti casi:
+Ora, sia $ϕ$ una valutazione, $X$ una variabile, $I$ un’interpretazione e $c_I ∈|I|$, allora $\phi[X →c_I]$ è una valutazione identica a $\phi$, eccetto per il fatto che mappa $X$ in $c_I$. Il significato di una formula, quindi,è un valore di verità che è definito induttivamente. Dunque la scrittura $I ⊨ϕ F$, che si legge $F$ *è vero rispetto all’interpretazione* $I$ *e al significato* $ϕ$, vale nei seguenti casi:
+
 - $I ⊨ϕ p(t_1,...,t_n)$ se e solo se $<ϕ_I(t_1),...,ϕI(t_n) >∈p_I$;
 - $I ⊨ϕ ¬F$ se e solo se $I ⊭ϕ F$;
 - $I ⊨ϕ (F ∧G)$ se e solo se $I ⊨ϕ F$ e $I ⊨ϕ G$;
@@ -913,13 +914,13 @@ Ora, sia $ϕ$ una valutazione, $X$ una variabile, $I$ un’interpretazione e $c_
 - $I ⊨ϕ ∀X(F)$ se e solo se $I ⊨ϕ[X→c_I ] F$ per ogni $c_I ∈|I|$;
 - $I ⊨ϕ ∃X(F)$ se e solo se $I ⊨ϕ[X→c_I ] F$ per qualche $c_I ∈|I|$.
 
-Se $F$ è una formula chiusa, il suo significato dipende solamente dall’interpretazione $I$, che viene detta modello per $F$ $(I ⊨ F)$ se e solo se per ogni valutazione $ϕ$ si ha che $I ⊨ϕ F$. Inoltre, se $F$ è un insieme di formule, un’interpretazione è modello di $F$ se e solo se tale interpretazione è modello per ogni $F ∈F$.
+Se $F$ è una formula chiusa, il suo significato dipende solamente dall’interpretazione $I$, che viene detta modello per $F$ $(I ⊨ F)$ se e solo se per ogni valutazione $ϕ$ si ha che $I ⊨ϕ F$. Inoltre, se $F$ è un insieme di formule, un’interpretazione è modello di $F$ se e solo se tale interpretazione è modello per ogni $F \in F$.
 
 La relazione di conseguenza logica $⊨$ tra insiemi di formule e formule può essere estesa anche per la logica del primo ordine, così come anche i concetti di validità, soddisfacibilità, falsificabilità, contingenza e insoddisfacibilità, analizzati nello studio della logica proposizionale.
 
 Come nel caso della logica proposizionale, esistono innumerevoli equivalenze notevoli:
 
-$∀X(F) ≡¬(∃X(¬F)) \\ ∃X(F) ≡¬(∀X(¬F)) \\ ∀X(F) ∧(∀X)G≡∀X(F ∧G) \\ ∃X(F) ∨(∃X)G≡∃X(F ∨G) \\ (∀X)(∀Y)F ≡(∀Y)(∀X)F \\ (∃X)(∃Y)F ≡(∃Y)(∃X)F \\ (∀X(F)) ∧G≡∀X(F ∧G)^∗ \\ (∀X(F)) ∨G≡∀X(F ∨G)^∗ \\ (∃X(F)) ∧G≡∃X(F ∧G)^∗ \\ (∃X(F)) ∨G≡∃X(F ∨G)^∗$
+$$∀X(F) ≡¬(∃X(¬F)) \\ ∃X(F) ≡¬(∀X(¬F)) \\ ∀X(F) ∧(∀X)G≡∀X(F ∧G) \\ ∃X(F) ∨(∃X)G≡∃X(F ∨G) \\ (∀X)(∀Y)F ≡(∀Y)(∀X)F \\ (∃X)(∃Y)F ≡(∃Y)(∃X)F \\ (∀X(F)) ∧G≡∀X(F ∧G)^∗ \\ (∀X(F)) ∨G≡∀X(F ∨G)^∗ \\ (∃X(F)) ∧G≡∃X(F ∧G)^∗ \\ (∃X(F)) ∨G≡∃X(F ∨G)^∗$$
 
 Le equivalenze segnate con $*$ sono valide solo se $X$ non è libera in $G$.
 
