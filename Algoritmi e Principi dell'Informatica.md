@@ -919,9 +919,7 @@ La relazione di conseguenza logica $⊨$ tra insiemi di formule e formule può e
 
 Come nel caso della logica proposizionale, esistono innumerevoli equivalenze notevoli:
 
-$∀X(F) ≡¬(∃X(¬F))$
-$∃X(F) ≡¬(∀X(¬F))$
-$∀X(F) ∧(∀X)G≡∀X(F ∧G)$
+$∀X(F) ≡¬(∃X(¬F)) \\ ∃X(F) ≡¬(∀X(¬F)) \\ ∀X(F) ∧(∀X)G≡∀X(F ∧G)
 $∃X(F) ∨(∃X)G≡∃X(F ∨G)$
 $(∀X)(∀Y)F ≡(∀Y)(∀X)F$
 $(∃X)(∃Y)F ≡(∃Y)(∃X)F$
