@@ -1498,7 +1498,7 @@ Come detto in precedenza, la procedura `buildMaxHeap` impiega un tempo di esecuz
 
 ### **8.6 Quick Sort**
 
-Quick sort è un algoritmo di ordinamento divide et impera, il cui tempo di esecuzione nel caso peggiore è $O(n^2)$. Nonostante un tempo di esecuzione molto lento nel caso peggiore, quick sort è uno degli algoritmi più utilizzati perchè ha un tempo medio atteso $Θ(n \ log \ n)$ e i fattori costanti nascosti dalla notazione asintotica sono pressochè nulli. Inoltre, è un algoritmo di ordinamento sul posto, che lo rende utilizzabile anche in calcolatori con memoria limitata.
+Quick sort è un algoritmo di ordinamento divide et impera, il cui tempo di esecuzione nel caso peggiore è $\Theta(n^2)$. Nonostante un tempo di esecuzione molto lento nel caso peggiore, quick sort è uno degli algoritmi più utilizzati perchè ha un tempo medio atteso $\Theta(n \log n)$ e i fattori costanti nascosti dalla notazione asintotica sono pressochè nulli. Inoltre, è un algoritmo di ordinamento sul posto, che lo rende utilizzabile anche in calcolatori con memoria limitata.
 
 L’idea generale di questo algoritmo si basa sui tre tipici passi del metodo divide et impera, per un sottoarray `A[p..r]`:
 
@@ -1529,17 +1529,14 @@ Per poter ordinare un intero array `A`, la chiamata iniziale a tale algoritmo è
 Questo algoritmo riarrangia il sottoarray `A[p..r]` sul posto selezionando un elemento `x = A[r]` come pivot, intorno a cui partizionare l’array. All’inizio di ogni iterazione del ciclo `for` di riga 4, per qualsiasi indice $k$ si individuano quattro regioni:
 
 1. Se $p≤k≤i$, allora $A[k] ≤ x$;
-
 2. Se $i+ 1 ≤k≤j−1$, allora $A[k] ≥ x$;
-
 3. Se $k= r$, allora $A[k]=x$;
-
 4. Gli indici $k$ tali che $j ≤k≤r−1$ non hanno una particolare relazione con il pivot $x$.
 
 Le ultime due righe della procedeura invece inseriscono il pivot al suo posto nel mezzo dell’array,
-scambiandolo con l’elemento più a sinistra, che è maggiore di $x$, e restituisce un nuovo indice di pivot. Il tempo di esecuzione dell’algoritmo partition con input il sottoarray `A[p..r]` è $Θ(n)$, con $n= r−p+1$.
+scambiandolo con l’elemento più a sinistra, che è maggiore di $x$, e restituisce un nuovo indice di pivot. Il tempo di esecuzione dell’algoritmo partition con input il sottoarray `A[p..r]` è $\Theta(n)$, con $n= r−p+1$.
 
-Il tempo di esecuzione dell’algoritmo `quickSort` dipende solamente da come viene partizionato l’array (in maniera bilanciata o meno) che, a sua volta, dipende da quali elementi vengono utilizzati per il partizionamento. Se il partizionamento è bilanciato, l’algoritmo ha un tempo di esecuzione $\Theta(n \log \ n)$, mentre nel caso peggiore, quando il partizionamento è sbilanciato, l’algoritmo converge ad una soluzione in un tempo $\Theta(n^2)$.
+Il tempo di esecuzione dell’algoritmo `quickSort` dipende solamente da come viene partizionato l’array (in maniera bilanciata o meno) che, a sua volta, dipende da quali elementi vengono utilizzati per il partizionamento. Se il partizionamento è bilanciato, l’algoritmo ha un tempo di esecuzione $\Theta(n \log n)$, mentre nel caso peggiore, quando il partizionamento è sbilanciato, l’algoritmo converge ad una soluzione in un tempo $\Theta(n^2)$.
 
 Il comportamento nel caso peggiore si verifica quando la subroutine partition produce un sottoproblema con $n−1$ elementi e uno vuoto. Per calcolare il tempo di esecuzione, si suppone che questo sbilanciamento si verifichi per ogni chiamata ricorsiva. Il partizionamento costa un tempo di esecuzione $\Theta(n)$ e, dato che uno dei due array è vuoto e l'altro conta $n−1$ elementi, si ha un tempo totale:
 
