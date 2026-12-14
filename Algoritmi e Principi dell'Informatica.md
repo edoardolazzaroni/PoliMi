@@ -421,9 +421,8 @@ Gli <mark class="hltr-yellow">NFSA</mark> (Nondeterministic Finite State Automat
 	(in cui $℘(Q)$ rappresenta l'insieme delle parti di $Q$, i cui elementi sono insiemi di stati)
 
 Di conseguenza, la chiusura riflessiva e transitiva di tale funzione, si definisce induttivamente nel seguente modo:
-
-								$δ^∗(q,ε) = \left \{q\right \}, ∀q$
-							$δ∗(q,xi) =\bigcup_{q′∈δ^∗(q,x)}^{ } δ(q′,i)$
+$$δ^∗(q,ε) = \left \{q\right \}, ∀q$
+							$δ∗(q,xi) =\bigcup_{q′∈δ^∗(q,x)}^{ } δ(q′,i)$4
 
 Nel caso di accettatori, $x∈I^∗$ è accettata da un NFSA $<Q,I,δ,q_0,F >$ se e solo se $δ^∗(q_0,x)∩F= ∅$.
 In altre parole, un NFSA può presentare diverse sequenze di transizioni per ogni dato stato e per ogni data sequenza di ingresso, quindi la chiusura riflessive e transitiva della funzione $δ$ non rappresenta più un singolo cammino coerente con la stringa di ingresso, ma un insieme di cammini possibili. Questo porta anche alla necessità di dover modificare la condizione di accettazione di una determinata stringa in ingresso: intuitivamente, infatti, tale nastro è accettato dall’automa se e solo se almeno una delle possibili sequenze di transizioni conduce a uno stato finale.
@@ -438,8 +437,7 @@ Infatti, dato un NFSA, si può costruire un FSA equivalente che ha come stati gl
 ### **3.2 Automi a Pila non deterministici**
 
 Un <mark class="hltr-yellow">NPDA</mark> (Nondeterministic Push Down Automaton) è un automa che presenta un numero finito di stati e una memoria organizzata su una struttura a pila. Tali automi sono definiti come i corrispettivi automi deterministici, con l’unica differenza che presentano una funzione di transizione definita nel seguente modo:
-
-						$δ: Q×(I∪\left\{ε\right\}) ×Γ →℘_F(Q×Γ^∗)$
+$$δ: Q×(I∪\left\{ε\right\}) ×Γ →℘_F(Q×Γ^∗)$$
 
 La relazione di transizione fra configurazioni su $Q×I^∗×Γ^∗$ è definita da $< q,x,γ >⊢< q′,x′,γ′>$ se e solo se vale una delle seguenti condizioni:
 
@@ -447,9 +445,7 @@ La relazione di transizione fra configurazioni su $Q×I^∗×Γ^∗$ è definita
 2. $x= x′,γ= Aβ,γ′= αβ,<q′,α>∈δ(q,ε,A)$.
 
 Inoltre, la stringa $x∈I^∗$ è accettata dall’automa se e solo se:
-
-						$<q0,x,Z0 >⊢^∗<q∈F,ε,γ ∈Γ^∗>.$
-
+$$<q0,x,Z0 >⊢^∗<q∈F,ε,γ ∈Γ^∗>.$$
 
 Si noti che i PDA sono automi intrinsecamente non deterministici: infatti, nella prima definizione di automa a pila si era dovuto aggiungere il vincolo che, se per una determinata condizione era definita una ε-mossa, allora non era definita nessun’altra transizione che partisse da quello stato. Nella definizione appena data, invece, questo vincolo viene rimosso.
 
@@ -457,12 +453,10 @@ Si noti che i PDA sono automi intrinsecamente non deterministici: infatti, nella
 ### **3.3 Macchine di Turing non deterministiche**
 
 Una <mark class="hltr-yellow">NTM</mark> (Nondeterministic Turing Machine) è un automa che presenta un numero finito di stati e che opera su un insieme di nastri infiniti a destra. Tali automi sono definiti come i corrispettivi automi deterministici, con l’unica differenza che presentano una funzione di transizione e di accettazione definita nel seguente modo:
-
-				$<δ,η>: (Q−F) ×I×Γ^k →℘(Q×Γ^k ×\left\{R,L,S\right\}^{k+1} ×\left\{R,S\right\})$
+$$<δ,η>: (Q−F) ×I×Γ^k →℘(Q×Γ^k ×\left\{R,L,S\right\}^{k+1} ×\left\{R,S\right\})$$
 
 mentre per una NTM a nastro singolo, la funzione di transizione è definita nel seguente modo:
-
-						$δ: (Q−F) ×A→℘(Q×A×\left\{R,L,S\right\})$
+$$\delta: (Q−F) \times A→℘(Q \times A \times \left\{R,L,S\right\})$$
 
 
 - #TEOREMA(6). Le macchine di Turing non deterministiche non sono più potenti delle corrispettive macchine di Turing deterministiche se utilizzate come riconoscitori di linguaggi.
