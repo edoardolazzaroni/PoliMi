@@ -845,12 +845,7 @@ Un insieme di formule $F$ comporta logicamente una formula $G$ o, equivalentemen
 
 Esistono innumerevoli <u>equivalenze notevoli</u>:
 
-$F ∧F ≡F$
-$F ∨F ≡F$
-$F ∧G≡G∧F$
-$F ∨G≡G∨F$
-$F ∧(G∧H) ≡(F ∧G) ∧H$
-$F ∨(G∨H) ≡(F ∨G) ∨H$
+$F ∧F ≡F \\ F ∨F ≡F \\ F ∧G≡G∧F \\ F ∨G≡G∨F \\ F ∧(G∧H) ≡(F ∧G) ∧H \\ F ∨(G∨H) ≡(F ∨G) ∨H$
 $(F ∧G) ∨F ≡F$
 $(F ∨G) ∧F ≡F$
 $F ∧(G∨H) ≡(F ∧G) ∨(F ∧H)$
