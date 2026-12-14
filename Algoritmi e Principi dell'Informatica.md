@@ -1036,21 +1036,13 @@ Inoltre, a differenza di quanto analizzato per la risolvibilità dei problemi, l
 
 Nel capitolo sugli automi, è stato più volte affermato che le Macchine di Turing sono il formalismo più potente che si ha a disposizione per la risoluzione di prblemi, dunque, risulta ragionevole definire la complessità temporale e spaziale impiegando un tale modello.
 
-- Sia $M$ una MT deterministica a $k$ nastri e sia $x ∈I^∗$. Sia $c_0 ⊢c_1 ⊢.... ⊢c_r$ una **computazione**, ovvero una sequenza di transizioni di $M$ tale che $c_0 =<q_0,↑x,↑Z_0, ...,↑Z_0 >$ e $c_i =<q_i, x_i↑y_i, α_{i1} ↑β_{i1}, ..., α_{ik}↑β_{ik}>$, in cui $c_r$ è una configurazione di arresto, se esiste. Allora, la funzione che rappresenta la **complessità temporale**  $T_M$ di $M$ è definita nel seguente modo:
-					$T_M =$ `if la computazione termina then` $r$ `else` $∞$.
+- Sia $M$ una MT deterministica a $k$ nastri e sia $x ∈I^∗$. Sia $c_0 ⊢c_1 ⊢.... ⊢c_r$ una **computazione**, ovvero una sequenza di transizioni di $M$ tale che $c_0 =<q_0,↑x,↑Z_0, ...,↑Z_0 >$ e $c_i =<q_i, x_i↑y_i, α_{i1} ↑β_{i1}, ..., α_{ik}↑β_{ik}>$, in cui $c_r$ è una configurazione di arresto, se esiste. Allora, la funzione che rappresenta la **complessità temporale**  $T_M$ di $M$ è definita nel seguente modo:$$T_M =$$ `if la computazione termina then` $r$ `else` $$∞$$.
 
 Informalmente, quindi, la complessità temporale viene definita come una funzione che fornisce il numero esatto di passi richiesti da una MT per raggiungere la propria configurazione di arresto, se esiste, a partire dalla configurazione iniziale, per una qualsiasi stringa in ingresso. 
 
 Analogamente, si può definire la complessità spaziale come una funzione che fornisce il numero massimo di celle del nastro utilizzate.
 
-- Siano $M, x, c_0,...,c_r$ definiti come nella definizione precedente. La funzione che rappresenta la **complessità spaziale**  $S_M$ di $M$ è definita nel seguente modo:
-
-							$S_M =\sum_{j=1}^k max_{i∈\left\{0,1,...,r\right\}}(|α_{ij}|)$
-
-	Inoltre, vale che:
-
-								$∀x,\frac{S_M}{k} ≤T_M(x)$
-
+- Siano $M, x, c_0,...,c_r$ definiti come nella definizione precedente. La funzione che rappresenta la **complessità spaziale**  $S_M$ di $M$ è definita nel seguente modo:$$S_M =\sum_{j=1}^k max_{i∈\left\{0,1,...,r\right\}}(|α_{ij}|)$$Inoltre, vale che:$$∀x,\frac{S_M}{k} ≤T_M(x)$$
 
 Si noti, inoltre, che la definizione di $S_M(x)$ prende in considerazione solamente i nastri di memoria e ignora sia il nastro di ingresso che il nastro di uscita per il calcolo della complessità.
 Secondo le definizioni appena enunciate, sia $T_M$ che $S_M$ sono funzioni definite su $I^∗$, ma nella pratica la complessità di una soluzione dipende sia dal contenuto dell’ingresso che dalla sua dimensione: a partire da questa osservazione, si erano introdotti i concetti di complessità nel caso pessimo, medio e ottimo, che si possono ridefinire nel seguente modo, alla luce delle definizioni appena date:
