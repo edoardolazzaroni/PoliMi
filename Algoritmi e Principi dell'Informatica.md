@@ -497,10 +497,7 @@ Quindi, un elemento che deve essere ancora raffinato è un simbolo non terminale
 Data la definizione di derivazione immediata, si può anche definire la chiusura riflessiva e transitiva, indicata con il simbolo $⇒^∗$, che opera su una serie di stringhe (di simboli elementari o non elementari), anzichè che su una sola stringa.
 Date le precedenti definizioni, si può ora definire il linguaggio generato da una grammatica, tramite la seguente definizione:
 
-- Data una grammatica $G$, il linguaggio $L(G)$ generato da $G$ è definito come:
-
-							$L(G) = \left\{x|S ⇒^∗x,x∈V_T^∗\right\}$
-
+- Data una grammatica $G$, il linguaggio $L(G)$ generato da $G$ è definito come:$$L(G) = \left\{x|S ⇒^∗x,x \in V_T^∗\right\}$$
 Quindi il linguaggio generato da una grammatica è costituito da tutte e sole le stringhe di simboli terminali, derivati a partire dall’assioma $S$, applicando un numero qualsiasi di sostituzioni.
 
 
