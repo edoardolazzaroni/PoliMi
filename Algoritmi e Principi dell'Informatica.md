@@ -816,14 +816,15 @@ La sintassi del linguaggio definisce le sequenze ammissibili di simboli sull’a
 
 
 Una volta introdotte le formule ben formate, è possibile definire le sottoformule, ovvero una parte di una *fbf* che è a sua volta una *fbf*. L’insieme $Stfm(F)$ delle sottoformule di $F$ è definito come il più piccolo insieme di formule tale che:
-- $F ∈Stfm(F)$;
-- Se $¬G∈Stfm(F)$, allora $G∈Stfm(F)$;
-- Se $G∧H,G∨H,G⇒H,G⇔H ∈Stfm(F)$, allora $H,G∈Stfm(F)$.
+- $F \in Stfm(F)$;
+- Se $¬G∈Stfm(F)$, allora $G \in Stfm(F)$;
+- Se $G∧H,G∨H,G⇒H,G⇔H \in Stfm(F)$, allora $H,G \in Stfm(F)$.
 
 
 **Semantica**: la semantica, invece, ha lo scopo di assegnare un significato alle formule appena definite, tramite una funzione $I$, detta interpretazione, che mappa ogni proposizione ad un valore di verità (vero o falso): formalmente, $I : \left\{fbf\right\}→\left\{0,1\right\}$. Tale funzione, quindi, non fa altro che assegnare il valore di vero $(1)$ o falso $(0)$ alle lettere proposizionali costanti e valuta il valore di verità di $¬F,F ∧G,F ∨G,F ⇒G,F ⇔G$ sulla base dei valori di verità delle proposizioni $F$ e $G$
 
 Da qui, si introduce il simbolo $⊨$, che si utilizza per associare formule ed interpretazioni. Dunque, la scrittura $I ⊨ F$, che si legge $I$ *rende vera* $F$, vale nei seguenti casi:
+
 - $I ⊨ A$ se e solo se $I(A) = T$, con $A$ proposizione;
 - $I ⊨¬F$ se e solo se $I ⊭ F$;
 - $I ⊨ F ∧G$ se e solo se $I ⊨ F$ e $I ⊨ G$;
@@ -832,6 +833,7 @@ Da qui, si introduce il simbolo $⊨$, che si utilizza per associare formule ed 
 - $I ⊨ F ⇔G$ se e solo se $I ⊨ F ⇒G$ e $I ⊨ G→F$.
 
 Dal concetto di interpretazione, si possono definire le seguenti proprietà della semantica delle formule proposizionali:
+
 - Se $I ⊨ F$, allora si dice che $I$ è un modello di $F$;
 - $F$ si dice valida (o si dice essere una **tautologia**) se e solo se per ogni interpretazione $I$ vale che $I ⊨ F$;
 - $F$ è soddisfacibile se e solo se esiste un’interpretazione $I$ tale che $I ⊨ F$;
@@ -847,7 +849,7 @@ Esistono innumerevoli <u>equivalenze notevoli</u>:
 
 $$F ∧F ≡F \\ F ∨F ≡F \\ F ∧G≡G∧F \\ F ∨G≡G∨F \\ F ∧(G∧H) ≡(F ∧G) ∧H \\ F ∨(G∨H) ≡(F ∨G) ∨H \\ (F ∧G) ∨F ≡F \\ (F ∨G) ∧F ≡F \\ F ∧(G∨H) ≡(F ∧G) ∨(F ∧H) \\ F ∨(G∧H) ≡(F ∨G) ∧(F ∨H) \\ ¬¬F ≡F \\ ¬(F ∧G) ≡¬F ∧¬G \\ ¬(F ∨G) ≡¬F ∧¬G \\ F ⇔G≡(F ⇒G) ∧(G⇒F) \\ F ⇒G≡¬F ∨G \\ F ⇒G≡¬G⇒¬F$$
 
-In logica prposizionale è anche possibile sostituire una sottoformula $G$ di una formula ben formata $F$ con una formula $H$: la formula risultate viene indicata con la scrittura $F[G/H]$. Tale sostituzione, però, può avvenire solamente se $G≡H$.
+In logica proposizionale è anche possibile sostituire una sottoformula $G$ di una formula ben formata $F$ con una formula $H$: la formula risultate viene indicata con la scrittura $F[G/H]$. Tale sostituzione, però, può avvenire solamente se $G≡H$.
 
 In base a questi concetti si può notare che non tutti i connettivi logici sono strettamente necessari, in quanto possono essere sostituiti con altri. A questo proposito, un insieme di connettivi è detto funzionalmente completo se e solo se qualunque formula proposizionale può essere trasformata in una formula semanticamente equivalente che contiene solamente i connettivi dell’insieme dato. Sfruttando tali insiemi, detti minimali, e le equivalenze semantiche, è possibile definire delle forme normali, che introducono degli schemi sintattici per scrivere formule, che hanno completa generalità semantica, ovvero permettono di formalizzare il significato di qualsiasi formula che si possa scrivere con la completa generalità sintattica della logica proposizionale. In altre parole, per ogni formula ben formata esistono una o più formule logicamente equivalenti ad essa scritte in una forma normale, utili per la manipolazione di tali formule. Esistono tre principali forme normali per la logica proposizionale, chiamate forma negativa, forma congiuntiva e forma disgiuntiva. Una formula è in forma normale negativa se e solo se è composta solamente da letterali, congiunzioni e disgiunzioni; una formula è in forma normale congiuntiva (detta anche CNF) se e solo se ha la forma $C_1 ∧C_2 ∧...∧C_n$, dove $C_i$ è una disgiunzione di letterali; una formula è in forma normale disgiuntiva (detta anche DFN) se e solo se ha la forma $D_1 ∨D_2 ∨...∨D_n$, dove $D_i$ è una congiunzione di letterali.
 
