@@ -239,8 +239,7 @@ Le transizioni tra configurazioni, indicate con il simbolo $⊢,$ dipendono natu
 Se $δ(q,ε,A) \ne ⊥$, ovvero se la funzione di transizione è definita, allora $∀i ∈ I,δ(q,i,A) = ⊥$: se questa proprietà non fosse soddisfatta, entrambe le transizioni sarebbero consentinte e, come detto precedentemente, l’automa non avrebbe un comportamento deterministico.
 
 Data la funzione di transizione tra configurazioni $⊢$, si può definire la chiusura transitiva e riflessiva $⊢^∗$ che opera su un insieme di configurazioni anzichè su un’unica configurazione. Un automa a pila accetta una determinata stringa $x$ se c’è un cammino coerente che va dallo stato iniziale ad uno stato finale al termine della lettura della stringa d’ingresso. Formalmente:
-
-$∀x∈I^∗,x∈L ⇐⇒ c_0 =<q_0,x,Z_0 >⊢^∗ c_F =<q∈F,ε,γ >$
+$$∀x∈I^∗,x∈L ⇐⇒ c_0 =<q_0,x,Z_0 >⊢^∗ c_F =<q∈F,ε,γ >$$
 
 Sappiamo quindi che il linguaggio $a^nb^n$ non può essere riconosciuto da alcun FSA per il Pumping
 Lemma. Inoltre, ogni linguaggio riconosciuto da un FSA è riconoscibile anche da un PDA. Si può affermare, quindi, che gli automi a pila sono più espressivi e di **maggiore potenza** rispetto agli automi a stati finiti, i quali possono essere visti come un sottoinsieme dei PDA.
@@ -288,8 +287,7 @@ Le relazioni di transizione $c=<q,x,γ,z>⊢c′=<q′,x′,γ′,z′>$ possono
 	- $z′ = zw$, dopo la transizione, alla stringa sul nastro di uscita viene concatenato il simbolo $w$ prodotto dalla funzione di traduzione.
 
 La **condizione di accettazione** della traduzione è quindi la seguente:
-
-$∀x∈I^∗: x∈L∧z= η(x) ⇐⇒ c_0 =<q_0,x,Z_0,ε>⊢^∗c_F =<q∈F,ε,γ,z>$.
+$$∀x∈I^∗: x∈L∧z= η(x) ⇐⇒ c_0 =<q_0,x,Z_0,ε>⊢^∗c_F =<q∈F,ε,γ,z>$$
 
 
 #### **2.2.2 Operazioni sugli Automi a Pila**
@@ -363,9 +361,7 @@ Si introduce di seguito il teorema tramite cui si afferma la supremazia delle ma
 
 Quando le macchine di Turing vengono impiegate per il riconoscimento di un determinato linguaggio o per definire nuovi linguaggi, il nastro di uscita viene completamente ignorato. Dunque, una MT utilizzata come accettatore è una tupla di 7 elementi, ottenuta eliminando gli elementi $O$ (l’alfabeto di uscita) ed $η$ (la funzione di uscita). Di conseguenza si omette anche la rappresentazione del nastro di uscita.
 
-- Sia $M$ una MT a $k$ nastri. Una stringa $x∈I^∗$ è accettata da $M$ se e solo se:
-		$c_0 =<q_0,↑x,↑Z_0,...,↑Z_0 >⊢^∗c_F <q∈F,x′↑iy, α_1 ↑A_1β_1,...,α_k↑A_kβ_k >$.
-
+- Sia $M$ una MT a $k$ nastri. Una stringa $x∈I^∗$ è accettata da $M$ se e solo se:$$c_0 =<q_0,↑x,↑Z_0,...,↑Z_0 >⊢^∗c_F <q∈F,x′↑iy, α_1 ↑A_1β_1,...,α_k↑A_kβ_k >$$
 In altre parole, il linguaggio riconosciuto da una MT $M$ è composto da tutte e sole le stringhe che permettono di andare dallo stato iniziale ad uno stato finale. Inoltre, non è richiesto che al termine della computazione la testina si trovi al termine della stringa in ingresso: la MT $M$ può raggiungere uno stato finale anche senza aver completamente letto la stringa in ingresso.
 
 Se $x / ∈ L$, $M$ può anche non raggiungere mai una configurazione di arresto e continuare la sua esecuzione per un tempo indefinito.
@@ -376,9 +372,7 @@ Se $x / ∈ L$, $M$ può anche non raggiungere mai una configurazione di arresto
 Quando le macchine di Turing vengono impiegate per la traduzione di linguaggi, ovvero per mappare stringhe di $I^∗$ in stringhe di $O^∗$, il nastro di uscita non viene più ignorato come nel caso degli accettatori.
 Dunque, una MT utilizzata come trasduttore è una tupla di 9 elementi, esattamente come presentata nella definizione generale di MT:
 
-- Sia $M$ una MT a $k$ nastri, definisce una traduzione $τ(x) = y$, con $τ_M : I^∗→O^∗$, se e solo se:
-$c_0 =<q_0,↑x,↑Z_0,...,↑Z_0,↑ >⊢∗c_F =<q∈F,x′↑iy, α_1 ↑A_1β_1,...,α_k↑A_kβ_k, y↑(blank)>$.
-
+- Sia $M$ una MT a $k$ nastri, definisce una traduzione $τ(x) = y$, con $τ_M : I^∗→O^∗$, se e solo se:$$c_0 =<q_0,↑x,↑Z_0,...,↑Z_0,↑ >⊢∗c_F =<q∈F,x′↑iy, α_1 ↑A_1β_1,...,α_k↑A_kβ_k, y↑(blank)>$$
 In altre parole, una stringa $x$ viene tradotta in una stringa $y$ da una MT $M$ se esiste un cammino che parte da una configurazione iniziale con $x$ sul nastro di ingresso e termina in una configurazione finale con $y$ sul nastro di uscita.
 
 
@@ -398,8 +392,7 @@ Si noti che, le macchine di Turing ad 1 nastro sono un modello di automa differe
 - Le MT multinastro e le MT a nastro singolo sono formalismi equivalenti, ossia accettano la stessa classe di linguaggi e realizzano la stessa classe di traduzioni.
 
 Ognuno dei modelli di macchine di Turing precedentemente analizzati possono essere dotati di nastri multidimensionali: il modello che se ne ricava è la MT con nastro multimensionale. Un nastro $k$-dimensionale è realizzato in modo che ogni cella sia identificata univocamente da una tupla di $k$ interi positivi. Anche questo modello di macchina di Turing è equivalente agli altri analizzati, in quanto si può stabilire una corrispondenza biiettiva fra $\mathbb{N} −\left \{0\right \}$ e $(\mathbb{N} −\left \{0\right \})^k$, che indicano rispettivamente l’insieme delle posizioni della testina per i nastri lineari e l’insieme delle posizioni della testina per i nastri multidimensionali. Un esempio importante è l’enumerazione delle celle del nastro bidimensionale, che si ottiene tramite la formula:
-
-						$d(x,y) = x+ \frac{(x+ y)(x+ y−1)}{2}$
+$$d(x,y) = x+ \frac{(x+ y)(x+ y−1)}{2}$$
 
 ottenuta con il metodo della diagonalizzazione.
 
