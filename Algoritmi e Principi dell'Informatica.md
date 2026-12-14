@@ -903,7 +903,7 @@ $\phi$ è induttivamente definito nel seguente modo:
 2. $\phi(X)$ se $t$ è una variabile $X$;
 3. $f_I(\phi_I(t_1),...,\phi_I(t_n))$ se $t$ è nella forma $f(t_1,...,t_n)$.
 
-Ora, sia $ϕ$ una valutazione, $X$ una variabile, $I$ un’interpretazione e $c_I ∈|I|$, allora $\phi[X →c_I]$ è una valutazione identica a $\phi$, eccetto per il fatto che mappa $X$ in $c_I$. Il significato di una formula, quindi,è un valore di verità che è definito induttivamente. Dunque la scrittura $I ⊨ϕ F$, che si legge $F$ *è vero rispetto all’interpretazione* $I$ *e al significato* $ϕ$, vale nei seguenti casi:
+Ora, sia $ϕ$ una valutazione, $X$ una variabile, $I$ un’interpretazione e $c_I ∈|I|$, allora $\phi[X →c_I]$ è una valutazione identica a $\phi$, eccetto per il fatto che mappa $X$ in $c_I$. Il significato di una formula, quindi,è un valore di verità che è definito induttivamente. Dunque la scrittura $I ⊨ \phi F$, che si legge $F$ *è vero rispetto all’interpretazione* $I$ *e al significato* $\phi$, vale nei seguenti casi:
 
 - $I ⊨ϕ p(t_1,...,t_n)$ se e solo se $<ϕ_I(t_1),...,ϕI(t_n) >∈p_I$;
 - $I ⊨ϕ ¬F$ se e solo se $I ⊭ϕ F$;
