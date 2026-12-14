@@ -92,11 +92,11 @@ Un automa è rappresentato graficamente come un insieme di circonferenze denomin
 
 #Figura(1) *Esempio di rappresentazione di un automa a stati finiti:*
 
-![[Screenshot 2026-05-23 alle 16.07.21.png|363]]
+![[Screenshot 2026-05-23 alle 16.07.21.png|422]]
 
 #Figura(2) *Esempio di rappresentazione di una macchina di Turing:*
 
-![[Screenshot 2026-05-23 alle 21.02.24.png|574]]
+![[Screenshot 2026-05-23 alle 21.02.24.png|612]]
 
 
 ### **2.1 Automi a Stati Finiti**
