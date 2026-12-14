@@ -659,10 +659,9 @@ Le <mark class="hltr-yellow">UTM</mark> (Universal Turing Machines) sono MT in g
 
 Come si può osservare, la UTM così definita non sembra appartenere all’insieme delle macchine di Turing, in quanto la funzione $g(y,x)$ è opera da $\mathbb{N} ×\mathbb{N}$ ad $\mathbb{N}$, anzichè da $\mathbb{N}$ ad $\mathbb{N}$ come tutte le altre MT.
 È però possibile, come già dimostrato in precedenza, definire una biiezione calcolabile algoritmicamente, tramite la funzione:
+$$d(x,y) = x+ \frac{(x+ y)(x+ y−1)}{2}$$
 
-							$d(x,y) = x+ \frac{(x+ y)(x+ y−1)}{2}$
-
-che mette in corrispondenza l’insieme $\mathbb{N} ×\mathbb{N}$, composto dalle coppie di numeri naturali, all’insieme $\mathbb{N}$, composto da numeri naturali.
+che mette in corrispondenza l’insieme $\mathbb{N} \times \mathbb{N}$, composto dalle coppie di numeri naturali, all’insieme $\mathbb{N}$, composto da numeri naturali.
 
 Graficamente, è come visitare le coppie di punti nel piano in un ordine prefissato, dove la posizione di un punto nella visita rappresenta il numero naturale associato alla coppia che identifica le coordinate del punto.
 
