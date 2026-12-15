@@ -499,23 +499,23 @@ char buf[10];           /* spazio per 9 caratteri + '\0' */
 
 ### 7.2 Riferimento string.h
 
-| Funzione | Prototipo | Note |
-|---|---|---|
-| `strlen` | `size_t strlen(const char *s)` | esclude `'\0'`, O(n) |
-| `strcpy` | `char *strcpy(char *d, const char *s)` | **nessun** controllo dimensione |
-| `strncpy` | `char *strncpy(char *d, const char *s, size_t n)` | **non** termina con `\0` se truncata! |
-| `strcat` / `strncat` | `char *strcat(char *d, const char *s)` | `d` deve avere spazio |
-| `strcmp` / `strncmp` | `int strcmp(const char *a, const char *b)` | <0, 0, >0 |
-| `strchr` / `strrchr` | `char *strchr(const char *s, int c)` | prima / ultima occorrenza |
-| `strstr` | `char *strstr(const char *h, const char *n)` | sottostringa |
-| `strtok` | `char *strtok(char *s, const char *sep)` | **modifica `s`**, stato statico |
-| `strspn`/`strcspn`/`strpbrk` | — | prefissi / insiemi di caratteri |
-| `memcpy` | `void *memcpy(void *d, const void *s, size_t n)` | aree **non** sovrapposte |
-| `memmove` | `void *memmove(void *d, const void *s, size_t n)` | anche sovrapposte |
-| `memset` | `void *memset(void *d, int c, size_t n)` | riempie byte |
-| `memcmp` / `memchr` | — | confronto / ricerca su byte |
-| `strerror` | `char *strerror(int err)` | descrizione errore |
-| `strcoll` / `strxfrm` | — | confronto secondo la locale |
+| Funzione                     | Prototipo                                         | Note                                  |
+| ---------------------------- | ------------------------------------------------- | ------------------------------------- |
+| `strlen`                     | `size_t strlen(const char *s)`                    | esclude `'\0'`, O(n)                  |
+| `strcpy`                     | `char *strcpy(char *d, const char *s)`            | **nessun** controllo dimensione       |
+| `strncpy`                    | `char *strncpy(char *d, const char *s, size_t n)` | **non** termina con `\0` se truncata! |
+| `strcat` / `strncat`         | `char *strcat(char *d, const char *s)`            | `d` deve avere spazio                 |
+| `strcmp` / `strncmp`         | `int strcmp(const char *a, const char *b)`        | <0, 0, >0                             |
+| `strchr` / `strrchr`         | `char *strchr(const char *s, int c)`              | prima / ultima occorrenza             |
+| `strstr`                     | `char *strstr(const char *h, const char *n)`      | sottostringa                          |
+| `strtok`                     | `char *strtok(char *s, const char *sep)`          | **modifica `s`**, stato statico       |
+| `strspn`/`strcspn`/`strpbrk` | —                                                 | prefissi / insiemi di caratteri       |
+| `memcpy`                     | `void *memcpy(void *d, const void *s, size_t n)`  | aree **non** sovrapposte              |
+| `memmove`                    | `void *memmove(void *d, const void *s, size_t n)` | anche sovrapposte                     |
+| `memset`                     | `void *memset(void *d, int c, size_t n)`          | riempie byte                          |
+| `memcmp` / `memchr`          | —                                                 | confronto / ricerca su byte           |
+| `strerror`                   | `char *strerror(int err)`                         | descrizione errore                    |
+| `strcoll` / `strxfrm`        | —                                                 | confronto secondo la locale           |
 
 ### 7.3 Casi d'uso
 
