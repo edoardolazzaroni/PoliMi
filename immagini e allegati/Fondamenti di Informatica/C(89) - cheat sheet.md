@@ -1444,18 +1444,18 @@ if (home == NULL) home = ".";
 
 `%[flag][larghezza][.precisione][lunghezza]specificatore`
 
-| Spec | Tipo atteso |
-|---|---|
-| `%d` `%i` | `int` |
+| Spec                | Tipo atteso                  |
+| ------------------- | ---------------------------- |
+| `%d` `%i`           | `int`                        |
 | `%u` `%o` `%x` `%X` | `unsigned` (dec / ott / hex) |
-| `%c` | `int` / char |
-| `%s` | `char *` |
-| `%f` | `double` (decimale) |
-| `%e` `%E` | `double` (esponenziale) |
-| `%g` `%G` | `double` (compatto) |
-| `%p` | `void *` |
-| `%n` | `int *` (caratteri scritti) |
-| `%%` | letterale `%` |
+| `%c`                | `int` / char                 |
+| `%s`                | `char *`                     |
+| `%f`                | `double` (decimale)          |
+| `%e` `%E`           | `double` (esponenziale)      |
+| `%g` `%G`           | `double` (compatto)          |
+| `%p`                | `void *`                     |
+| `%n`                | `int *` (caratteri scritti)  |
+| `%%`                | letterale `%`                |
 
 Flag: `-` sinistra · `+` segno · ` ` spazio · `#` forma alternativa · `0` padding zero.
 Lunghezza: `h` short · `l` long (in `scanf`: `%lf` double, `%ld` long) · `L` long double.
@@ -1509,7 +1509,7 @@ trov = bsearch(&chiave, v, 5, sizeof v[0], cmp_int);   /* array GIÀ ordinato */
 srand((unsigned)time(NULL));
 r = rand() % 100;                        /* 0..99; RAND_MAX in stdlib.h */
 
-/* interi */
+/* interi */                 
 q = abs(-5);  lq = labs(-5L);
 div_t  a = div(7, 2);    /* a.quot=3, a.rem=1 */
 ldiv_t b = ldiv(7L, 2L);
