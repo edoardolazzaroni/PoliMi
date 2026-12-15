@@ -1168,30 +1168,30 @@ if (f == NULL) { perror("dati.txt"); return EXIT_FAILURE; }
 if (fclose(f) != 0) perror("fclose");
 ```
 
-| Modo | Effetto | File inesistente |
-|---|---|---|
-| `"r"` | lettura | errore |
-| `"w"` | scrittura, **tronca** | creato |
-| `"a"` | append (scritture sempre in fondo) | creato |
-| `"r+"` | lettura + scrittura | errore |
-| `"w+"` | lettura + scrittura, tronca | creato |
-| `"a+"` | lettura + append | creato |
-| `+ "b"` | binario (`"rb"`, `"wb+"`…) | indifferente su Unix, **essenziale** su Windows |
+| Modo    | Effetto                            | File inesistente                                |
+| ------- | ---------------------------------- | ----------------------------------------------- |
+| `"r"`   | lettura                            | errore                                          |
+| `"w"`   | scrittura, **tronca**              | creato                                          |
+| `"a"`   | append (scritture sempre in fondo) | creato                                          |
+| `"r+"`  | lettura + scrittura                | errore                                          |
+| `"w+"`  | lettura + scrittura, tronca        | creato                                          |
+| `"a+"`  | lettura + append                   | creato                                          |
+| `+ "b"` | binario (`"rb"`, `"wb+"`…)         | indifferente su Unix, **essenziale** su Windows |
 
 Stream già aperti: `stdin`, `stdout`, `stderr`.
 
 ### 13.2 Funzioni per categoria
 
-| Categoria | Funzioni |
-|---|---|
+| Categoria        | Funzioni                                                  |
+| ---------------- | --------------------------------------------------------- |
 | testo formattato | `fprintf fscanf sprintf sscanf vfprintf vprintf vsprintf` |
-| caratteri | `fgetc getc getchar fputc putc putchar ungetc` |
-| righe/stringhe | `fgets fputs puts` (`gets` esiste ma è insicuro) |
-| binario | `fread fwrite` |
-| posizionamento | `fseek ftell rewind fgetpos fsetpos` |
-| stato/errori | `feof ferror clearerr perror` |
-| buffering | `fflush setvbuf setbuf` |
-| filesystem | `remove rename tmpfile tmpnam` |
+| caratteri        | `fgetc getc getchar fputc putc putchar ungetc`            |
+| righe/stringhe   | `fgets fputs puts` (`gets` esiste ma è insicuro)          |
+| binario          | `fread fwrite`                                            |
+| posizionamento   | `fseek ftell rewind fgetpos fsetpos`                      |
+| stato/errori     | `feof ferror clearerr perror`                             |
+| buffering        | `fflush setvbuf setbuf`                                   |
+| filesystem       | `remove rename tmpfile tmpnam`                            |
 
 ### 13.3 Casi d'uso
 
