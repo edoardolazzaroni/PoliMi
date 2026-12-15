@@ -1753,20 +1753,20 @@ carla                 25
 
 ### 17.1 Cosa NON esiste in C89
 
-| Vietato | Alternativa C89 |
-|---|---|
-| `// commento` | `/* commento */` |
-| dichiarazioni dopo istruzioni, `for (int i…)` | inizio blocco / blocco annidato |
-| `long long`, `%lld` | `long`, `%ld` |
-| `bool/true/false`, `<stdbool.h>` | `int` + `enum { FALSE, TRUE }` |
-| VLA `int a[n]` | `malloc` |
-| `inline`, `restrict`, `_Generic`, `_Static_assert` | macro / niente |
-| `{.x=1}`, `[2]=5`, `(int[]){1,2}` | inizializzatori posizionali |
-| `<stdint.h>`, `int32_t` | `limits.h` + `typedef` manuali |
-| `snprintf`, `round`, `trunc`, `hypot`, `isnan` | `sprintf` + buffer capiente, `floor(x+0.5)`, `x != x` |
-| `strdup`, `getopt`, `strcasecmp` (POSIX) | implementazione manuale ([[#7. Stringhe|§7]], [[#14. Argomenti da linea di comando|§14]]) |
-| `__func__`, virgola finale negli `enum` | stringa letterale / rimuovi virgola |
-| `return` implicito 0 in `main` | `return 0;` |
+| Vietato                                            | Alternativa C89                                       |                                            |        |
+| -------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------ | ------ |
+| `// commento`                                      | `/* commento */`                                      |                                            |        |
+| dichiarazioni dopo istruzioni, `for (int i…)`      | inizio blocco / blocco annidato                       |                                            |        |
+| `long long`, `%lld`                                | `long`, `%ld`                                         |                                            |        |
+| `bool/true/false`, `<stdbool.h>`                   | `int` + `enum { FALSE, TRUE }`                        |                                            |        |
+| VLA `int a[n]`                                     | `malloc`                                              |                                            |        |
+| `inline`, `restrict`, `_Generic`, `_Static_assert` | macro / niente                                        |                                            |        |
+| `{.x=1}`, `[2]=5`, `(int[]){1,2}`                  | inizializzatori posizionali                           |                                            |        |
+| `<stdint.h>`, `int32_t`                            | `limits.h` + `typedef` manuali                        |                                            |        |
+| `snprintf`, `round`, `trunc`, `hypot`, `isnan`     | `sprintf` + buffer capiente, `floor(x+0.5)`, `x != x` |                                            |        |
+| `strdup`, `getopt`, `strcasecmp` (POSIX)           | implementazione manuale ([[#7. Stringhe               | §7]], [[#14. Argomenti da linea di comando | §14]]) |
+| `__func__`, virgola finale negli `enum`            | stringa letterale / rimuovi virgola                   |                                            |        |
+| `return` implicito 0 in `main`                     | `return 0;`                                           |                                            |        |
 
 ### 17.2 Top 20 errori
 
