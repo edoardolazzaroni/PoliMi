@@ -504,7 +504,7 @@ char buf[10];           /* spazio per 9 caratteri + '\0' */
 | ---------------------------- | ------------------------------------------------- | ------------------------------------- |
 | `strlen`                     | `size_t strlen(const char *s)`                    | esclude `'\0'`, O(n)                  |
 | `strcpy`                     | `char *strcpy(char *d, const char *s)`            | **nessun** controllo dimensione       |
-| `strncpy`                    | `char *strncpy(char *d, const char *s, size_t n)` | **non** termina con `\0` se truncata! |
+| `strncpy`                    | `char *strncpy(char *d, const char *s, size_t n)` | **non** termina con `\0` se troncata! |
 | `strcat` / `strncat`         | `char *strcat(char *d, const char *s)`            | `d` deve avere spazio                 |
 | `strcmp` / `strncmp`         | `int strcmp(const char *a, const char *b)`        | <0, 0, >0                             |
 | `strchr` / `strrchr`         | `char *strchr(const char *s, int c)`              | prima / ultima occorrenza             |
