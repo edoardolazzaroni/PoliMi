@@ -228,13 +228,13 @@ typedef unsigned long ulong;     /* alias di tipo */
 typedef int (*Confronto)(const void *, const void *);
 ```
 
-| Classe | Durata | Visibilità | Linkage | Caso d'uso |
-|---|---|---|---|---|
-| `auto` (default locale) | blocco | blocco | — | normali locali |
-| `register` | blocco | blocco | — | contatori critici |
-| `static` locale | programma | blocco | — | contatore che "ricorda" tra chiamate |
-| `static` globale | programma | file | interno | incapsulazione di modulo |
-| globale / `extern` | programma | programma | esterno | dati condivisi (con parsimonia) |
+| Classe                  | Durata    | Visibilità | Linkage | Caso d'uso                           |
+| ----------------------- | --------- | ---------- | ------- | ------------------------------------ |
+| `auto` (default locale) | blocco    | blocco     | —       | normali locali                       |
+| `register`              | blocco    | blocco     | —       | contatori critici                    |
+| `static` locale         | programma | blocco     | —       | contatore che "ricorda" tra chiamate |
+| `static` globale        | programma | file       | interno | incapsulazione di modulo             |
+| globale / `extern`      | programma | programma  | esterno | dati condivisi (con parsimonia)      |
 
 ```c
 int progressivo(void)            /* caso d'uso: stato persistente */
