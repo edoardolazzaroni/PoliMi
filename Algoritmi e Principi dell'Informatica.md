@@ -114,10 +114,7 @@ Quando l’automa riceve in ingresso un simbolo del proprio alfabeto, cambia lo 
 **Attenzione!** La funzione di transizione δ non sempre è totale: ciò significa che in alcuni automi non tutte le transizioni da uno stato a quello successivo sono definite. Gli automi che presentano una funzione di transizione completa sono detti completi.
 Data la funzione di transizione $δ$ è possibile definire una sequenza di mosse $δ^∗$, che opera su una stringa anzichè su un unico simbolo in ingresso. Formalmente:
 
-- La chiusura **riflessiva** e **transitiva** della funzione di trasferimento, indicata con $δ^∗: Q×A^∗→Q$ è definita in maniera induttiva come segue:
-		$δ^∗(q,ε)=q$;
-		$δ^∗(q,yi) = δ(δ^∗(q,y),i)$
-	$∀x: x∈L⇔δ^∗(q_0,x) ∈F$.
+- La chiusura **riflessiva** e **transitiva** della funzione di trasferimento, indicata con $δ^∗: Q×A^∗→Q$ è definita in maniera induttiva come segue:$$δ^∗(q,ε)=q$; \\ δ^∗(q,yi) = δ(δ^∗(q,y),i) \\ ∀x: x∈L⇔δ^∗(q_0,x) ∈F$$
 
 In altri termini, se l’automa ricesse in ingresso la stringa vuota $ε$, allora rimarrebbe nello stato $q$ in cui si trova, mentre nel caso in cui ricevesse una sequenza di caratteri $yi$ lo stato che l’automa raggiungerebbe sarebbe quello che raggiungerebbe con ingresso $i$, a partire dallo stato che raggiungerebbe da $q$ con la stringa $y$.
 Tramite questa definizione, si può affermare che una generica stringa $x$ appartiene al linguaggio $L$ se e solo se l’automa si trova in uno stato finale a fronte della lettura della stringa in ingresso: in tal caso si dice che l’automa accetta o riconosce la stringa di ingresso. Per questo motivo, gli FSA sono detti essere **accettatori**, in quanto verificano se una determinata stringa appartiene o meno ad un dato linguaggio.
@@ -143,10 +140,7 @@ Quando l’automa riceve in ingresso un simbolo, modifica il proprio stato e mos
 
 Data la funzione di uscita $η$, è possibile definire una sequenza di uscita $η^∗$, che opera su una stringa anzichè su un unico simbolo in ingresso. Formalmente:
 
-- La chiusura riflessiva e transitiva della funzione di uscita, indicata con $η^∗: Q×I^∗→ O^∗$, è definita in maniera induttiva come segue:
-		$η^∗(q,ε) = ε$;
-		$η^∗(q,yi) = η^∗(q,y).η(δ^∗(q,y),i)$
-	$∀x: τ(x) = η^∗(q_0,x) ⇔ δ^∗(q_0,x) ∈F$ in cui tau rappresenta la funzione di traduzione.
+- La chiusura riflessiva e transitiva della funzione di uscita, indicata con $η^∗: Q×I^∗→ O^∗$, è definita in maniera induttiva come segue:$$η^∗(q,ε) = ε$; \\ η^∗(q,yi) = η^∗(q,y).η(δ^∗(q,y),i) \\ ∀x: τ(x) = η^∗(q_0,x) ⇔ δ^∗(q_0,x) ∈F$$ in cui $ta$ tau rappresenta la funzione di traduzione.
 
 In altri termini, se l’automa ricevesse in ingresso la stringa vuota $ε$, allora rimarrebbe nello stato $q$ in cui si trova e non scriverebbe nessun simbolo sul nastro di uscita, mentre, nel caso in cui ricevesse in ingresso una sequenza di caratteri $yi$, allora l’automa produrebbe in uscita quello che produrrebbe da $q$ leggendo $y$ seguito da ciò che produrrebbe dallo stato che raggiungerebbe da $q$ leggendo $y$, avendo $i$ come ingresso. Quindi la funzione $η^∗$ ha il compito di concatenare il simbolo (o la stringa) che si ottiene a fronte della prima transizione con i simboli (o le stringhe) che si ottengono nei successivi passaggi di stato.
 Tramite questa definizione, si può affermare che la traduzione di una stringa in ingresso $x$ è accettata se e solo se l’automa si trova in uno stato finale a fronte della lettura di $x$.
