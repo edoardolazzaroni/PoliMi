@@ -1046,11 +1046,11 @@ Inoltre, le notazioni indicate precedentemente godono delle seguenti **propriet�
 	– se $f(n) ∈Ω(g(n))$ e $g(n) ∈Ω(h(n))$, allora $f(n) ∈Ω(h(n))$;
 
 - Riflessività:
-	– $f(n) ∈Θ(f(n))$;
-	– $f(n) ∈O(f(n))$;
-	– $f(n) ∈Ω(f(n))$;
+	– $f(n) \in \Theta(f(n))$;
+	– $f(n) \in O(f(n))$;
+	– $f(n) \in \Omega(f(n))$;
 
-- **Simmetria**: $f(n) ∈Θ(g(n)) ⇐⇒ g(n) ∈Θ(f(n))$;
+- **Simmetria**: $f(n) \in \Theta(g(n)) \iff g(n) \in \Theta(f(n))$;
 
 - **Simmetria trasposta**: $f(n) ∈O(g(n)) ⇐⇒ g(n) ∈Ω(f(n))$.
 
