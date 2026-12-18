@@ -1054,7 +1054,7 @@ Inoltre, le notazioni indicate precedentemente godono delle seguenti **propriet�
 
 - **Simmetria trasposta**: $f(n) ∈O(g(n)) ⇐⇒ g(n) ∈Ω(f(n))$.
 
-Inoltre, la relazione $Θ$ è una relazione di equivalenza.`
+Inoltre, la relazione $Θ$ è una relazione di equivalenza.
 
 
 ### **7.3 Accelerazione Lineare**
