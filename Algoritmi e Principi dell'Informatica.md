@@ -1034,7 +1034,7 @@ La notazione o-grande rappresenta quindi un limite superiore per la funzione dat
 - (Notazione $\Theta$). Siano $g : \mathbb{N} →\mathbb{R}^+$ ed $f : \mathbb{N} →\mathbb{R}^+$ due funzioni. La funzione $g$ è in $Θ(f)$ se e solo se esistono tre numeri positivi $c_1,c_2$ ed $n_0$ tali che per ogni $n ≥n_0, c_1f(n) ≤g(n) ≤c_2f(n)$. Ciò significa che $Θ(f) = \left\{g: \mathbb{N} →\mathbb{R}^+ |∃c_1,c_2,n_0 >0 ∧n≥n_0,c_1f(n) ≤g(n) ≤c_2f(n)\right\}$.
 	Inoltre, vale che:$$\lim_{n\to\infty}\frac{f(n)}{g(n)} = c>0 ⇒f(n) \in \Theta(g(n))$$
 
-Si può dedurre che la funzione $f \in \Theta(g)$ se e solo se $f ∈O(g)$ e $f ∈Ω(g)$.
+Si può dedurre che la funzione $f \in \Theta(g)$ se e solo se $f \in O(g)$ e $f \in \Omega(g)$.
 
 Inoltre, le notazioni indicate precedentemente godono delle seguenti **proprietà**:
 
