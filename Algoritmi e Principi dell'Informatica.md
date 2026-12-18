@@ -1052,16 +1052,16 @@ Inoltre, le notazioni indicate precedentemente godono delle seguenti **propriet�
 
 - **Simmetria**: $f(n) \in \Theta(g(n)) \iff g(n) \in \Theta(f(n))$;
 
-- **Simmetria trasposta**: $f(n) ∈O(g(n)) ⇐⇒ g(n) ∈Ω(f(n))$.
+- **Simmetria trasposta**: $f(n) \in O(g(n)) \iff g(n) \in \Omega(f(n))$.
 
-Inoltre, la relazione $Θ$ è una relazione di equivalenza.
+Inoltre, la relazione $\Theta$ è una relazione di equivalenza.
 
 
 ### **7.3 Accelerazione Lineare**
 
 Si è precedentemente affermato che la complessità della soluzione di un determinato problema può essere migliorata mediante opportune modifiche all’algoritmo risolutivo. A tal proposito si enunciano i seguenti teoremi che pongono alcuni limiti al miglioramento degli algoritmi:
 
-- #TEOREMA(21). Dato $L$ un linguaggio accettato da una MT $M$ multinastro (deterministica o meno) di complessità spaziale $S_M(n)$, allora, per ogni costante $c∈\mathbb{R}^+$, $L$ è accettato anche da un’opportuna MT $M’$ tale che $S_M′(n) <c·S_M(n)$.
+- #TEOREMA(21). Dato $L$ un linguaggio accettato da una MT $M$ multinastro (deterministica o meno) di complessità spaziale $S_M(n)$, allora, per ogni costante $c\in\mathbb{R}^+$, $L$ è accettato anche da un’opportuna MT $M’$ tale che $S_M′(n) <c·S_M(n)$.
 
 - #TEOREMA(22). Dato $L$ un linguaggio accettato da una TM $M$ multinastro (deterministica o meno) di complessità spaziale $S_M(n)$, allora $L$ è accettato anche da un’opportuna MT $M’$ multinastro con $k = 1$ con la medesima complessità spaziale, concatenando i contenuti dei $k$ nastri di $M$.
 
