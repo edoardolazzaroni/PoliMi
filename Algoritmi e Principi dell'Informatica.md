@@ -1032,11 +1032,9 @@ Nella maggior parte dei casi si analizza la complessità spaziale o temporale di
 La notazione o-grande rappresenta quindi un limite superiore per la funzione data, mentre la notazione theta-grande rappresenta un limite inferiore. Nello specifico è di interesse pratico prendere in considerazione il minimo limite superiore e il massimo limite inferiore.
 
 - (Notazione $\Theta$). Siano $g : \mathbb{N} →\mathbb{R}^+$ ed $f : \mathbb{N} →\mathbb{R}^+$ due funzioni. La funzione $g$ è in $Θ(f)$ se e solo se esistono tre numeri positivi $c_1,c_2$ ed $n_0$ tali che per ogni $n ≥n_0, c_1f(n) ≤g(n) ≤c_2f(n)$. Ciò significa che $Θ(f) = \left\{g: \mathbb{N} →\mathbb{R}^+ |∃c_1,c_2,n_0 >0 ∧n≥n_0,c_1f(n) ≤g(n) ≤c_2f(n)\right\}$.
-	Inoltre, vale che:
+	Inoltre, vale che:$$\lim_{n\to\infty}\frac{f(n)}{g(n)} = c>0 ⇒f(n) \in \Theta(g(n))$$
 
-						$\lim_{n\to\infty}\frac{f(n)}{g(n)} = c>0 ⇒f(n) ∈Θ(g(n))$
-
-Si può dedurre che la funzione $f ∈Θ(g)$ se e solo se $f ∈O(g)$ e $f ∈Ω(g)$.
+Si può dedurre che la funzione $f \in \Theta(g)$ se e solo se $f ∈O(g)$ e $f ∈Ω(g)$.
 
 Inoltre, le notazioni indicate precedentemente godono delle seguenti **proprietà**:
 
@@ -1061,7 +1059,7 @@ Inoltre, la relazione $\Theta$ è una relazione di equivalenza.
 
 Si è precedentemente affermato che la complessità della soluzione di un determinato problema può essere migliorata mediante opportune modifiche all’algoritmo risolutivo. A tal proposito si enunciano i seguenti teoremi che pongono alcuni limiti al miglioramento degli algoritmi:
 
-- #TEOREMA(21). Dato $L$ un linguaggio accettato da una MT $M$ multinastro (deterministica o meno) di complessità spaziale $S_M(n)$, allora, per ogni costante $c\in\mathbb{R}^+$, $L$ è accettato anche da un’opportuna MT $M’$ tale che $S_M′(n) <c·S_M(n)$.
+- #TEOREMA(21). Dato $L$ un linguaggio accettato da una MT $M$ multinastro (deterministica o meno) di complessità spaziale $S_M(n)$, allora, per ogni costante $c\in\mathbb{R}^+$, $L$ è accettato anche da un’opportuna MT $M’$ tale che $S_M′(n) <c\cdot S_M(n)$.
 
 - #TEOREMA(22). Dato $L$ un linguaggio accettato da una TM $M$ multinastro (deterministica o meno) di complessità spaziale $S_M(n)$, allora $L$ è accettato anche da un’opportuna MT $M’$ multinastro con $k = 1$ con la medesima complessità spaziale, concatenando i contenuti dei $k$ nastri di $M$.
 
