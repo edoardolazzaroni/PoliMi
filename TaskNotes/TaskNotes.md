@@ -17,6 +17,7 @@ type: folder_brief_live
 	- [[finire esercizi info]]
 	- [[finire mappa C(89)]]
 	- [[finire Nota 1 Elettrotecnica]]
+	- [[guardare esercitazione 12 Geometria e algebra lineare]]
 	- [[guardare esercitazione GAL-2]]
 	- [[Guardare orari delle lezioni]]
 	- [[inserire immagini nel file di GAL]]
