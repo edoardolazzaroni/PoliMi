@@ -26,7 +26,7 @@ Data una stringa s, una stringa x è **sottostringa** (o fattore) di s se esisto
 - se $z = ε$, x è detta suffisso
 - se $z = y = ε$, $x= s$
 
-Data una stringa x, l’espressione $x^i$ indica la concatenazione della stringa x con s e stessa per $i−1$ volte, ovvero $x^0 = ε$ e $x^{i+1} = x.x^i$  .
+Data una stringa x, l’espressione $x^i$ indica la concatenazione della stringa x con s e stessa per $i−1$ volte, ovvero $x^0 = ε$ e $x^{i+1} = x.x^i$
 
 
 ### **1.2 Operatori di Kleene**
@@ -92,11 +92,11 @@ Un automa è rappresentato graficamente come un insieme di circonferenze denomin
 
 #Figura(1) *Esempio di rappresentazione di un automa a stati finiti:*
 
-![[Screenshot 2026-05-23 alle 16.07.21.png|363]]
+![[Screenshot 2026-05-23 alle 16.07.21.png|422]]
 
 #Figura(2) *Esempio di rappresentazione di una macchina di Turing:*
 
-![[Screenshot 2026-05-23 alle 21.02.24.png|574]]
+![[Screenshot 2026-05-23 alle 21.02.24.png|612]]
 
 
 ### **2.1 Automi a Stati Finiti**
@@ -114,10 +114,7 @@ Quando l’automa riceve in ingresso un simbolo del proprio alfabeto, cambia lo 
 **Attenzione!** La funzione di transizione δ non sempre è totale: ciò significa che in alcuni automi non tutte le transizioni da uno stato a quello successivo sono definite. Gli automi che presentano una funzione di transizione completa sono detti completi.
 Data la funzione di transizione $δ$ è possibile definire una sequenza di mosse $δ^∗$, che opera su una stringa anzichè su un unico simbolo in ingresso. Formalmente:
 
-- La chiusura **riflessiva** e **transitiva** della funzione di trasferimento, indicata con $δ^∗: Q×A^∗→Q$ è definita in maniera induttiva come segue:
-		$δ^∗(q,ε)=q$;
-		$δ^∗(q,yi) = δ(δ^∗(q,y),i)$
-	$∀x: x∈L⇔δ^∗(q_0,x) ∈F$.
+- La chiusura **riflessiva** e **transitiva** della funzione di trasferimento, indicata con $δ^∗: Q×A^∗→Q$ è definita in maniera induttiva come segue:$$δ^∗(q,ε)=q$; \\ δ^∗(q,yi) = δ(δ^∗(q,y),i) \\ ∀x: x∈L⇔δ^∗(q_0,x) ∈F$$
 
 In altri termini, se l’automa ricesse in ingresso la stringa vuota $ε$, allora rimarrebbe nello stato $q$ in cui si trova, mentre nel caso in cui ricevesse una sequenza di caratteri $yi$ lo stato che l’automa raggiungerebbe sarebbe quello che raggiungerebbe con ingresso $i$, a partire dallo stato che raggiungerebbe da $q$ con la stringa $y$.
 Tramite questa definizione, si può affermare che una generica stringa $x$ appartiene al linguaggio $L$ se e solo se l’automa si trova in uno stato finale a fronte della lettura della stringa in ingresso: in tal caso si dice che l’automa accetta o riconosce la stringa di ingresso. Per questo motivo, gli FSA sono detti essere **accettatori**, in quanto verificano se una determinata stringa appartiene o meno ad un dato linguaggio.
@@ -143,10 +140,7 @@ Quando l’automa riceve in ingresso un simbolo, modifica il proprio stato e mos
 
 Data la funzione di uscita $η$, è possibile definire una sequenza di uscita $η^∗$, che opera su una stringa anzichè su un unico simbolo in ingresso. Formalmente:
 
-- La chiusura riflessiva e transitiva della funzione di uscita, indicata con $η^∗: Q×I^∗→ O^∗$, è definita in maniera induttiva come segue:
-		$η^∗(q,ε) = ε$;
-		$η^∗(q,yi) = η^∗(q,y).η(δ^∗(q,y),i)$
-	$∀x: τ(x) = η^∗(q_0,x) ⇔ δ^∗(q_0,x) ∈F$ in cui tau rappresenta la funzione di traduzione.
+- La chiusura riflessiva e transitiva della funzione di uscita, indicata con $η^∗: Q×I^∗→ O^∗$, è definita in maniera induttiva come segue:$$η^∗(q,ε) = ε$; \\ η^∗(q,yi) = η^∗(q,y).η(δ^∗(q,y),i) \\ ∀x: τ(x) = η^∗(q_0,x) ⇔ δ^∗(q_0,x) ∈F$$ in cui $\tau$ rappresenta la funzione di traduzione.
 
 In altri termini, se l’automa ricevesse in ingresso la stringa vuota $ε$, allora rimarrebbe nello stato $q$ in cui si trova e non scriverebbe nessun simbolo sul nastro di uscita, mentre, nel caso in cui ricevesse in ingresso una sequenza di caratteri $yi$, allora l’automa produrebbe in uscita quello che produrrebbe da $q$ leggendo $y$ seguito da ciò che produrrebbe dallo stato che raggiungerebbe da $q$ leggendo $y$, avendo $i$ come ingresso. Quindi la funzione $η^∗$ ha il compito di concatenare il simbolo (o la stringa) che si ottiene a fronte della prima transizione con i simboli (o le stringhe) che si ottengono nei successivi passaggi di stato.
 Tramite questa definizione, si può affermare che la traduzione di una stringa in ingresso $x$ è accettata se e solo se l’automa si trova in uno stato finale a fronte della lettura di $x$.
@@ -239,8 +233,7 @@ Le transizioni tra configurazioni, indicate con il simbolo $⊢,$ dipendono natu
 Se $δ(q,ε,A) \ne ⊥$, ovvero se la funzione di transizione è definita, allora $∀i ∈ I,δ(q,i,A) = ⊥$: se questa proprietà non fosse soddisfatta, entrambe le transizioni sarebbero consentinte e, come detto precedentemente, l’automa non avrebbe un comportamento deterministico.
 
 Data la funzione di transizione tra configurazioni $⊢$, si può definire la chiusura transitiva e riflessiva $⊢^∗$ che opera su un insieme di configurazioni anzichè su un’unica configurazione. Un automa a pila accetta una determinata stringa $x$ se c’è un cammino coerente che va dallo stato iniziale ad uno stato finale al termine della lettura della stringa d’ingresso. Formalmente:
-
-$∀x∈I^∗,x∈L ⇐⇒ c_0 =<q_0,x,Z_0 >⊢^∗ c_F =<q∈F,ε,γ >$
+$$∀x∈I^∗,x∈L ⇐⇒ c_0 =<q_0,x,Z_0 >⊢^∗ c_F =<q∈F,ε,γ >$$
 
 Sappiamo quindi che il linguaggio $a^nb^n$ non può essere riconosciuto da alcun FSA per il Pumping
 Lemma. Inoltre, ogni linguaggio riconosciuto da un FSA è riconoscibile anche da un PDA. Si può affermare, quindi, che gli automi a pila sono più espressivi e di **maggiore potenza** rispetto agli automi a stati finiti, i quali possono essere visti come un sottoinsieme dei PDA.
@@ -288,8 +281,7 @@ Le relazioni di transizione $c=<q,x,γ,z>⊢c′=<q′,x′,γ′,z′>$ possono
 	- $z′ = zw$, dopo la transizione, alla stringa sul nastro di uscita viene concatenato il simbolo $w$ prodotto dalla funzione di traduzione.
 
 La **condizione di accettazione** della traduzione è quindi la seguente:
-
-$∀x∈I^∗: x∈L∧z= η(x) ⇐⇒ c_0 =<q_0,x,Z_0,ε>⊢^∗c_F =<q∈F,ε,γ,z>$.
+$$∀x∈I^∗: x∈L∧z= η(x) ⇐⇒ c_0 =<q_0,x,Z_0,ε>⊢^∗c_F =<q∈F,ε,γ,z>$$
 
 
 #### **2.2.2 Operazioni sugli Automi a Pila**
@@ -363,9 +355,7 @@ Si introduce di seguito il teorema tramite cui si afferma la supremazia delle ma
 
 Quando le macchine di Turing vengono impiegate per il riconoscimento di un determinato linguaggio o per definire nuovi linguaggi, il nastro di uscita viene completamente ignorato. Dunque, una MT utilizzata come accettatore è una tupla di 7 elementi, ottenuta eliminando gli elementi $O$ (l’alfabeto di uscita) ed $η$ (la funzione di uscita). Di conseguenza si omette anche la rappresentazione del nastro di uscita.
 
-- Sia $M$ una MT a $k$ nastri. Una stringa $x∈I^∗$ è accettata da $M$ se e solo se:
-		$c_0 =<q_0,↑x,↑Z_0,...,↑Z_0 >⊢^∗c_F <q∈F,x′↑iy, α_1 ↑A_1β_1,...,α_k↑A_kβ_k >$.
-
+- Sia $M$ una MT a $k$ nastri. Una stringa $x∈I^∗$ è accettata da $M$ se e solo se:$$c_0 =<q_0,↑x,↑Z_0,...,↑Z_0 >⊢^∗c_F <q∈F,x′↑iy, α_1 ↑A_1β_1,...,α_k↑A_kβ_k >$$
 In altre parole, il linguaggio riconosciuto da una MT $M$ è composto da tutte e sole le stringhe che permettono di andare dallo stato iniziale ad uno stato finale. Inoltre, non è richiesto che al termine della computazione la testina si trovi al termine della stringa in ingresso: la MT $M$ può raggiungere uno stato finale anche senza aver completamente letto la stringa in ingresso.
 
 Se $x / ∈ L$, $M$ può anche non raggiungere mai una configurazione di arresto e continuare la sua esecuzione per un tempo indefinito.
@@ -376,9 +366,7 @@ Se $x / ∈ L$, $M$ può anche non raggiungere mai una configurazione di arresto
 Quando le macchine di Turing vengono impiegate per la traduzione di linguaggi, ovvero per mappare stringhe di $I^∗$ in stringhe di $O^∗$, il nastro di uscita non viene più ignorato come nel caso degli accettatori.
 Dunque, una MT utilizzata come trasduttore è una tupla di 9 elementi, esattamente come presentata nella definizione generale di MT:
 
-- Sia $M$ una MT a $k$ nastri, definisce una traduzione $τ(x) = y$, con $τ_M : I^∗→O^∗$, se e solo se:
-$c_0 =<q_0,↑x,↑Z_0,...,↑Z_0,↑ >⊢∗c_F =<q∈F,x′↑iy, α_1 ↑A_1β_1,...,α_k↑A_kβ_k, y↑(blank)>$.
-
+- Sia $M$ una MT a $k$ nastri, definisce una traduzione $τ(x) = y$, con $τ_M : I^∗→O^∗$, se e solo se:$$c_0 =<q_0,↑x,↑Z_0,...,↑Z_0,↑ >⊢∗c_F =<q∈F,x′↑iy, α_1 ↑A_1β_1,...,α_k↑A_kβ_k, y↑(blank)>$$
 In altre parole, una stringa $x$ viene tradotta in una stringa $y$ da una MT $M$ se esiste un cammino che parte da una configurazione iniziale con $x$ sul nastro di ingresso e termina in una configurazione finale con $y$ sul nastro di uscita.
 
 
@@ -398,9 +386,7 @@ Si noti che, le macchine di Turing ad 1 nastro sono un modello di automa differe
 - Le MT multinastro e le MT a nastro singolo sono formalismi equivalenti, ossia accettano la stessa classe di linguaggi e realizzano la stessa classe di traduzioni.
 
 Ognuno dei modelli di macchine di Turing precedentemente analizzati possono essere dotati di nastri multidimensionali: il modello che se ne ricava è la MT con nastro multimensionale. Un nastro $k$-dimensionale è realizzato in modo che ogni cella sia identificata univocamente da una tupla di $k$ interi positivi. Anche questo modello di macchina di Turing è equivalente agli altri analizzati, in quanto si può stabilire una corrispondenza biiettiva fra $\mathbb{N} −\left \{0\right \}$ e $(\mathbb{N} −\left \{0\right \})^k$, che indicano rispettivamente l’insieme delle posizioni della testina per i nastri lineari e l’insieme delle posizioni della testina per i nastri multidimensionali. Un esempio importante è l’enumerazione delle celle del nastro bidimensionale, che si ottiene tramite la formula:
-
-						$d(x,y) = x+ \frac{(x+ y)(x+ y−1)}{2}$
-
+$$d(x,y) = x+ \frac{(x+ y)(x+ y−1)}{2}$$
 ottenuta con il metodo della diagonalizzazione.
 
 
@@ -416,14 +402,11 @@ Ci sono però casi in cui questo non è possibile, in quanto non si ha una conos
 ### **3.1 Automi a Stati Finiti non deterministici**
 
 Gli <mark class="hltr-yellow">NFSA</mark> (Nondeterministic Finite State Automaton) sono automi a stati finiti che presentano un numero finito di stati. Tali automi sono definiti come i corrispettivi automi deterministici, con l’unica differenza che presentano una funzione di transizione definita nel seguente modo:
-
-								$δ: Q×I →℘(Q)$
+$$δ: Q×I →℘(Q)$$
 	(in cui $℘(Q)$ rappresenta l'insieme delle parti di $Q$, i cui elementi sono insiemi di stati)
 
 Di conseguenza, la chiusura riflessiva e transitiva di tale funzione, si definisce induttivamente nel seguente modo:
-
-								$δ^∗(q,ε) = \left \{q\right \}, ∀q$
-							$δ∗(q,xi) =\bigcup_{q′∈δ^∗(q,x)}^{ } δ(q′,i)$
+$$\delta^∗(q,ε) = \left \{q\right \}, ∀q \\ \\ \delta^∗(q,xi) =\bigcup_{q′∈δ^∗(q,x)}^{ } \delta(q′,i)$$
 
 Nel caso di accettatori, $x∈I^∗$ è accettata da un NFSA $<Q,I,δ,q_0,F >$ se e solo se $δ^∗(q_0,x)∩F= ∅$.
 In altre parole, un NFSA può presentare diverse sequenze di transizioni per ogni dato stato e per ogni data sequenza di ingresso, quindi la chiusura riflessive e transitiva della funzione $δ$ non rappresenta più un singolo cammino coerente con la stringa di ingresso, ma un insieme di cammini possibili. Questo porta anche alla necessità di dover modificare la condizione di accettazione di una determinata stringa in ingresso: intuitivamente, infatti, tale nastro è accettato dall’automa se e solo se almeno una delle possibili sequenze di transizioni conduce a uno stato finale.
@@ -438,8 +421,7 @@ Infatti, dato un NFSA, si può costruire un FSA equivalente che ha come stati gl
 ### **3.2 Automi a Pila non deterministici**
 
 Un <mark class="hltr-yellow">NPDA</mark> (Nondeterministic Push Down Automaton) è un automa che presenta un numero finito di stati e una memoria organizzata su una struttura a pila. Tali automi sono definiti come i corrispettivi automi deterministici, con l’unica differenza che presentano una funzione di transizione definita nel seguente modo:
-
-						$δ: Q×(I∪\left\{ε\right\}) ×Γ →℘_F(Q×Γ^∗)$
+$$δ: Q×(I∪\left\{ε\right\}) ×Γ →℘_F(Q×Γ^∗)$$
 
 La relazione di transizione fra configurazioni su $Q×I^∗×Γ^∗$ è definita da $< q,x,γ >⊢< q′,x′,γ′>$ se e solo se vale una delle seguenti condizioni:
 
@@ -447,9 +429,7 @@ La relazione di transizione fra configurazioni su $Q×I^∗×Γ^∗$ è definita
 2. $x= x′,γ= Aβ,γ′= αβ,<q′,α>∈δ(q,ε,A)$.
 
 Inoltre, la stringa $x∈I^∗$ è accettata dall’automa se e solo se:
-
-						$<q0,x,Z0 >⊢^∗<q∈F,ε,γ ∈Γ^∗>.$
-
+$$<q0,x,Z0 >⊢^∗<q∈F,ε,γ ∈Γ^∗>.$$
 
 Si noti che i PDA sono automi intrinsecamente non deterministici: infatti, nella prima definizione di automa a pila si era dovuto aggiungere il vincolo che, se per una determinata condizione era definita una ε-mossa, allora non era definita nessun’altra transizione che partisse da quello stato. Nella definizione appena data, invece, questo vincolo viene rimosso.
 
@@ -457,12 +437,10 @@ Si noti che i PDA sono automi intrinsecamente non deterministici: infatti, nella
 ### **3.3 Macchine di Turing non deterministiche**
 
 Una <mark class="hltr-yellow">NTM</mark> (Nondeterministic Turing Machine) è un automa che presenta un numero finito di stati e che opera su un insieme di nastri infiniti a destra. Tali automi sono definiti come i corrispettivi automi deterministici, con l’unica differenza che presentano una funzione di transizione e di accettazione definita nel seguente modo:
-
-				$<δ,η>: (Q−F) ×I×Γ^k →℘(Q×Γ^k ×\left\{R,L,S\right\}^{k+1} ×\left\{R,S\right\})$
+$$<δ,η>: (Q−F) ×I×Γ^k →℘(Q×Γ^k ×\left\{R,L,S\right\}^{k+1} ×\left\{R,S\right\})$$
 
 mentre per una NTM a nastro singolo, la funzione di transizione è definita nel seguente modo:
-
-						$δ: (Q−F) ×A→℘(Q×A×\left\{R,L,S\right\})$
+$$\delta: (Q−F) \times A→℘(Q \times A \times \left\{R,L,S\right\})$$
 
 
 - #TEOREMA(6). Le macchine di Turing non deterministiche non sono più potenti delle corrispettive macchine di Turing deterministiche se utilizzate come riconoscitori di linguaggi.
@@ -497,10 +475,7 @@ Quindi, un elemento che deve essere ancora raffinato è un simbolo non terminale
 Data la definizione di derivazione immediata, si può anche definire la chiusura riflessiva e transitiva, indicata con il simbolo $⇒^∗$, che opera su una serie di stringhe (di simboli elementari o non elementari), anzichè che su una sola stringa.
 Date le precedenti definizioni, si può ora definire il linguaggio generato da una grammatica, tramite la seguente definizione:
 
-- Data una grammatica $G$, il linguaggio $L(G)$ generato da $G$ è definito come:
-
-							$L(G) = \left\{x|S ⇒^∗x,x∈V_T^∗\right\}$
-
+- Data una grammatica $G$, il linguaggio $L(G)$ generato da $G$ è definito come:$$L(G) = \left\{x|S ⇒^∗x,x \in V_T^∗\right\}$$
 Quindi il linguaggio generato da una grammatica è costituito da tutte e sole le stringhe di simboli terminali, derivati a partire dall’assioma $S$, applicando un numero qualsiasi di sostituzioni.
 
 
@@ -604,8 +579,7 @@ In questa sezione si cercherà di rispondere alla domanda: <u>quali problemi pos
 Molti problemi possono essere opportunamente descritti come il riconoscimento di un determinato linguaggio o coma la sua traduzione in un altro linguaggio. Ogni problema matematico è descrivibile mediante una di queste forme, alla sola condizione che il dominio di tale problema sia un insieme numerabile, in maniera tale che i suoi elementi si possono porre in corrispondenza biunivoca con gli elementi di $\mathbb{N}$ o, se si preferisce, di $V^∗$, in cui $V$ rappresenta un alfabeto. Dunque, il problema di origine si può riformulare come il problema di calcolo di una funzione $f : \mathbb{N} →\mathbb{N}$. Quanto detto è in perfetto accordo con tutti i formalismi matematici esaminati fino ad ora: questi, infatti, sono discreti e hanno un dominio matematico numerabile.
 
 Il riconoscimento di linguaggi e la loro traduzione sono due formulazioni differenti di un problema, che sono facilmente riducibili l’uno all’altro. Infatti, dato il problema di stabilire se una determinata stringa $x$ appartenga al linguaggio $L$, tale problema può anche essere impostato come la traduzione $τ_L(x)$, per cui $τ_L(x) = 1$ se $x∈L$, $τ_L(x) = 0$ altrimenti. Viceversa, data la traduzione $τ : V_1^∗ →V_2^∗$ , si può definire il linguaggio seguente:
-
-				$L_τ = \left\{z |z = xSy, x ∈V_1^∗ , y= τ(x) ∈V_2^∗ , S \notin(V_1 ∪V_2)\right\}$
+$$L_τ = \left\{z |z = x \ Sy, x \in V_1^∗ , y= \tau(x) \in V_2^∗ , S \notin (V_1 ∪V_2)\right\}$$
 
 Ovvero il linguaggio formato da una stringa e la sua traduzione, separati dal simbolo $S$. Un dispositivo che riconosce il linguaggio $L_τ$ può essere utilizzato come trasduttore che calcola $τ$: per ogni $x$, infatti, è possibile enumerare tutte le $y∈V_2^∗$ e verificare se $xSy ∈L_τ$ oppure no. Prima o poi, se la funzione $τ(x) \ne ⊥$, verrà trovata una stringa per cui la macchina risponderà positivamente.
 
@@ -659,10 +633,9 @@ Le <mark class="hltr-yellow">UTM</mark> (Universal Turing Machines) sono MT in g
 
 Come si può osservare, la UTM così definita non sembra appartenere all’insieme delle macchine di Turing, in quanto la funzione $g(y,x)$ è opera da $\mathbb{N} ×\mathbb{N}$ ad $\mathbb{N}$, anzichè da $\mathbb{N}$ ad $\mathbb{N}$ come tutte le altre MT.
 È però possibile, come già dimostrato in precedenza, definire una biiezione calcolabile algoritmicamente, tramite la funzione:
+$$d(x,y) = x+ \frac{(x+ y)(x+ y−1)}{2}$$
 
-							$d(x,y) = x+ \frac{(x+ y)(x+ y−1)}{2}$
-
-che mette in corrispondenza l’insieme $\mathbb{N} ×\mathbb{N}$, composto dalle coppie di numeri naturali, all’insieme $\mathbb{N}$, composto da numeri naturali.
+che mette in corrispondenza l’insieme $\mathbb{N} \times \mathbb{N}$, composto dalle coppie di numeri naturali, all’insieme $\mathbb{N}$, composto da numeri naturali.
 
 Graficamente, è come visitare le coppie di punti nel piano in un ordine prefissato, dove la posizione di un punto nella visita rappresenta il numero naturale associato alla coppia che identifica le coordinate del punto.
 
@@ -721,16 +694,15 @@ Più in generale si noti che una qualsiasi proprietà di un determinato elemento
 
 In questa sezione si prendono in particolare considerazione i sottoinsiemi di $\mathbb{N}$, indicati convenzionalmente con $S ⊆\mathbb{N}$. Quindi, formalmente, dato un determinato elemento $x∈\mathbb{N}$ e un insieme $S$, si cerca di capire se $x$ appartenga ad $S$.
 
-- La funzione caratteristica $c_S : \mathbb{N} →\left\{0,1\right\}$ di un insieme $S$ è definita come segue: $c_S(x) =$ `if` $x∈S$ `then` $1$ `else` $0$
+- La funzione caratteristica $c_S : \mathbb{N} →\left\{0,1\right\}$ di un insieme $S$ è definita come segue: $c_S(x) =$ `if` $x∈S$ `then` $1$ `else` $0$.
 
 La risolvibilità del problema di appartenenza ad un insieme (detta anche ricorsività dell’insieme) dipende dalla computabilità della funzione caratteristica $c_S$, come definito di seguito:
 
 - Un insieme $S$ è ricorsivo (o decidibile) se e solo se la sua funzione caratteristica è computabile.
 
-Si noti, inoltre, che per ogni insieme $S$, la sua funzione caratteristica $c_S$ è totale: infatti, dato un qualsiasi elemento $x∈\mathbb{N}$, questo necessariamente apparteniene o non appartiene all’insieme.
+Si noti, inoltre, che per ogni insieme $S$, la sua funzione caratteristica $c_S$ è totale: infatti, dato un qualsiasi elemento $x\in\mathbb{N}$, questo necessariamente apparteniene o non appartiene all’insieme.
 
-- Un insieme $S$ è ricorsivamente enumerabile (o semidecidibile) se e solo se è l’insieme vuoto oppure è l’immagine di una funzione totale e computabile $g_s$, ovvero:
-							$S= I_{g_s} = \left\{x|∃y,y∈\mathbb{N} ∧x= g_s(y)\right\}$
+- Un insieme $S$ è ricorsivamente enumerabile (o semidecidibile) se e solo se è l’insieme vuoto oppure è l’immagine di una funzione totale e computabile $g_s$, ovvero:$$S= I_{g_s} = \left\{x|∃y,y∈\mathbb{N} ∧x= g_s(y)\right\}$$
 
 Gli insiemi decidibili devono il loro nome al fatto che il problema di appartenenza può essere risolto tramite un algoritmo meccanico e che, quindi, una MT che implementi la loro funzione caratteristica fornisce necessariamente una risposta al quesito se $x∈S$,$∀x∈\mathbb{N}$. Inoltre, per ogni insieme ricorsivamente numerabile $S$ è possibile costruire una sequenza $x_0 = g_S(0),x_1 = g_S(1),x_2 = g_S(2),...$ tale per cui, se $x ∈S$, allora esiste i tale che $x = g_S(i)$. In questo caso, esaminando la sequenza di elementi ${x_i}$ si riuscirà a trovare l’elemento $x$, concludendo che questo appartiene all’insieme $S$. Perciò, se per un qualsiasi $ī$ risultasse che $x \notin\left\{g_S(i) |0 ≤i≤ī\right\}$ non si potrebbe concludere nè che $x∈S$, nè che $x \notin S$:
 per questo motivo, l’insieme $S$ viene anche detto **semidecidibile**.
@@ -739,6 +711,7 @@ per questo motivo, l’insieme $S$ viene anche detto **semidecidibile**.
 
 
 Quindi, riepilogando, si dice che un insieme $S$ è:
+
 - **RICORSIVO** (o decidibile), se e solo se la sua funzione caratteristica $c_S$ è computabile;
 - **RICORSIVAMENTE ENUMERABILE** (o semidecidibile), se e solo se:
 		– $S$ è l’insieme vuoto;
@@ -816,14 +789,15 @@ La sintassi del linguaggio definisce le sequenze ammissibili di simboli sull’a
 
 
 Una volta introdotte le formule ben formate, è possibile definire le sottoformule, ovvero una parte di una *fbf* che è a sua volta una *fbf*. L’insieme $Stfm(F)$ delle sottoformule di $F$ è definito come il più piccolo insieme di formule tale che:
-- $F ∈Stfm(F)$;
-- Se $¬G∈Stfm(F)$, allora $G∈Stfm(F)$;
-- Se $G∧H,G∨H,G⇒H,G⇔H ∈Stfm(F)$, allora $H,G∈Stfm(F)$.
+- $F \in Stfm(F)$;
+- Se $¬G∈Stfm(F)$, allora $G \in Stfm(F)$;
+- Se $G∧H,G∨H,G⇒H,G⇔H \in Stfm(F)$, allora $H,G \in Stfm(F)$.
 
 
 **Semantica**: la semantica, invece, ha lo scopo di assegnare un significato alle formule appena definite, tramite una funzione $I$, detta interpretazione, che mappa ogni proposizione ad un valore di verità (vero o falso): formalmente, $I : \left\{fbf\right\}→\left\{0,1\right\}$. Tale funzione, quindi, non fa altro che assegnare il valore di vero $(1)$ o falso $(0)$ alle lettere proposizionali costanti e valuta il valore di verità di $¬F,F ∧G,F ∨G,F ⇒G,F ⇔G$ sulla base dei valori di verità delle proposizioni $F$ e $G$
 
 Da qui, si introduce il simbolo $⊨$, che si utilizza per associare formule ed interpretazioni. Dunque, la scrittura $I ⊨ F$, che si legge $I$ *rende vera* $F$, vale nei seguenti casi:
+
 - $I ⊨ A$ se e solo se $I(A) = T$, con $A$ proposizione;
 - $I ⊨¬F$ se e solo se $I ⊭ F$;
 - $I ⊨ F ∧G$ se e solo se $I ⊨ F$ e $I ⊨ G$;
@@ -832,6 +806,7 @@ Da qui, si introduce il simbolo $⊨$, che si utilizza per associare formule ed 
 - $I ⊨ F ⇔G$ se e solo se $I ⊨ F ⇒G$ e $I ⊨ G→F$.
 
 Dal concetto di interpretazione, si possono definire le seguenti proprietà della semantica delle formule proposizionali:
+
 - Se $I ⊨ F$, allora si dice che $I$ è un modello di $F$;
 - $F$ si dice valida (o si dice essere una **tautologia**) se e solo se per ogni interpretazione $I$ vale che $I ⊨ F$;
 - $F$ è soddisfacibile se e solo se esiste un’interpretazione $I$ tale che $I ⊨ F$;
@@ -845,24 +820,9 @@ Un insieme di formule $F$ comporta logicamente una formula $G$ o, equivalentemen
 
 Esistono innumerevoli <u>equivalenze notevoli</u>:
 
-$F ∧F ≡F$
-$F ∨F ≡F$
-$F ∧G≡G∧F$
-$F ∨G≡G∨F$
-$F ∧(G∧H) ≡(F ∧G) ∧H$
-$F ∨(G∨H) ≡(F ∨G) ∨H$
-$(F ∧G) ∨F ≡F$
-$(F ∨G) ∧F ≡F$
-$F ∧(G∨H) ≡(F ∧G) ∨(F ∧H)$
-$F ∨(G∧H) ≡(F ∨G) ∧(F ∨H)$
-$¬¬F ≡F$
-$¬(F ∧G) ≡¬F ∧¬G$
-$¬(F ∨G) ≡¬F ∧¬G$
-$F ⇔G≡(F ⇒G) ∧(G⇒F)$
-$F ⇒G≡¬F ∨G$
-$F ⇒G≡¬G⇒¬F$
+$$F ∧F ≡F \\ F ∨F ≡F \\ F ∧G≡G∧F \\ F ∨G≡G∨F \\ F ∧(G∧H) ≡(F ∧G) ∧H \\ F ∨(G∨H) ≡(F ∨G) ∨H \\ (F ∧G) ∨F ≡F \\ (F ∨G) ∧F ≡F \\ F ∧(G∨H) ≡(F ∧G) ∨(F ∧H) \\ F ∨(G∧H) ≡(F ∨G) ∧(F ∨H) \\ ¬¬F ≡F \\ ¬(F ∧G) ≡¬F ∧¬G \\ ¬(F ∨G) ≡¬F ∧¬G \\ F ⇔G≡(F ⇒G) ∧(G⇒F) \\ F ⇒G≡¬F ∨G \\ F ⇒G≡¬G⇒¬F$$
 
-In logica prposizionale è anche possibile sostituire una sottoformula $G$ di una formula ben formata $F$ con una formula $H$: la formula risultate viene indicata con la scrittura $F[G/H]$. Tale sostituzione, però, può avvenire solamente se $G≡H$.
+In logica proposizionale è anche possibile sostituire una sottoformula $G$ di una formula ben formata $F$ con una formula $H$: la formula risultate viene indicata con la scrittura $F[G/H]$. Tale sostituzione, però, può avvenire solamente se $G≡H$.
 
 In base a questi concetti si può notare che non tutti i connettivi logici sono strettamente necessari, in quanto possono essere sostituiti con altri. A questo proposito, un insieme di connettivi è detto funzionalmente completo se e solo se qualunque formula proposizionale può essere trasformata in una formula semanticamente equivalente che contiene solamente i connettivi dell’insieme dato. Sfruttando tali insiemi, detti minimali, e le equivalenze semantiche, è possibile definire delle forme normali, che introducono degli schemi sintattici per scrivere formule, che hanno completa generalità semantica, ovvero permettono di formalizzare il significato di qualsiasi formula che si possa scrivere con la completa generalità sintattica della logica proposizionale. In altre parole, per ogni formula ben formata esistono una o più formule logicamente equivalenti ad essa scritte in una forma normale, utili per la manipolazione di tali formule. Esistono tre principali forme normali per la logica proposizionale, chiamate forma negativa, forma congiuntiva e forma disgiuntiva. Una formula è in forma normale negativa se e solo se è composta solamente da letterali, congiunzioni e disgiunzioni; una formula è in forma normale congiuntiva (detta anche CNF) se e solo se ha la forma $C_1 ∧C_2 ∧...∧C_n$, dove $C_i$ è una disgiunzione di letterali; una formula è in forma normale disgiuntiva (detta anche DFN) se e solo se ha la forma $D_1 ∨D_2 ∨...∨D_n$, dove $D_i$ è una congiunzione di letterali.
 
@@ -898,12 +858,13 @@ Nella scrittura di formule appartenenti alla logica del primo ordine, c’è un�
 
 **Semantica**: come per il caso della logica proposizionale, anche la logica del primo ordine ha una semantica basata sul concetto di interpretazione: un’interpretazione $I$ di un alfabeto $A$ è un dominio non vuoto $D$ (indicato anche con $|I|$) e una funzione che che associa ogni costante $c ∈A$ a un oggetto $c_I ∈D$, ogni simbolo $n$-ario di funzione $f ∈A$ a una funzione $f_I : D^n →D$ e ogni simbolo $n$-ario di predicato $p∈A$ a una relazione $p_I ⊆D×D×...×D$ $n$ volte. Prima di poter assegnare un significato alle formule, va definito il significato di ogni termine, indicato con $ϕ_I(t)$ con til termine a cui dare singificato nell’interpretazione $I$.
 
-$ϕ$ è induttivamente definito nel seguente modo:
+$\phi$ è induttivamente definito nel seguente modo:
 1. $c_I$ se $t$ è una costante $c$;
-2. $ϕ(X)$ se $t$ è una variabile $X$;
-3. $f_I(ϕ_I(t_1),...,ϕ_I(t_n))$ se $t$ è nella forma $f(t_1,...,t_n)$.
+2. $\phi(X)$ se $t$ è una variabile $X$;
+3. $f_I(\phi_I(t_1),...,\phi_I(t_n))$ se $t$ è nella forma $f(t_1,...,t_n)$.
 
-Ora, sia $ϕ$ una valutazione, $X$ una variabile, $I$ un’interpretazione e $c_I ∈|I|$, allora $ϕ[X →c_I]$ è una valutazione identica a $ϕ$, eccetto per il fatto che mappa $X$ in $c_I$. Il significato di una formula, quindi,è un valore di verità che è definito induttivamente. Dunque la scrittura $I ⊨ϕ F$, che si legge $F$ *è vero rispetto all’interpretazione* $I$ *e al significato* $ϕ$, vale nei seguenti casi:
+Ora, sia $ϕ$ una valutazione, $X$ una variabile, $I$ un’interpretazione e $c_I ∈|I|$, allora $\phi[X →c_I]$ è una valutazione identica a $\phi$, eccetto per il fatto che mappa $X$ in $c_I$. Il significato di una formula, quindi,è un valore di verità che è definito induttivamente. Dunque la scrittura $I ⊨ \phi F$, che si legge $F$ *è vero rispetto all’interpretazione* $I$ *e al significato* $\phi$, vale nei seguenti casi:
+
 - $I ⊨ϕ p(t_1,...,t_n)$ se e solo se $<ϕ_I(t_1),...,ϕI(t_n) >∈p_I$;
 - $I ⊨ϕ ¬F$ se e solo se $I ⊭ϕ F$;
 - $I ⊨ϕ (F ∧G)$ se e solo se $I ⊨ϕ F$ e $I ⊨ϕ G$;
@@ -913,22 +874,13 @@ Ora, sia $ϕ$ una valutazione, $X$ una variabile, $I$ un’interpretazione e $c_
 - $I ⊨ϕ ∀X(F)$ se e solo se $I ⊨ϕ[X→c_I ] F$ per ogni $c_I ∈|I|$;
 - $I ⊨ϕ ∃X(F)$ se e solo se $I ⊨ϕ[X→c_I ] F$ per qualche $c_I ∈|I|$.
 
-Se $F$ è una formula chiusa, il suo significato dipende solamente dall’interpretazione $I$, che viene detta modello per $F$ $(I ⊨ F)$ se e solo se per ogni valutazione $ϕ$ si ha che $I ⊨ϕ F$. Inoltre, se $F$ è un insieme di formule, un’interpretazione è modello di $F$ se e solo se tale interpretazione è modello per ogni $F ∈F$.
+Se $F$ è una formula chiusa, il suo significato dipende solamente dall’interpretazione $I$, che viene detta modello per $F$ $(I ⊨ F)$ se e solo se per ogni valutazione $ϕ$ si ha che $I ⊨ϕ F$. Inoltre, se $F$ è un insieme di formule, un’interpretazione è modello di $F$ se e solo se tale interpretazione è modello per ogni $F \in F$.
 
 La relazione di conseguenza logica $⊨$ tra insiemi di formule e formule può essere estesa anche per la logica del primo ordine, così come anche i concetti di validità, soddisfacibilità, falsificabilità, contingenza e insoddisfacibilità, analizzati nello studio della logica proposizionale.
 
 Come nel caso della logica proposizionale, esistono innumerevoli equivalenze notevoli:
 
-$∀X(F) ≡¬(∃X(¬F))$
-$∃X(F) ≡¬(∀X(¬F))$
-$∀X(F) ∧(∀X)G≡∀X(F ∧G)$
-$∃X(F) ∨(∃X)G≡∃X(F ∨G)$
-$(∀X)(∀Y)F ≡(∀Y)(∀X)F$
-$(∃X)(∃Y)F ≡(∃Y)(∃X)F$
-$(∀X(F)) ∧G≡∀X(F ∧G)^∗$
-$(∀X(F)) ∨G≡∀X(F ∨G)^∗$
-$(∃X(F)) ∧G≡∃X(F ∧G)^∗$
-$(∃X(F)) ∨G≡∃X(F ∨G)^∗$
+$$∀X(F) ≡¬(∃X(¬F)) \\ ∃X(F) ≡¬(∀X(¬F)) \\ ∀X(F) ∧(∀X)G≡∀X(F ∧G) \\ ∃X(F) ∨(∃X)G≡∃X(F ∨G) \\ (∀X)(∀Y)F ≡(∀Y)(∀X)F \\ (∃X)(∃Y)F ≡(∃Y)(∃X)F \\ (∀X(F)) ∧G≡∀X(F ∧G)^∗ \\ (∀X(F)) ∨G≡∀X(F ∨G)^∗ \\ (∃X(F)) ∧G≡∃X(F ∧G)^∗ \\ (∃X(F)) ∨G≡∃X(F ∨G)^∗$$
 
 Le equivalenze segnate con $*$ sono valide solo se $X$ non è libera in $G$.
 
@@ -1043,14 +995,7 @@ Informalmente, quindi, la complessità temporale viene definita come una funzion
 
 Analogamente, si può definire la complessità spaziale come una funzione che fornisce il numero massimo di celle del nastro utilizzate.
 
-- Siano $M, x, c_0,...,c_r$ definiti come nella definizione precedente. La funzione che rappresenta la **complessità spaziale**  $S_M$ di $M$ è definita nel seguente modo:
-
-							$S_M =\sum_{j=1}^k max_{i∈\left\{0,1,...,r\right\}}(|α_{ij}|)$
-
-	Inoltre, vale che:
-
-								$∀x,\frac{S_M}{k} ≤T_M(x)$
-
+- Siano $M, x, c_0,...,c_r$ definiti come nella definizione precedente. La funzione che rappresenta la **complessità spaziale**  $S_M$ di $M$ è definita nel seguente modo:$$S_M =\sum_{j=1}^k max_{i∈\left\{0,1,...,r\right\}}(|α_{ij}|)$$Inoltre, vale che:$$∀x,\frac{S_M}{k} ≤T_M(x)$$
 
 Si noti, inoltre, che la definizione di $S_M(x)$ prende in considerazione solamente i nastri di memoria e ignora sia il nastro di ingresso che il nastro di uscita per il calcolo della complessità.
 Secondo le definizioni appena enunciate, sia $T_M$ che $S_M$ sono funzioni definite su $I^∗$, ma nella pratica la complessità di una soluzione dipende sia dal contenuto dell’ingresso che dalla sua dimensione: a partire da questa osservazione, si erano introdotti i concetti di complessità nel caso pessimo, medio e ottimo, che si possono ridefinire nel seguente modo, alla luce delle definizioni appena date:
@@ -1086,12 +1031,10 @@ Nella maggior parte dei casi si analizza la complessità spaziale o temporale di
 
 La notazione o-grande rappresenta quindi un limite superiore per la funzione data, mentre la notazione theta-grande rappresenta un limite inferiore. Nello specifico è di interesse pratico prendere in considerazione il minimo limite superiore e il massimo limite inferiore.
 
-- (Notazione $Θ$). Siano $g : \mathbb{N} →\mathbb{R}^+$ ed $f : \mathbb{N} →\mathbb{R}^+$ due funzioni. La funzione $g$ è in $Θ(f)$ se e solo se esistono tre numeri positivi $c_1,c_2$ ed $n_0$ tali che per ogni $n ≥n_0, c_1f(n) ≤g(n) ≤c_2f(n)$. Ciò significa che $Θ(f) = \left\{g: \mathbb{N} →\mathbb{R}^+ |∃c_1,c_2,n_0 >0 ∧n≥n_0,c_1f(n) ≤g(n) ≤c_2f(n)\right\}$.
-	Inoltre, vale che:
+- (Notazione $\Theta$). Siano $g : \mathbb{N} →\mathbb{R}^+$ ed $f : \mathbb{N} →\mathbb{R}^+$ due funzioni. La funzione $g$ è in $Θ(f)$ se e solo se esistono tre numeri positivi $c_1,c_2$ ed $n_0$ tali che per ogni $n ≥n_0, c_1f(n) ≤g(n) ≤c_2f(n)$. Ciò significa che $Θ(f) = \left\{g: \mathbb{N} →\mathbb{R}^+ |∃c_1,c_2,n_0 >0 ∧n≥n_0,c_1f(n) ≤g(n) ≤c_2f(n)\right\}$.
+	Inoltre, vale che:$$\lim_{n\to\infty}\frac{f(n)}{g(n)} = c>0 ⇒f(n) \in \Theta(g(n))$$
 
-						$\lim_{n\to\infty}\frac{f(n)}{g(n)} = c>0 ⇒f(n) ∈Θ(g(n))$
-
-Si può dedurre che la funzione $f ∈Θ(g)$ se e solo se $f ∈O(g)$ e $f ∈Ω(g)$.
+Si può dedurre che la funzione $f \in \Theta(g)$ se e solo se $f \in O(g)$ e $f \in \Omega(g)$.
 
 Inoltre, le notazioni indicate precedentemente godono delle seguenti **proprietà**:
 
@@ -1101,22 +1044,22 @@ Inoltre, le notazioni indicate precedentemente godono delle seguenti **propriet�
 	– se $f(n) ∈Ω(g(n))$ e $g(n) ∈Ω(h(n))$, allora $f(n) ∈Ω(h(n))$;
 
 - Riflessività:
-	– $f(n) ∈Θ(f(n))$;
-	– $f(n) ∈O(f(n))$;
-	– $f(n) ∈Ω(f(n))$;
+	– $f(n) \in \Theta(f(n))$;
+	– $f(n) \in O(f(n))$;
+	– $f(n) \in \Omega(f(n))$;
 
-- **Simmetria**: $f(n) ∈Θ(g(n)) ⇐⇒ g(n) ∈Θ(f(n))$;
+- **Simmetria**: $f(n) \in \Theta(g(n)) \iff g(n) \in \Theta(f(n))$;
 
-- **Simmetria trasposta**: $f(n) ∈O(g(n)) ⇐⇒ g(n) ∈Ω(f(n))$.
+- **Simmetria trasposta**: $f(n) \in O(g(n)) \iff g(n) \in \Omega(f(n))$.
 
-Inoltre, la relazione $Θ$ è una relazione di equivalenza.`
+Inoltre, la relazione $\Theta$ è una relazione di equivalenza.
 
 
 ### **7.3 Accelerazione Lineare**
 
 Si è precedentemente affermato che la complessità della soluzione di un determinato problema può essere migliorata mediante opportune modifiche all’algoritmo risolutivo. A tal proposito si enunciano i seguenti teoremi che pongono alcuni limiti al miglioramento degli algoritmi:
 
-- #TEOREMA(21). Dato $L$ un linguaggio accettato da una MT $M$ multinastro (deterministica o meno) di complessità spaziale $S_M(n)$, allora, per ogni costante $c∈\mathbb{R}^+$, $L$ è accettato anche da un’opportuna MT $M’$ tale che $S_M′(n) <c·S_M(n)$.
+- #TEOREMA(21). Dato $L$ un linguaggio accettato da una MT $M$ multinastro (deterministica o meno) di complessità spaziale $S_M(n)$, allora, per ogni costante $c\in\mathbb{R}^+$, $L$ è accettato anche da un’opportuna MT $M’$ tale che $S_M′(n) <c\cdot S_M(n)$.
 
 - #TEOREMA(22). Dato $L$ un linguaggio accettato da una TM $M$ multinastro (deterministica o meno) di complessità spaziale $S_M(n)$, allora $L$ è accettato anche da un’opportuna MT $M’$ multinastro con $k = 1$ con la medesima complessità spaziale, concatenando i contenuti dei $k$ nastri di $M$.
 
@@ -1124,7 +1067,7 @@ Si è precedentemente affermato che la complessità della soluzione di un determ
 
 In generale, per la complessità temporale non si hanno risultati simili, ma è possibile formulare il seguente teorema:
 
-- #TEOREMA(24). Dato $L$ un linguaggio accettato da una MT $M$ multinastro (deterministica o meno) di complessità temporale $T_M(n)$, allora, per ogni costante $c∈\mathbb{R}^+$, $L$ è accettato anche da un’opportuna MT $M’$ con $k+1$ nastri tale che $T_M′(n) = max\left\{n+ 1,c·T_M(n)\right\}$.
+- #TEOREMA(24). Dato $L$ un linguaggio accettato da una MT $M$ multinastro (deterministica o meno) di complessità temporale $T_M(n)$, allora, per ogni costante $c∈\mathbb{R}^+$, $L$ è accettato anche da un’opportuna MT $M’$ con $k+1$ nastri tale che $T_M′(n) = max\left\{n+ 1,c\cdot T_M(n)\right\}$.
 
 I teoremi qui introdotti valgono anche per le moderne macchine di [[macchina di von neumann.png]], in quanto possiamo avere speedup lineari arbitrariamente grandi (ovviamente, entro i limiti fisici della termodinamica), aumentando il parallelismo, ma miglioramenti più che lineari si possono ottenere solamente modificando l’algoritmo impiegato.
 
@@ -1153,8 +1096,7 @@ Dunque, è possibile definire la funzione $l(i) = if i \ne 0$ `then`$⌊\log_{2}
 
 Alla stessa maniera, è possibile calcolare i costi relativi allo spazio, introducendo la variabile $m$ definita come l’indirizzo più alto della cella di memoria a cui si fa accesso durante l’esecuzione del programma, e la variabile $M_i$ che rappresenta il valore assoluto più grande immagazzianto in $M[i]$ durante l’esecuzione.
 La complessità spaziale logaritmica si definisce quindi con la seguente formula:
-
-								$\sum_{i=0}^m l(M_i)$
+$$\sum_{i=0}^m l(M_i)$$
 
 
 #Figura(11) *Tabella: costi logaritmici delle istruzioni macchina RAM*
@@ -1166,15 +1108,15 @@ Dunque, il criterio del costo costante si può applicare solo in situazioni in c
 
 ### **7.5 Correlazione temporale fra MT e RAM**
 
-Una volta analizzato il comportamento della macchina RAM, è possibile studiarne la correlazione con le MT. Nello specifico, è possibile simulare una MT deterministica a $k$ nastri attraverso una macchina RAM, nel seguente modo: innanzitutto, si considera la memoria della RAM come suddivisa in blocchi, tutti di dimensione $k$, ad eccezione del blocco $0$, che ha dimensione $k+1$, in quanto memorizza lo stato della MT e le posizioni delle $k$ testine. I successivi blocchi vengono impiegati per contenere i valori contenuti nelle successive posizioni di ciascuno dei $k$ nastri di memoria della MT. Dunque, il valore rappresentato nella i-esima cella del j-esimo nastro della MT è contenuto nella locazione $c+ k·j+ i$ in cui $c$ è una costante opportuna della memoria della macchina RAM. Inoltre, per accedere al valore presente sotto la testina di lettura di un determinato nastro è prima necessario eseguire un accesso diretto al blocco $0$, per poter trovare la posizione del nastro stesso. Poi, per eseguire la funzione di transizione $δ(q,i,s_1,...,s_k)$ e la funzione di uscita $η(q,i,s_1,...,s_k)$, si richiedono un numero prefissato di accessi in memoria per ottenere $q,i,s_1,...,s_n$, necessari per l’esecuzione di tali funzioni.
+Una volta analizzato il comportamento della macchina RAM, è possibile studiarne la correlazione con le MT. Nello specifico, è possibile simulare una MT deterministica a $k$ nastri attraverso una macchina RAM, nel seguente modo: innanzitutto, si considera la memoria della RAM come suddivisa in blocchi, tutti di dimensione $k$, ad eccezione del blocco $0$, che ha dimensione $k+1$, in quanto memorizza lo stato della MT e le posizioni delle $k$ testine. I successivi blocchi vengono impiegati per contenere i valori contenuti nelle successive posizioni di ciascuno dei $k$ nastri di memoria della MT. Dunque, il valore rappresentato nella i-esima cella del j-esimo nastro della MT è contenuto nella locazione $c+ k \cdot j+ i$ in cui $c$ è una costante opportuna della memoria della macchina RAM. Inoltre, per accedere al valore presente sotto la testina di lettura di un determinato nastro è prima necessario eseguire un accesso diretto al blocco $0$, per poter trovare la posizione del nastro stesso. Poi, per eseguire la funzione di transizione $\delta(q,i,s_1,...,s_k)$ e la funzione di uscita $η(q,i,s_1,...,s_k)$, si richiedono un numero prefissato di accessi in memoria per ottenere $q,i,s_1,\cdots,s_n$, necessari per l’esecuzione di tali funzioni.
 
 Tutto ciò conduce al seguente teorema:
 
-- #TEOREMA(25). Una MT multinastro con complessità temporale $T_M$ può essere simulata da una macchina RAM con complessità temporale $T_R = Θ(T_M)$, secondo il criterio di costo uniforme, oppure $T_R = Θ(T_M·log(T_M))$, secondo il criterio di costo logaritmico.
+- #TEOREMA(25). Una MT multinastro con complessità temporale $T_M$ può essere simulata da una macchina RAM con complessità temporale $T_R = \Theta(T_M)$, secondo il criterio di costo uniforme, oppure $T_R = \Theta(T_M\cdot \log(T_M))$, secondo il criterio di costo logaritmico.
 
 Ovviamente è possibile anche simulare una macchina RAM tramite una macchina di Turing, ma tale costruzione è molto più complessa e richiede un’analisi approfondita. Si enuncia quindi solo il seguente teorema:
 
-- #TEOREMA(26). Sia $L$ il linguaggio riconosciuto da una macchina RAM di complessità temporale $T_R$ secondo il criterio del costo logaritmico. Se il programma RAM non utilizza le istruzioni `MULT` e `DIV`, allora $L$ può essere riconosciuto da un’opportuna MT multinastro, in un tempo $T_M = Θ(T_R^2)$.
+- #TEOREMA(26). Sia $L$ il linguaggio riconosciuto da una macchina RAM di complessità temporale $T_R$ secondo il criterio del costo logaritmico. Se il programma RAM non utilizza le istruzioni `MULT` e `DIV`, allora $L$ può essere riconosciuto da un’opportuna MT multinastro, in un tempo $T_M = \Theta(T_R^2)$.
 
 Si può quindi osservare come il legame tra $T_M$ e $T_R$ sia di tipo polinomiale, implicazione molto importante perchè suggerisce quale sia la classe di problemi trattabili nella pratica.
 
@@ -1197,7 +1139,7 @@ La pseudocodifica può avvenire in molti modi, ma nel seguito si utilizzerano le
 - L’indentazione serve ad indicare la struttura a blocchi dello pesudocodice, in modo da comprendere quali istruzioni appartengono, per esempio, ad un ciclo `for`, a un ciclo `while` o ad un `if-else` statement;
 - Non sono utilizzate le parentesi graffe o parole chiave come `begin` ed `end` in quanto appesantiscono la sintassi;
 - I costrutti iterativi `while, for, repeat-until` e il costrutto condizionale `if-else` hanno interpretazioni simili a quelle dei comuni linguaggi di programmazione. Il contatore del ciclo mantiene il suo valore dopo la fine del ciclo, quindi il valore che ha provocato la terminazione del ciclo stesso. Inoltre, si utilizza la parola chiave `to` quando il ciclo `for` incrementa il valore del suo contatore ad ogni iterazione, mentre si utilizza la parola chiave `down to` nel caso la variabile venga decrementata;
-- Le assegnazioni di un valore ad una certa variabile avviene con il simbolo `:=`, differente dall’operatore `=`, che invece indica l’eguaglianza di due valori all’interno di un costrutto `if`;
+- Le assegnazioni di un valore ad una certa variabile avviene con il simbolo `:=`, differente dall’operatore = , che invece indica l’eguaglianza di due valori all’interno di un costrutto `if`;
 - Per identificare un elemento appartenente ad un array, si utilizza la notazione con le parentesi quadre, al cui interno si indica l’indice dell’elemento a cui si vuole accedere: `array[i]`; per indicare un intervallo di valori all’interno dell’array si utilizza la seguente sintassi: `array[i..j]`, con cui si indica la sottomatrice composta dagli elementi compresi fra `i` e `j`;
 - I dati utilizzati sono tipicamente organizzati in oggetti, formati da attributi, a cui si accede tramite la notazione punto: `oggetto.prop`. Le variabili che rappresentano un determinato oggetto sono trattate come puntatori a tale oggetto. Un puntatore che non fa riferimento ad alcun oggetto è inizializzato con il valore `NIL`;
 - I parametri vengono passati ad una procedura per valore: la procedura chiamata riceve una sua copia dei parametri e, quindi, se a una di queste variabili è assegnato un nuovo valore, la modifica non è visibile dalla procedura chiamante. Nel caso venga passato come argomento un oggetto, viene copiato il puntatore a tale oggetto e quindi le modifiche sono visibili anche dalla procedura chiamante;
@@ -1305,19 +1247,16 @@ L’algoritmo calcola, in riga 2, un indice $q$, che serve a suddividere l’arr
 Una volta suddiviso l’array $A$ in sottoarray di dimensione minima, viene chiamata la procedura `merge`, precedentemente analizzata.
 
 Come si può facilmente osservare, la procedura `mergeSort` è definita in maniera ricorsiva, quindi l’analisi delle prestazioni temporali diventa leggermente più complessa: infatti, si deve necessariamente far uso di un’equazione di ricorrenza, che esprime il tempo di esecuzione totale di un problema di dimensione $n$, in funzione del tempo di esecuzione per input più piccoli. Se la dimensione del problema diventa sufficientemente piccola, per esempio $n≤c$ per qualche costante $c$, la soluzione del problema è diretta e richiede un tempo di esecuzione costante, indicata con $Θ(1)$. Si suppone, inoltre, che il problema originario venga suddiviso in $a$ sottoproblemi, tutti di dimensione $1/b$ volte la dimensione del problema originario. Dunque, è necessario un tempo $T(n/b)$ per risolvere un sottoproblema di dimensione $n/b$ e un tempo $aT(n/b)$ per risolverli tutti. Infine, se si impiega un tempo $D(n)$ per suddividere il problema in $a$ sottoproblemi e un tempo $C(n)$ per fonderne le soluzioni, si ottiene la ricorrenza:
-
-					$T(n) = \begin{cases} Θ(1) & \mbox{if n≤c} \\aT(n/b) + D(n) + C(n) & \mbox{else} \end{cases}$
+$$T(n) = \begin{cases} Θ(1) & \mbox{if n≤c} \\aT(n/b) + D(n) + C(n) & \mbox{else} \end{cases}$$
 
 Per trovare ora il tempo di esecuzione $T(n)$ nel caso peggiore si può ragionare come segue. Nel caso in cui i sottoarray abbiano cardinalità uno, la soluzione è diretta, quindi viene impiegato un tempo costante per risolvere il problema, mentre se i sottoarray hanno $n>1$ elementi, si suddivide il tempo di esecuzione impostando $D(n) = Θ(1)$, in quanto si impiega un tempo costante per calcolare il centro di un array, $C(n) = Θ(n)$, in quanto si è già precedentemente dimostrato che la procedura `merge` impieghi un tempo lineare per la fusione delle soluzioni, e infine si pone $a= b= 2$, in quanto si suddivide ricorsivamente il problema in due sottoproblemi di uguale dimensione. Con questo ragionamento, la ricorrenza assume l’espressione:
-
-					$T(n) = \begin{cases} Θ(1) & \mbox{if n=1} \\2T(n/2) + Θ(n) + Θ(1) & \mbox{if n>1} \end{cases}$
+$$T(n) = \begin{cases} Θ(1) & \mbox{if n=1} \\2T(n/2) + Θ(n) + Θ(1) & \mbox{if n>1} \end{cases}$$
 
 Si può facilmente dimostrare (analiticamente oppure tramite il Teorema dell’espreto, di cui si discuterà successivamente) che tale equazione ha soluzione $T(n) = Θ(n log_2 n)$, che rappresenta il tempo di esecuzione dell’algoritmo `mergeSort` nel caso pessimo. 
 Si può osservare come tale algoritmo sia decisamentemigliore rispetto all’`insertionSort`, il cui tempo di esecuzione nel caso passimo è $Θ(n^2)$.
 
 Un modo per comprendere meglio come mai la complessità temporale del `mergeSort` sia proprio $Θ(n log_2 n)$, si riscrive la ricorrenza nel seguente modo:
-
-					$T(n) = \begin{cases} c & \mbox{if n=1} \\2T(n/2) + cn+ c & \mbox{if n>1} \end{cases}$
+$$T(n) = \begin{cases} c & \mbox{if n=1} \\2T(n/2) + cn+ c & \mbox{if n>1} \end{cases}$$
 
 in cui la costante $c$ rappresenta sia il tempo richiesto per risolvere i problemi di dimensione 1, sia il tempo per elemento dell’array dei passi divide e combina. Si può costruire un albero di ricorsione, in cui ogni ramo rappresenti una metà dell’array precedente e ogni foglia sia un array di dimensione unitaria.
 Il primo livello (in alto) ha un costo totale di $cn$, il secondo livello ha un costo totale di $cn/2+cn/2 = cn$ e così via fino all’ultimo livello, con costo totale di $n+ n+...+ n$ ($c$ volte), quindi di $cn$. In generale, il livello $i$ ha $2^i$ nodi, ciascuno dei quali ha un costo di $c(n/2^i)$, quindi, il numero totale di livelli dell’albero di ricorsione è $log_2 n+ 1$, con $n$ la dimensione dell’input. Dunque, per calcolare il costo totale, basta sommare i costi di tutti i livelli, ottenendo $cn(log_2 n+ 1) = cn(log_2 n) + cn$, ovvero $Θ(n log_2 n)$.
@@ -1358,7 +1297,7 @@ $T(n) ≤ 2(c⌊n/2⌋log_2(⌊n/2⌋)) + n$
 	$= cnlog_2 n−cn+ n$
 	$≤ cn log_2 n$
 
-L’ultimo passaggio è vero solo per $c≥1$. A questo punto, l’induzione matematica richiede di dimostrare che la soluzione vale per le condizioni al contorno. Si suppone, per esempio, che l’unica condizione al contorno sia $T(1) = 1$: si deve dimostrare che è possibile scegliere una costante $c$ sufficientemente grande in modo che il limite $T(n) ≤cn log_2 n$ sia valido anche per le condizioni al contorno. Quindi per $n= 1$ (condizione al contorno), il limite $T(n) ≤cn log_2 n$ diventa $T(1) ≤c log_2 1 = 0$, che però è in contrasto con $T(1) = 1$: il caso base della dimostrazione induttiva non è valido!
+L’ultimo passaggio è vero solo per $c≥1$. A questo punto, l’induzione matematica richiede di dimostrare che la soluzione vale per le condizioni al contorno. Si suppone, per esempio, che l’unica condizione al contorno sia $T(1) = 1$: si deve dimostrare che è possibile scegliere una costante $c$ sufficientemente grande in modo che il limite $T(n) ≤cn \log_{2} n$ sia valido anche per le condizioni al contorno. Quindi per $n= 1$ (condizione al contorno), il limite $T(n) ≤cn \log_{2} n$ diventa $T(1) ≤c \log_{2} 1 = 0$, che però è in contrasto con $T(1) = 1$: il caso base della dimostrazione induttiva non è valido!
 
 Questo ostacolo nella dimostrazione può essere facilmente superato sfruttando la notazione asintotica, che richiede di provare che $T(n) ≤cn log_2 n$ sia valida solamente dopo un certo $n_0$ in poi, scelto arbitrariamente: l’idea è quella di escludere la condizione al contorno dalla dimostrazione induttiva. Si osservi che, per $n≥3$, la ricorrenza non dipende direttamente da $T(1)$, quindi si puè sostituire con $T(2)$ e $T(3)$, impiegati come casi base della dimostrazione induttiva. Inoltre, ponendo $n_0 = 2$, se $T(1) = 1$ allora $T(2) = 4$ e $T(3) = 5$. Basta quindi determinare una costante $c$ tale per cui $T(2) = 4 ≤2clog_2(2)$ e $T(3) = 5 ≤3c log_2(3)$: le precedenti condizioni sono soddisfatte solo per $c≥2$.
 
@@ -1366,10 +1305,8 @@ Non esiste un metodo unico e generale per indovinare la soluzione corretta di un
 
 Ci sono poi casi in cui la soluzione ipotizzata sembra essere corretta, ma i calcoli matematici non soddisfano il passo induttivo: solitamente, il problema risiede nel fatto che l’ipotesi induttiva non è abbastanza forte per dimostrare il limite esatto. In un caso del genere, spesso è necessario semplicemente correggere l’ipotesi sottraendo un termine di ordine inferiore per fare in modo che i calcoli soddisfino i requisiti.
 
-*ESEMPIO*: Si calcoli la ricorrenza $T(n) = T(⌊n/2⌋) + T(⌈n/2⌉) + 1$ supponendo che la soluzione sia $T(n) = O(n)$. Si deve quindi dimostrare che $T(n) ≤cn$ per qualche $c$ arbitraria. Sostituendo l’ipotesi all’interno della ricorrenza si ottiene:
-
-$T(n) ≤ c⌊n/2⌋+ c⌈n/2⌉+ 1$
-	$= cn+ 1$
+*ESEMPIO*: Si calcoli la ricorrenza $T(n) = T(⌊n/2⌋) + T(⌈n/2⌉) + 1$ supponendo che la soluzione sia $T(n) = \Theta(n)$. Si deve quindi dimostrare che $T(n) ≤cn$ per qualche $c$ arbitraria. Sostituendo l’ipotesi all’interno della ricorrenza si ottiene:
+$$T(n) ≤ c⌊n/2⌋+ c⌈n/2⌉+ 1= cn+ 1$$
 
 che non implica che $T(n) ≤cn$ per qualunque valore di $c$. Sembrerebbe quindi che l’ipotesi fatta sia sbagliata, ma al contrario si può dimostrare che è corretta, formulando un’ipotesi induttiva più forte. Per affrontare tale problema, si sottrae un termine di ordine inferiore dalla precedente ipotesi, ad esempio, un termine costante $d≥0$, ottenendo come nuova ipotesi $T(n) ≤cn−d$, che sostituita alla ricorrenza:
 
@@ -1395,11 +1332,11 @@ Per comodità, si suppone anche che $n$ sia una potenza di 4, in modo tale che o
 
 #Figura(13) *Albero della ricorrenza $T(n) = 3T(n/4) + cn^2$*
 
-![[esempio albero di ricorsione.webp|569]]
+![[esempio albero di ricorsione.webp|556]]
 
-La parte *(a)* della figura mostra $T(n)$, che viene espanso nella parte *(b)* in un albero equivalente che rappresenta la ricorrenza. Il termine $cn^2$ nella radice di quest’albero rappresenta il costo al livello più alto della ricorsione, mentre i tre sottoalberi rappresentano i costi richiesti dai tre sottoproblemi di dimensione $n/4$. La parte *(c)* mostra l’espansione dei nodi di costo $T(n/4)$ dalla parte *(b)*, in cui ogni nodo figlio ha costo $c(n/4)^2$. Tale processo viene ripetuto più e più volte fino ad ottenere i casi base, rappresentati nella parte *(d)* con $T(1)$.
+La parte *(a)* della figura mostra $T(n)$, che viene espanso nella parte *(b)* in un albero equivalente che rappresenta la ricorrenza. Il termine $cn^2$ nella radice di quest’albero rappresenta il costo al livello più alto della ricorsione, mentre i tre sottoalberi rappresentano i costi richiesti dai tre sottoproblemi di dimensione $n/4$. La parte *(c)* mostra l’espansione dei nodi di costo $T\left( \frac{n}{4} \right)$ dalla parte *(b)*, in cui ogni nodo figlio ha costo $c\left( \frac{n}{4} \right)^2$. Tale processo viene ripetuto più e più volte fino ad ottenere i casi base, rappresentati nella parte *(d)* con $T(1)$.
 
-La dimensione dei sottoproblemi per i nodi alla profondità $i$ è di $n/4^i$, quindi la dimensione del sottoproblema diventa 1 (dimensione delle foglie) quando $(n/4)^i = 1$, ovvero quando $i= log_4(n)$: dunque, l’albero della ricorrenza ha esattamente $log_4n+1$ livelli. Ora, per determinare il costo di ogni livello, basti pensare che ogni nodo dell’albero genera tre sottonodi e che, dunque, il numero di nodi alla profondità $i$ è $3i$. Moltiplicando il risultato appena ottenuto con il costo di un singolo nodo, si ottiene che ogni livello ha un costo di $3^ic(n/4^i)^2 = (3/16)^icn^2$. L’ultimo livello dell’albero conta $n^{log_4 3}$ nodi, ognuno di costo $T(1)$, per un costo totale di $n^{log_4 3}T(1)$, ovvero $Θ(n^{log_4 3})$.
+La dimensione dei sottoproblemi per i nodi alla profondità $i$ è di $n/4^i$, quindi la dimensione del sottoproblema diventa 1 (dimensione delle foglie) quando $(n/4)^i = 1$, ovvero quando $i= \log_4(n)$: dunque, l’albero della ricorrenza ha esattamente $\log_4n+1$ livelli. Ora, per determinare il costo di ogni livello, basti pensare che ogni nodo dell’albero genera tre sottonodi e che, dunque, il numero di nodi alla profondità $i$ è $3i$. Moltiplicando il risultato appena ottenuto con il costo di un singolo nodo, si ottiene che ogni livello ha un costo di $3^ic(n/4^i)^2 = (3/16)^icn^2$. L’ultimo livello dell’albero conta $n^{log_4 3}$ nodi, ognuno di costo $T(1)$, per un costo totale di $n^{log_4 3}T(1)$, ovvero $Θ(n^{log_4 3})$.
 A questo punto, si sommano i contributi di ogni livello, ottenendo:
 
 $T(n) = cn^2 + \frac{3}{16}cn^2+(\frac{3}{16})^2cn^2+...+(\frac{3}{16})^{log_4 n-1}cn^2+Θ(n^{log_4 3})$
@@ -1409,7 +1346,7 @@ $T(n) = cn^2 + \frac{3}{16}cn^2+(\frac{3}{16})^2cn^2+...+(\frac{3}{16})^{log_4 n
 	$=\frac{16}{13}cn^2+ Θ(n^{log_4 3})$
 	$= O(n^2)$
 
-Il passaggio segnato con $*$ rappresenta una piccola approssimazione: la $\sum_{i=0}^{log_4 n−1}(\frac{3}{16})^icn^2$ ammette come limite superiore $\sum_{i=0}^∞(\frac{3}{16})^icn^2$, che rappresenta una serie geometrica decrescente infinita. In questo modo è possibile proseguire con agilità i calcoli, ottenendo come ipotesi $T(n) = O(n^2)$, che dovrà essere verificata con il metodo della sostituzione.
+Il passaggio segnato con $*$ rappresenta una piccola approssimazione: la $\sum_{i=0}^{log_4 n−1}(\frac{3}{16})^icn^2$ ammette come limite superiore $\sum_{i=0}^∞(\frac{3}{16})^icn^2$, che rappresenta una serie geometrica decrescente infinita. In questo modo è possibile proseguire con agilità i calcoli, ottenendo come ipotesi $T(n) = \Theta(n^2)$, che dovrà essere verificata con il metodo della sostituzione.
 
 
 #### **8.4.3 Metodo dell’Esperto**
@@ -1504,7 +1441,7 @@ Come detto in precedenza, la procedura `buildMaxHeap` impiega un tempo di esecuz
 
 ### **8.6 Quick Sort**
 
-Quick sort è un algoritmo di ordinamento divide et impera, il cui tempo di esecuzione nel caso peggiore è $O(n^2)$. Nonostante un tempo di esecuzione molto lento nel caso peggiore, quick sort è uno degli algoritmi più utilizzati perchè ha un tempo medio atteso $Θ(n \ log \ n)$ e i fattori costanti nascosti dalla notazione asintotica sono pressochè nulli. Inoltre, è un algoritmo di ordinamento sul posto, che lo rende utilizzabile anche in calcolatori con memoria limitata.
+Quick sort è un algoritmo di ordinamento divide et impera, il cui tempo di esecuzione nel caso peggiore è $\Theta(n^2)$. Nonostante un tempo di esecuzione molto lento nel caso peggiore, quick sort è uno degli algoritmi più utilizzati perchè ha un tempo medio atteso $\Theta(n \log n)$ e i fattori costanti nascosti dalla notazione asintotica sono pressochè nulli. Inoltre, è un algoritmo di ordinamento sul posto, che lo rende utilizzabile anche in calcolatori con memoria limitata.
 
 L’idea generale di questo algoritmo si basa sui tre tipici passi del metodo divide et impera, per un sottoarray `A[p..r]`:
 
@@ -1535,19 +1472,16 @@ Per poter ordinare un intero array `A`, la chiamata iniziale a tale algoritmo è
 Questo algoritmo riarrangia il sottoarray `A[p..r]` sul posto selezionando un elemento `x = A[r]` come pivot, intorno a cui partizionare l’array. All’inizio di ogni iterazione del ciclo `for` di riga 4, per qualsiasi indice $k$ si individuano quattro regioni:
 
 1. Se $p≤k≤i$, allora $A[k] ≤ x$;
-
 2. Se $i+ 1 ≤k≤j−1$, allora $A[k] ≥ x$;
-
 3. Se $k= r$, allora $A[k]=x$;
-
 4. Gli indici $k$ tali che $j ≤k≤r−1$ non hanno una particolare relazione con il pivot $x$.
 
 Le ultime due righe della procedeura invece inseriscono il pivot al suo posto nel mezzo dell’array,
-scambiandolo con l’elemento più a sinistra, che è maggiore di $x$, e restituisce un nuovo indice di pivot. Il tempo di esecuzione dell’algoritmo partition con input il sottoarray `A[p..r]` è $Θ(n)$, con $n= r−p+1$.
+scambiandolo con l’elemento più a sinistra, che è maggiore di $x$, e restituisce un nuovo indice di pivot. Il tempo di esecuzione dell’algoritmo partition con input il sottoarray `A[p..r]` è $\Theta(n)$, con $n= r−p+1$.
 
-Il tempo di esecuzione dell’algoritmo `quickSort` dipende solamente da come viene partizionato l’array (in maniera bilanciata o meno) che, a sua volta, dipende da quali elementi vengono utilizzati per il partizionamento. Se il partizionamento è bilanciato, l’algoritmo ha un tempo di esecuzione $Θ(n \ log \ n)$, mentre nel caso peggiore, quando il partizionamento è sbilanciato, l’algoritmo converge ad una soluzione in un tempo $Θ(n^2)$.
+Il tempo di esecuzione dell’algoritmo `quickSort` dipende solamente da come viene partizionato l’array (in maniera bilanciata o meno) che, a sua volta, dipende da quali elementi vengono utilizzati per il partizionamento. Se il partizionamento è bilanciato, l’algoritmo ha un tempo di esecuzione $\Theta(n \log n)$, mentre nel caso peggiore, quando il partizionamento è sbilanciato, l’algoritmo converge ad una soluzione in un tempo $\Theta(n^2)$.
 
-Il comportamento nel caso peggiore si verifica quando la subroutine partition produce un sottoproblema con $n−1$ elementi e uno vuoto. Per calcolare il tempo di esecuzione, si suppone che questo sbilanciamento si verifichi per ogni chiamata ricorsiva. Il partizionamento costa un tempo di esecuzione $Θ(n)$ e, dato che uno dei due array è vuoto e l'altro conta $n−1$ elementi, si ha un tempo totale:
+Il comportamento nel caso peggiore si verifica quando la subroutine partition produce un sottoproblema con $n−1$ elementi e uno vuoto. Per calcolare il tempo di esecuzione, si suppone che questo sbilanciamento si verifichi per ogni chiamata ricorsiva. Il partizionamento costa un tempo di esecuzione $\Theta(n)$ e, dato che uno dei due array è vuoto e l'altro conta $n−1$ elementi, si ha un tempo totale:
 
 				$T(n) = T(n−1) + T(0) + Θ(n) = T(n−1) + Θ(1) + Θ(n)$
 
@@ -1555,7 +1489,7 @@ Intuitivamente, se si sommano i costi ad ogni livello della ricorsione si ottien
 
 Il comportamento nel caso ottimo si verifica quando la subroutine partition produce due sottoproblemi di dimensione non maggiore di $n/2$: in questo caso il tempo di esecuzione dell’algoritmo è molto più rapido e avviene in un tempo totale $T(n) ≤2T(n/2) + Θ(n)$, che per il secondo caso del Teorema dell’Esperto, ha soluzione $T(n) = Θ(n \ log \ n)$. Si noti, inoltre, che nel caso in cui la partizione non fosse perfettamente bilanciata, l’algoritmo riuscirebbe comunque a riordinare l’array in un tempo $T(n) = Θ(n \ log \ n)$: questo dimostra che il `quickSort` è un algoritmo molto più vicino al caso ottimo che al caso pessimo, caso che si verifica in una sola istanza del problema (quando, appunto, è ordinato).
 
-Il comportamento nel caso medio si verifica quando la subroutine `partition` produce una combinazione di partizioni ’buone’ e ’cattive’. Si suppone, per semplicità, che le partizioni buone e cattive si alternino all’interno dell’albero di ricorsione e che quelle buone siano tutte nel caso migliore, mentre le quelle cattive siano nel caso pessimo. Si ipotizzi che nella radice dell’albero il costo di ripartizione è $n$ e i sottoarray prodotti hanno dimensione $n−1$ e $0$ (caso pessimo), mentre nel livello successivo il partizionamento del sottoarray $n−1$ produca due array di dimensione $\frac{(n−1)}{2}$ e $\frac{(n−1)}{2−1}$ (caso migliore). Il costo di una divisione cattiva, seguito da una divisione buona è comunque $Θ(n)$, ovvero lo stesso costo di una divisione buona: intuitivamente, quindi, la coppia divisione buona/cattiva impiega lo stesso tempo totale di esecuzione $Θ(n \ log \ n)$, con l’unica differenza che cambiano le costanti moltiplicative, eclissante nella notazione asintotica.
+Il comportamento nel caso medio si verifica quando la subroutine `partition` produce una combinazione di partizioni ’buone’ e ’cattive’. Si suppone, per semplicità, che le partizioni buone e cattive si alternino all’interno dell’albero di ricorsione e che quelle buone siano tutte nel caso migliore, mentre le quelle cattive siano nel caso pessimo. Si ipotizzi che nella radice dell’albero il costo di ripartizione è $n$ e i sottoarray prodotti hanno dimensione $n−1$ e $0$ (caso pessimo), mentre nel livello successivo il partizionamento del sottoarray $n−1$ produca due array di dimensione $\frac{(n−1)}{2}$ e $\frac{(n−1)}{2−1}$ (caso migliore). Il costo di una divisione cattiva, seguito da una divisione buona è comunque $\Theta(n)$, ovvero lo stesso costo di una divisione buona: intuitivamente, quindi, la coppia divisione buona/cattiva impiega lo stesso tempo totale di esecuzione $\Theta(n \log n)$, con l’unica differenza che cambiano le costanti moltiplicative, eclissante nella notazione asintotica.
 
 
 ### **8.7 Counting Sort**
@@ -1567,14 +1501,14 @@ ovvero alberi binari completi che rappresentano i confronti fra gli elementi eff
 
 La lunghezza del cammino semplice più lungo dalla radice di un albero di decisione ad una delle sue foglie rappresenta il numero di confronti che un determinato algoritmo di ordinamento deve svolgere nel caso peggiore: questo numero è equivalente all’altezza dell’albero stesso. Si introduce quindi il seguente teorema, che determina un limite inferiore sul tempo di esecuzione degli algoritmi di ordinamento per confronti:
 
-- #TEOREMA(27). Qualsiasi algoritmo di ordinamento per confronti richiede $Ω(n \ log \ n)$ confronti nel caso peggiore.
+- #TEOREMA(27). Qualsiasi algoritmo di ordinamento per confronti richiede $\Omega (n \log n)$ confronti nel caso peggiore.
 
 Da cui deriva anche:
 
-- #TEOREMA(28). Ogni albero di decisione di un algoritmo di ordinamento di $n$ elementi ha altezza $Ω(n \ log \ n)$.
+- #TEOREMA(28). Ogni albero di decisione di un algoritmo di ordinamento di $n$ elementi ha altezza $\Omega(n \log n)$.
 
-Una volta determinato il limite inferiore del tempo di esecuzione degli algoritmi di ordinamento, si introduce qui l’algoritmo counting sort, che riordina un array di dimensione $n$ in un tempo lineare $Θ(n)$.
-Tale algoritmo suppone che ciascuno degli elementi di input sia un numero intero compreso nell’intervallo da $0$ a $k∈\mathbb{N}$ e determina per ciascun di essi il numero di elementi minori; utilizza poi questa informazione per inserire l’elemento corrente direttamente nella giusta posizione nell’array di output. Ad esempio, se l’elemento $x$ è più grande di 5 altri elementi, allora verrà inserito nella posizione 6 dell’array di output.
+Una volta determinato il limite inferiore del tempo di esecuzione degli algoritmi di ordinamento, si introduce qui l’algoritmo counting sort, che riordina un array di dimensione $n$ in un tempo lineare $\Theta(n)$.
+Tale algoritmo suppone che ciascuno degli elementi di input sia un numero intero compreso nell’intervallo da $0$ a $k\in\mathbb{N}$ e determina per ciascun di essi il numero di elementi minori; utilizza poi questa informazione per inserire l’elemento corrente direttamente nella giusta posizione nell’array di output. Ad esempio, se l’elemento $x$ è più grande di 5 altri elementi, allora verrà inserito nella posizione 6 dell’array di output.
 
 Nel codice di counting sort, si suppone che l’input sia un array `A[1..n]`, con `n=A.length`. Occorrono altri due array: l’array `B[1..n]`, che contiene l’output ordinato, e l’array `C[0..k]` fornisce la memoria temporanea di lavoro. *In pseudocodice*:
 
@@ -1590,11 +1524,12 @@ Nel codice di counting sort, si suppone che l’input sia un array `A[1..n]`, co
 		`B [ C [ A [ j ]]] := A [ j ]`
 		`C [ A [ j ]] := C [ A [ j ]] - 1`
 
-Dopo che il ciclo `for` in riga 3 inizializza a zero tutti gli elementi dell’array `C`, ogni elemento dell’input viene esaminato con il secondo ciclo `for` (riga 5): se il valore di un elemento è $i$, viene incrementato il valore di `C[i]`. Dunque, dopo la riga 6, l’array `C` contiene il numero di elementi uguagli ad $i$, per ogni $i = 0,1,...,k$. Le righe 7 e 8 determinano, per ogni $i = 0,1,...,k$, quanti elementi di input sono minori o uguali a $i$. Infine, il ciclo `for` di riga 9 inserisce l’elemento corrente nella posizione corretta all’interno dell’array di output `B`.
 
-Il primo ciclo `for` impiega un tempo di esecuzione $Θ(k)$, il secondo un tempo $Θ(n)$, il terzo un tempo $Θ(k)$ e, infine, il ciclo `for` di riga 9 impiega un tempo di esecuzione lineare $Θ(n)$. Dunque, il tempo di esecuzione totale dell’algoritmo `countingSort` è $T(n) = Θ(n+ k)$. Di solito, questa procedura viene utilizzata quando $h= Θ(n)$, facendo si che il tempo totale di esecuzione sia un $Θ(n)$.
+Dopo che il ciclo `for` in riga 3 inizializza a zero tutti gli elementi dell’array `C`, ogni elemento dell’input viene esaminato con il secondo ciclo `for` (riga 5): se il valore di un elemento è $i$, viene incrementato il valore di `C[i]`. Dunque, dopo la riga 6, l’array `C` contiene il numero di elementi uguagli ad $i$, per ogni $i = 0,1,\cdots,k$. Le righe 7 e 8 determinano, per ogni $i = 0,1,\cdots,k$, quanti elementi di input sono minori o uguali a $i$. Infine, il ciclo `for` di riga 9 inserisce l’elemento corrente nella posizione corretta all’interno dell’array di output `B`.
 
-L’algoritmo appena analizzato batte il limite inferiore di tempo $Ω(n \ log \ n)$ per gli algoritmi di ordinamento per confronti perchè non confronta nessun elemento dell’input, ma utilizza il valore di ogni elemento come indice di un array `C` di appoggio.
+Il primo ciclo `for` impiega un tempo di esecuzione $\Theta(k)$, il secondo un tempo $\Theta(n)$, il terzo un tempo $\Theta(k)$ e, infine, il ciclo `for` di riga 9 impiega un tempo di esecuzione lineare $\Theta(n)$. Dunque, il tempo di esecuzione totale dell’algoritmo `countingSort` è $T(n) = \Theta(n+ k)$. Di solito, questa procedura viene utilizzata quando $h= \Theta(n)$, facendo si che il tempo totale di esecuzione sia un $\Theta(n)$.
+
+L’algoritmo appena analizzato batte il limite inferiore di tempo $\Theta(n  \log  n)$ per gli algoritmi di ordinamento per confronti perchè non confronta nessun elemento dell’input, ma utilizza il valore di ogni elemento come indice di un array `C` di appoggio.
 
 
 
@@ -1742,10 +1677,8 @@ La difficoltà nell’implementazione di una tale struttura dati è evidente: l�
 Inoltre, l’insieme $K$ delle chiavi effettivamente memorizzate è molto più piccolo dell’insieme $U$ delle chiavi disponibili e, dunque, la maggior parte dello spazio allocato per la tavola $T$ non verrebbe mai utilizzato. A questo proposito si introduce una nuova struttura dati, detta **tavola di hash**, che utilizza una memoria proporzionale al numero delle chiavi effettivamente memorizzate nel dizionario, riducendo lo spreco di memoria.
 
 Quando l’insieme $K$ delle chiavi memorizzate in un dizionario è molto più piccolo dell’universo $U$ di tutte le chiavi possibili, utilizzando una tavola di hash si può ridurre lo spazio richiesto fino a $Θ(|K|)$, riducendo però l’efficienza temporale a $O(1)$ nel caso medio (anzichè pessimo). Nella tabella di hash, l’elemento di chiave $k$ non viene memorizzato direttamente nella cella $k$, ma viene utilizzata una cosiddetta funzione di `hash` $h(k)$ che calcola l’indice $k$ della cella. La funzione di `hash` $h(k)$ associa ad ogni chiave dell’universo $U$ una specifica chiave della tavola di hash $T[0..m−1]$. Formalmente:
-
-						$h(k) : U →\left\{0,1,...,m−1\right\}, m<<|U|$
-
-Si dice che $h(k)$ è il valore hash della chiave $k$.
+$$h(k) : U →\left\{0,1,...,m−1\right\}, m<<|U|$$
+Si dice che $h(k)$ è il **valore hash della chiave** $k$.
 
 
 #### **9.4.3 Hashing Concatenato**
@@ -1790,18 +1723,17 @@ La maggior parte delle funzioni di hashing suppone che l’universo delle chiavi
 	Il vantaggio principale di questo metodo è che si può implementare molto rapidamente e richiede un tempo di esecuzione costante.
 	Quando si utilizza il metodo della divisione, si cerca di evitare alcuni valori di $m$. Nello specifico si evitano le potenze di $2$, in quanto se $m = 2^p$, allora $h(k)$ rappresenta proprio i $p$ bit meno significativi di $k$: infatti, sarebbe più corretto far dipendere la funzione di hash da tutti i bit della chiave. Inoltre, si evita di scegliere $m+ 2^p−1$ quando $k$ è una stringa di caratteri interpretata in base $2^p$, in quanto la permutazione dei caratteri di $k$ non cambia il suo valore di hash. Una buona scelta di $m$, invece, potrebbe essere un numero primo non troppo vicino a una potenza esatta di $2$.
 
-- **Metodo della Moltiplicazione**: il metodo della moltiplicazione per la creazione di funzioni di hash consiste in due passi. Nel primo passaggio si moltiplica la chiave $k$ per una costante $A$, tale che $0 <A<1$, per poi estrarre la parte frazionaria del numero appena ottenuto. Nel secondo passaggio si moltiplica questo valore per $m$ e si prende la parte intera inferiore del risultato. Formalmente, la funzione di hash è così definita: $h(k) = ⌊m(k·A \ mod \ 1)⌋$
+- **Metodo della Moltiplicazione**: il metodo della moltiplicazione per la creazione di funzioni di hash consiste in due passi. Nel primo passaggio si moltiplica la chiave $k$ per una costante $A$, tale che $0 <A<1$, per poi estrarre la parte frazionaria del numero appena ottenuto. Nel secondo passaggio si moltiplica questo valore per $m$ e si prende la parte intera inferiore del risultato. Formalmente, la funzione di hash è così definita: $h(k) = ⌊m(k \cdot A \ mod \ 1)⌋$
 	
-	dove $k·A \ mod \ 1$ rappresenta la parte frazionaria di $kA$, ovvero $kA−⌊kA⌋$.
-	Il vantaggio principale di questo metodo è che il valore di $m$ non è critico. Tipicamente si sceglie un valore di $m$ tale per cui sia una potenza di $2$, in modo da rendere più semplice implementare tale funzione in un calcolatore reale. Si supponga, infatti, che la dimensione di una parola nel calcolatore sia $w$ bit e che il numero $k$ sia contenuto in una sola parola. Si scelga poi un valore di $A$ che sia una frazione nella forma $s/2^w$, con $s$ intero nell’intervallo $0 < s < 2^w$. A questo punto, si moltiplica $k$ per $s= A·2^w$: il risultato sarà un numero di $2^w$ bit $r_12^w+ r_0$, in cui $r_1$ rappresenta la parte più significativa del prodotto ed $r_0$ la parte meno significativa. Il valore hash desiderato di $p$ bit è formato dai $p$ bit più significativi di $r_0$. Sebbene queste operazioni funzionino con qualsiasi valore della costante $A$, la scelta spesso adoperata è $A≈(\sqrt5−1)/2 ≈0.6180339887...$
+	dove $k \cdot A \ mod \ 1$ rappresenta la parte frazionaria di $kA$, ovvero $kA−⌊kA⌋$.
+	Il vantaggio principale di questo metodo è che il valore di $m$ non è critico. Tipicamente si sceglie un valore di $m$ tale per cui sia una potenza di $2$, in modo da rendere più semplice implementare tale funzione in un calcolatore reale. Si supponga, infatti, che la dimensione di una parola nel calcolatore sia $w$ bit e che il numero $k$ sia contenuto in una sola parola. Si scelga poi un valore di $A$ che sia una frazione nella forma $s/2^w$, con $s$ intero nell’intervallo $0 < s < 2^w$. A questo punto, si moltiplica $k$ per $s= A·2^w$: il risultato sarà un numero di $2^w$ bit $r_12^w+ r_0$, in cui $r_1$ rappresenta la parte più significativa del prodotto ed $r_0$ la parte meno significativa. Il valore hash desiderato di $p$ bit è formato dai $p$ bit più significativi di $r_0$. Sebbene queste operazioni funzionino con qualsiasi valore della costante $A$, la scelta spesso adoperata è $A\approx(\sqrt5−1)/2 ≈0.6180339887 \cdots$
 
 
 #### **9.4.6 Indirizzamento Aperto**
 
 Un altro metodo per evitare le collisioni è tramite l’indirizzamento aperto, in cui tutti gli elementi sono memorizzati nella tavola hash, ovvero ogni cella contiene un elemento dell’insieme dinamico o la costante `NIL` se non contiene nessun elemento. Quando si cerca un elemento, si esamina sistematicamente la tabella fino a quando non si trova l’elemento desiderato, oppure finchè non ci sono più elementi da controllare (l’elemento non è nell’array). Nell’indirizzamento aperto, a differenza degli altri metodi, la tavola hash può riempirsi fino a quando non può più fisicamente contenere altri elementi. Una conseguenza di questo design è che il fattore di carico $α$ non supera mai il valore $1$. Il vantaggio di questo metodo sta nel fatto che elimina completamente l’utilizzo dei puntatori, in quanto calcola la sequenza delle celle da esaminare, e libera quindi una notevole quantità di memoria, utilizzata per incrementare la capacità della tabella, riducendo il rischio di collisioni.
 
-- **<mark class="hltr-orange">INSERIMENTO</mark>**: per effettuare un insierimento mediante il metodo dell’indirizzamento aperto, si esamina in successione le posizioni della tavola hash fino a che non si trova una cella libera in cui inserire la chiave. L’efficienza di questo metodo consiste nel calcolare una nuova sequenza di accesso alla tabella in base alla chiave dell’oggetto da inserire, anzichè seguire sempre lo stesso cammino di accessi, che impiegherebbe un tempo di esecuzione $Θ(n)$. Per determinare quali celle esaminare durante la fase di ispezione, si estende la funzione di hash in modo da includere l’ordine di ispezione (a partire da $0$), come secondo input. Formalmente, la funzione di hash modificata è definita come segue:
-					$h(k,i) : U ×\left\{0,1,...,m−1\right\}→\left\{0,1,...,m−1\right\}$
+- **<mark class="hltr-orange">INSERIMENTO</mark>**: per effettuare un insierimento mediante il metodo dell’indirizzamento aperto, si esamina in successione le posizioni della tavola hash fino a che non si trova una cella libera in cui inserire la chiave. L’efficienza di questo metodo consiste nel calcolare una nuova sequenza di accesso alla tabella in base alla chiave dell’oggetto da inserire, anzichè seguire sempre lo stesso cammino di accessi, che impiegherebbe un tempo di esecuzione $Θ(n)$. Per determinare quali celle esaminare durante la fase di ispezione, si estende la funzione di hash in modo da includere l’ordine di ispezione (a partire da $0$), come secondo input. Formalmente, la funzione di hash modificata è definita come segue:$$h(k,i) : U ×\left\{0,1,...,m−1\right\}→\left\{0,1,...,m−1\right\}$$
 	
 	Si richiede, inoltre, che per ogni chiave $k$ la sequenza di ispezione $<h(k,0),h(k,1),...,h(k,m−1) >$ sia una permutazione della sequenza $<0,1,...,m−1 >$, in modo tale che ogni cella della tavola possa essere considerata come possibile cella in cui inserire una nuova chiave. *In pseudocodifica*:
 
@@ -1990,9 +1922,9 @@ I nodi dell’albero rosso nero vengono colorati tramite le seguenti regole:
 
 Si definisce a questo proposito, altezza nera di un nodo $x$, indicato con $bh(x)$, il numero di nodi neri lungo un cammino semplice che inizia dal nodo $x$ (non incluso). Per la proprietà degli alberi rosso nero, il concetto di altezza nera è ben definito in quanto tutti i cammini semplici che scendono dal nodo hanno lo stesso numero di nodi neri. In generale:
 
-- #TEOREMA(30). L’altezza massima di un albero rosso nero con $n$ nodi è $2 \ log_2(n+ 1)$.
+- #TEOREMA(30). L’altezza massima di un albero rosso nero con $n$ nodi è $2 \log_2(n+1)$.
 
-La conseguenza immediata di questo teorema è che le operazioni sugli insiemi dinamici possono tutte essere implementate in un tempo $O(log_2 \ n)$ negli alberi rosso neri, perchè possono essere eseguite nel tempo $O(h)$ in un albero binario di ricerca di altezza $h$ e qualsiasi albero rosso nero di $n$ nodi è un albero binario di ricerca di altezza $O(log_2 \ n)$.
+La conseguenza immediata di questo teorema è che le operazioni sugli insiemi dinamici possono tutte essere implementate in un tempo $O(\log_2 n)$ negli alberi rosso neri, perchè possono essere eseguite nel tempo $O(h)$ in un albero binario di ricerca di altezza $h$ e qualsiasi albero rosso nero di $n$ nodi è un albero binario di ricerca di altezza $O(\log_2 n)$.
 
 - **<mark class="hltr-orange">ROTAZIONE</mark>**: le operazioni di `treeInsert` e `treeDelete` sugli alberi rosso nero potrebbero violare le proprietà della struttura, proprio perchè modificano l’albero. Si rende quindi necessario ricalcolare i colori di qualche nodo dell’albero e anche la struttura dei puntatori, dopo la chiamata a una delle due procedure. La struttura dei puntatori viene modificata tramite una rotazione, ovvero un’operazione locale che preserva le proprietà degli alberi binari di ricerca. Quando si esegue una rotazione sinistra in un nodo $x$, supponendo che il nodo $y= x.right$ sia diverso da `NIL`, si fa ”perno” sul collegamento tra $x$ e $y$: il nodo $y$ diventa la nuova radice del sottoalbero, con $x$ come figlio sinistro di $y$ e il figlio sinistro di $y$ come figlio destro di $x$. *In pseudocodifica*:
 
@@ -2068,7 +2000,6 @@ Dunque, nel caso ci fossero violazioni delle proprietà degli alberi rosso nero,
 - **Caso 2**: Lo zio $y$ di $z$ è nero e $z$ è figlio destro: nel caso 2 (righe 12-13), lo zio di $z$ è di colore nero e il nodo $z$ è figlio destro. In questo caso è necessaria una semplice rotazione a sinistra per riportarsi immediatamente al caso 3. Una rotazione del genere non influisce nè sull’altezza dell’albero nè sulla proprietà 5.
 
 - **Caso 3**: Lo zio $y$ di $z$ è nero e $z$ è figlio sinistro: nel caso 3 (righe 14-16), lo zio di $z$ è sempre nero, ma il nodo $z$ è figlio sinistro anzichè destro. In questo caso si applicano alcune modifiche sui colori e alcune rotazioni aggiuntive a destra per poter preservare le proprietà degli alberi rosso nero.
-
 
 - **RIMOZIONE**: la procedura di rimozione di un determinato nodo dall’albero rosso nero si basa sulla subroutine `transplant`, che deve essere opportunamente modificata in modo da adattarsi alla struttura degli alberi rosso nero. *In pseudocodifica*:
 
@@ -2156,12 +2087,9 @@ Esistono due metodi principali per la rappresentazione dei grafi: la prima consi
 	Inoltre, se $G$ è un grafo orientato, la somma delle lunghezze di tutte le liste di adiacenza è esattamente $|E|$, perchè un arco nella forma $(u,v)$ è rappresentato inserendo $v$ in $G.Adj[u]$. Al contrario, se $G$ è un grafo non orientato, la somma delle lunghezze di tutte le liste di adiacenza è $2|E|$, perchè se $(u,v)$ rappresenta un arco non orientato, allora $u$ appare nella lista di adiacenza di $v$ e viceversa. Per i grafi orientati e non, la rappresentazione con liste di adiacenza ha la proprietà di occupare una quantità di memoria $Θ(V + E)$.
 	Lo svantaggio principale di questo metodo di rappresentazione risiede nel fatto che il metodo di ricerca è abbastanza inefficiente: infatti, per poter determinare se un determinato arco $(u,v)$ è presente nel grafo, è necessario cercare $v$ nella lista di adiacenza $G.Adj[u]$, operazione che richiede un tempo lineare.
 
-- **Rappresentazione con matrice di adiacenza**: tale rappresentazione di un grafo $G= (E,V)$ consiste in una matrice $A= (a_{ij})$ di dimensione $|V|×|V|$ tale per cui:
-
-							$a_{i,j}=\begin{cases} 1 &\mbox{if (i,j) ∈E} \\0 &\mbox{else}\end{cases}$
-
+- **Rappresentazione con matrice di adiacenza**: tale rappresentazione di un grafo $G= (E,V)$ consiste in una matrice $A= (a_{ij})$ di dimensione $|V|×|V|$ tale per cui:$$a_{i,j}=\begin{cases} 1 &\mbox{if (i,j) ∈E} \\0 &\mbox{else}\end{cases}$$
 	Per poter procedere con tale rappresentazione, è prima necessario che i vertici siano numerati in maniera arbitraria da $1$ a $|V|$. Si noti che, la matrice di adiacenza $A$ per un grafo non orientato è uguale alla sua trasposta $A^T$, per la proprietà principale dei grafi non orientati, per cui $(u,v) = (v,u)$.
-	Lo svantaggio maggiore nell’impiego di una matrice di adiacenza è l’utilizzo intensivo di memoria, nell’ordine di $Θ(|V|^2)$. Nonostante questo, per grafi di dimensione relativamente piccole, si preferisce utilizzare questo metodo a quello precedente, per la sua semplicità di utilizzo.
+	Lo svantaggio maggiore nell’impiego di una matrice di adiacenza è l’utilizzo intensivo di memoria, nell’ordine di $\Theta(|V|^2)$. Nonostante questo, per grafi di dimensione relativamente piccole, si preferisce utilizzare questo metodo a quello precedente, per la sua semplicità di utilizzo.
 	In generale conviene utilizzare il metodo delle liste di adiacenza quando $|E| \ne Θ(|V|^2)$, cioè quando il grafo è sparso (ovvero quando il numero di nodi connessi non è molto grande), mentre se il grafo è completo (ovvero quando ogni nodo è connesso con i restanti), conviene utilizzare una matrice di adiacenza.
 
 

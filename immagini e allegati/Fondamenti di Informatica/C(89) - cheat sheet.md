@@ -228,13 +228,13 @@ typedef unsigned long ulong;     /* alias di tipo */
 typedef int (*Confronto)(const void *, const void *);
 ```
 
-| Classe | Durata | Visibilità | Linkage | Caso d'uso |
-|---|---|---|---|---|
-| `auto` (default locale) | blocco | blocco | — | normali locali |
-| `register` | blocco | blocco | — | contatori critici |
-| `static` locale | programma | blocco | — | contatore che "ricorda" tra chiamate |
-| `static` globale | programma | file | interno | incapsulazione di modulo |
-| globale / `extern` | programma | programma | esterno | dati condivisi (con parsimonia) |
+| Classe                  | Durata    | Visibilità | Linkage | Caso d'uso                           |
+| ----------------------- | --------- | ---------- | ------- | ------------------------------------ |
+| `auto` (default locale) | blocco    | blocco     | —       | normali locali                       |
+| `register`              | blocco    | blocco     | —       | contatori critici                    |
+| `static` locale         | programma | blocco     | —       | contatore che "ricorda" tra chiamate |
+| `static` globale        | programma | file       | interno | incapsulazione di modulo             |
+| globale / `extern`      | programma | programma  | esterno | dati condivisi (con parsimonia)      |
 
 ```c
 int progressivo(void)            /* caso d'uso: stato persistente */
@@ -270,23 +270,24 @@ int loc;                         /* INDETERMINATO: leggerlo = UB */
 
 ### 4.1 Precedenza (1 = più alta) e associatività
 
-| P. | Operatori | Ass. |
-|---|---|---|
-| 1 | `f()` `a[i]` `s.x` `p->x` `x++` `x--` | → |
-| 2 | `++x` `--x` `+x` `-x` `!` `~` `*p` `&x` `sizeof` `(tipo)x` | ← |
-| 3 | `*` `/` `%` | → |
-| 4 | `+` `-` | → |
-| 5 | `<<` `>>` | → |
-| 6 | `<` `<=` `>` `>=` | → |
-| 7 | `==` `!=` | → |
-| 8 | `&` | → |
-| 9 | `^` | → |
-| 10 | `\|` | → |
-| 11 | `&&` (short-circuit) | → |
-| 12 | `\|\|` (short-circuit) | → |
-| 13 | `?:` | ← |
-| 14 | `=` `+=` `-=` `*=` `/=` `%=` `<<=` `>>=` `&=` `^=` `\|=` | ← |
-| 15 | `,` | → |
+| P.  | Operatori                                                  | Ass. |     |
+| --- | ---------------------------------------------------------- | ---- | --- |
+| 1   | `f()` `a[i]` `s.x` `p->x` `x++` `x--`                      | →    |     |
+| 2   | `++x` `--x` `+x` `-x` `!` `~` `*p` `&x` `sizeof` `(tipo)x` | ←    |     |
+| 3   | `*` `/` `%`                                                | →    |     |
+| 4   | `+` `-`                                                    | →    |     |
+| 5   | `<<` `>>`                                                  | →    |     |
+| 6   | `<` `<=` `>` `>=`                                          | →    |     |
+| 7   | `==` `!= `                                                 | →    |     |
+| 8   | `&`                                                        | →    |     |
+| 9   | `^`                                                        | →    |     |
+| 10  | `\|`                                                       | →    |     |
+| 11  | `&&` (short-circuit)                                       | →    |     |
+| 12  | `\|\|` (short-circuit)                                     | →    |     |
+| 13  | `?:`                                                       | ←    |     |
+| 14  | `=` `+=` `-=` `*=` `/=` `%=` `<<=` `>>=` `&=` `^=` `\|=`   | ←    |     |
+| 15  | `,`                                                        | →    |     |
+|     |                                                            |      |     |
 
 ### 4.2 Esempi per categoria
 
@@ -499,23 +500,23 @@ char buf[10];           /* spazio per 9 caratteri + '\0' */
 
 ### 7.2 Riferimento string.h
 
-| Funzione | Prototipo | Note |
-|---|---|---|
-| `strlen` | `size_t strlen(const char *s)` | esclude `'\0'`, O(n) |
-| `strcpy` | `char *strcpy(char *d, const char *s)` | **nessun** controllo dimensione |
-| `strncpy` | `char *strncpy(char *d, const char *s, size_t n)` | **non** termina con `\0` se truncata! |
-| `strcat` / `strncat` | `char *strcat(char *d, const char *s)` | `d` deve avere spazio |
-| `strcmp` / `strncmp` | `int strcmp(const char *a, const char *b)` | <0, 0, >0 |
-| `strchr` / `strrchr` | `char *strchr(const char *s, int c)` | prima / ultima occorrenza |
-| `strstr` | `char *strstr(const char *h, const char *n)` | sottostringa |
-| `strtok` | `char *strtok(char *s, const char *sep)` | **modifica `s`**, stato statico |
-| `strspn`/`strcspn`/`strpbrk` | — | prefissi / insiemi di caratteri |
-| `memcpy` | `void *memcpy(void *d, const void *s, size_t n)` | aree **non** sovrapposte |
-| `memmove` | `void *memmove(void *d, const void *s, size_t n)` | anche sovrapposte |
-| `memset` | `void *memset(void *d, int c, size_t n)` | riempie byte |
-| `memcmp` / `memchr` | — | confronto / ricerca su byte |
-| `strerror` | `char *strerror(int err)` | descrizione errore |
-| `strcoll` / `strxfrm` | — | confronto secondo la locale |
+| Funzione                     | Prototipo                                         | Note                                  |
+| ---------------------------- | ------------------------------------------------- | ------------------------------------- |
+| `strlen`                     | `size_t strlen(const char *s)`                    | esclude `'\0'`, O(n)                  |
+| `strcpy`                     | `char *strcpy(char *d, const char *s)`            | **nessun** controllo dimensione       |
+| `strncpy`                    | `char *strncpy(char *d, const char *s, size_t n)` | **non** termina con `\0` se troncata! |
+| `strcat` / `strncat`         | `char *strcat(char *d, const char *s)`            | `d` deve avere spazio                 |
+| `strcmp` / `strncmp`         | `int strcmp(const char *a, const char *b)`        | <0, 0, >0                             |
+| `strchr` / `strrchr`         | `char *strchr(const char *s, int c)`              | prima / ultima occorrenza             |
+| `strstr`                     | `char *strstr(const char *h, const char *n)`      | sottostringa                          |
+| `strtok`                     | `char *strtok(char *s, const char *sep)`          | **modifica `s`**, stato statico       |
+| `strspn`/`strcspn`/`strpbrk` | —                                                 | prefissi / insiemi di caratteri       |
+| `memcpy`                     | `void *memcpy(void *d, const void *s, size_t n)`  | aree **non** sovrapposte              |
+| `memmove`                    | `void *memmove(void *d, const void *s, size_t n)` | anche sovrapposte                     |
+| `memset`                     | `void *memset(void *d, int c, size_t n)`          | riempie byte                          |
+| `memcmp` / `memchr`          | —                                                 | confronto / ricerca su byte           |
+| `strerror`                   | `char *strerror(int err)`                         | descrizione errore                    |
+| `strcoll` / `strxfrm`        | —                                                 | confronto secondo la locale           |
 
 ### 7.3 Casi d'uso
 
@@ -1167,30 +1168,30 @@ if (f == NULL) { perror("dati.txt"); return EXIT_FAILURE; }
 if (fclose(f) != 0) perror("fclose");
 ```
 
-| Modo | Effetto | File inesistente |
-|---|---|---|
-| `"r"` | lettura | errore |
-| `"w"` | scrittura, **tronca** | creato |
-| `"a"` | append (scritture sempre in fondo) | creato |
-| `"r+"` | lettura + scrittura | errore |
-| `"w+"` | lettura + scrittura, tronca | creato |
-| `"a+"` | lettura + append | creato |
-| `+ "b"` | binario (`"rb"`, `"wb+"`…) | indifferente su Unix, **essenziale** su Windows |
+| Modo    | Effetto                            | File inesistente                                |
+| ------- | ---------------------------------- | ----------------------------------------------- |
+| `"r"`   | lettura                            | errore                                          |
+| `"w"`   | scrittura, **tronca**              | creato                                          |
+| `"a"`   | append (scritture sempre in fondo) | creato                                          |
+| `"r+"`  | lettura + scrittura                | errore                                          |
+| `"w+"`  | lettura + scrittura, tronca        | creato                                          |
+| `"a+"`  | lettura + append                   | creato                                          |
+| `+ "b"` | binario (`"rb"`, `"wb+"`…)         | indifferente su Unix, **essenziale** su Windows |
 
 Stream già aperti: `stdin`, `stdout`, `stderr`.
 
 ### 13.2 Funzioni per categoria
 
-| Categoria | Funzioni |
-|---|---|
+| Categoria        | Funzioni                                                  |
+| ---------------- | --------------------------------------------------------- |
 | testo formattato | `fprintf fscanf sprintf sscanf vfprintf vprintf vsprintf` |
-| caratteri | `fgetc getc getchar fputc putc putchar ungetc` |
-| righe/stringhe | `fgets fputs puts` (`gets` esiste ma è insicuro) |
-| binario | `fread fwrite` |
-| posizionamento | `fseek ftell rewind fgetpos fsetpos` |
-| stato/errori | `feof ferror clearerr perror` |
-| buffering | `fflush setvbuf setbuf` |
-| filesystem | `remove rename tmpfile tmpnam` |
+| caratteri        | `fgetc getc getchar fputc putc putchar ungetc`            |
+| righe/stringhe   | `fgets fputs puts` (`gets` esiste ma è insicuro)          |
+| binario          | `fread fwrite`                                            |
+| posizionamento   | `fseek ftell rewind fgetpos fsetpos`                      |
+| stato/errori     | `feof ferror clearerr perror`                             |
+| buffering        | `fflush setvbuf setbuf`                                   |
+| filesystem       | `remove rename tmpfile tmpnam`                            |
 
 ### 13.3 Casi d'uso
 
@@ -1443,18 +1444,18 @@ if (home == NULL) home = ".";
 
 `%[flag][larghezza][.precisione][lunghezza]specificatore`
 
-| Spec | Tipo atteso |
-|---|---|
-| `%d` `%i` | `int` |
+| Spec                | Tipo atteso                  |
+| ------------------- | ---------------------------- |
+| `%d` `%i`           | `int`                        |
 | `%u` `%o` `%x` `%X` | `unsigned` (dec / ott / hex) |
-| `%c` | `int` / char |
-| `%s` | `char *` |
-| `%f` | `double` (decimale) |
-| `%e` `%E` | `double` (esponenziale) |
-| `%g` `%G` | `double` (compatto) |
-| `%p` | `void *` |
-| `%n` | `int *` (caratteri scritti) |
-| `%%` | letterale `%` |
+| `%c`                | `int` / char                 |
+| `%s`                | `char *`                     |
+| `%f`                | `double` (decimale)          |
+| `%e` `%E`           | `double` (esponenziale)      |
+| `%g` `%G`           | `double` (compatto)          |
+| `%p`                | `void *`                     |
+| `%n`                | `int *` (caratteri scritti)  |
+| `%%`                | letterale `%`                |
 
 Flag: `-` sinistra · `+` segno · ` ` spazio · `#` forma alternativa · `0` padding zero.
 Lunghezza: `h` short · `l` long (in `scanf`: `%lf` double, `%ld` long) · `L` long double.
@@ -1508,7 +1509,7 @@ trov = bsearch(&chiave, v, 5, sizeof v[0], cmp_int);   /* array GIÀ ordinato */
 srand((unsigned)time(NULL));
 r = rand() % 100;                        /* 0..99; RAND_MAX in stdlib.h */
 
-/* interi */
+/* interi */                 
 q = abs(-5);  lq = labs(-5L);
 div_t  a = div(7, 2);    /* a.quot=3, a.rem=1 */
 ldiv_t b = ldiv(7L, 2L);
@@ -1753,20 +1754,20 @@ carla                 25
 
 ### 17.1 Cosa NON esiste in C89
 
-| Vietato | Alternativa C89 |
-|---|---|
-| `// commento` | `/* commento */` |
-| dichiarazioni dopo istruzioni, `for (int i…)` | inizio blocco / blocco annidato |
-| `long long`, `%lld` | `long`, `%ld` |
-| `bool/true/false`, `<stdbool.h>` | `int` + `enum { FALSE, TRUE }` |
-| VLA `int a[n]` | `malloc` |
-| `inline`, `restrict`, `_Generic`, `_Static_assert` | macro / niente |
-| `{.x=1}`, `[2]=5`, `(int[]){1,2}` | inizializzatori posizionali |
-| `<stdint.h>`, `int32_t` | `limits.h` + `typedef` manuali |
-| `snprintf`, `round`, `trunc`, `hypot`, `isnan` | `sprintf` + buffer capiente, `floor(x+0.5)`, `x != x` |
-| `strdup`, `getopt`, `strcasecmp` (POSIX) | implementazione manuale ([[#7. Stringhe|§7]], [[#14. Argomenti da linea di comando|§14]]) |
-| `__func__`, virgola finale negli `enum` | stringa letterale / rimuovi virgola |
-| `return` implicito 0 in `main` | `return 0;` |
+| Vietato                                            | Alternativa C89                                       |                                            |        |
+| -------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------ | ------ |
+| `// commento`                                      | `/* commento */`                                      |                                            |        |
+| dichiarazioni dopo istruzioni, `for (int i…)`      | inizio blocco / blocco annidato                       |                                            |        |
+| `long long`, `%lld`                                | `long`, `%ld`                                         |                                            |        |
+| `bool/true/false`, `<stdbool.h>`                   | `int` + `enum { FALSE, TRUE }`                        |                                            |        |
+| VLA `int a[n]`                                     | `malloc`                                              |                                            |        |
+| `inline`, `restrict`, `_Generic`, `_Static_assert` | macro / niente                                        |                                            |        |
+| `{.x=1}`, `[2]=5`, `(int[]){1,2}`                  | inizializzatori posizionali                           |                                            |        |
+| `<stdint.h>`, `int32_t`                            | `limits.h` + `typedef` manuali                        |                                            |        |
+| `snprintf`, `round`, `trunc`, `hypot`, `isnan`     | `sprintf` + buffer capiente, `floor(x+0.5)`, `x != x` |                                            |        |
+| `strdup`, `getopt`, `strcasecmp` (POSIX)           | implementazione manuale ([[#7. Stringhe               | §7]], [[#14. Argomenti da linea di comando | §14]]) |
+| `__func__`, virgola finale negli `enum`            | stringa letterale / rimuovi virgola                   |                                            |        |
+| `return` implicito 0 in `main`                     | `return 0;`                                           |                                            |        |
 
 ### 17.2 Top 20 errori
 
